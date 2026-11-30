@@ -301,7 +301,9 @@
     background: #1d132e;
   }
 
-  :is(.bb-sider, .bb-sidebar).open { visibility: visible; }
+  .app-container :is(.bb-admin-layout, .bb-player-layout) :is(.bb-sider, .bb-sidebar).open {
+    visibility: visible;
+  }
   :is(.bb-admin-layout, .bb-player-layout) .nav-item { min-height: 44px; }
   .mobile-nav-scrim {
     display: block;
