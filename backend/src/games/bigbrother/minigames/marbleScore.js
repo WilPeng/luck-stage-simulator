@@ -248,12 +248,26 @@ function generateMap(cellCount) {
     })
   }
 
-  const positives = randomUniqueScores(regions.length - 1)
-  let posIdx = 0
+  const positives = randomUniqueScores(regions.length - 1).sort((a, b) => b - a)
+  // 区域越小越容易拿高分：按面积排序后加入少量随机扰动，再分配递减的随机分数
+  const candidates = regions
+    .map((poly, idx) => ({ idx, area: polygonArea(poly) }))
+    .filter(item => item.idx !== originIndex)
+    .sort((a, b) => a.area - b.area)
+  const jitter = Math.max(2, Math.min(10, candidates.length * 0.18))
+  // 用排名扰动而不是直接扰动面积，避免大区域被随机压到最前
+  const ranked = candidates.map((item, rank) => ({
+    idx: item.idx,
+    key: rank + rand(-jitter, jitter)
+  })).sort((a, b) => a.key - b.key)
+  const scoreByIdx = new Map()
+  ranked.forEach((item, i) => {
+    scoreByIdx.set(item.idx, positives[i] || 10)
+  })
   const maxScore = Math.max(10, ...positives, 10)
 
   const cells = regions.map((poly, idx) => {
-    const score = idx === originIndex ? 0 : (positives[posIdx++] || 10)
+    const score = idx === originIndex ? 0 : (scoreByIdx.get(idx) || 10)
     const center = polygonCentroid(poly)
     return {
       id: idx + 1,
@@ -383,7 +397,7 @@ registerGame({
   id: 'marble-score',
   name: '弹珠得分',
   icon: '🎱',
-  description: '随机生成分值互不相同的不规则地图，出发区固定0分，四周出界区也计0分；方向箭头与蓄力条以不同周期摆动，点击发射弹珠；支持淘汰、单轮、多轮积分、轮流积分与随机PK淘汰五种模式',
+  description: '随机生成分值互不相同的不规则地图，区域越小越容易出高分，出发区固定0分，四周出界区也计0分；方向箭头与蓄力条以不同周期摆动，点击发射弹珠；支持淘汰、单轮、多轮积分、轮流积分与随机PK淘汰五种模式',
   category: 'skill',
   playerCount: { min: 2, max: 20 },
   duration: 3600,

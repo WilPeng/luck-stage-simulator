@@ -51,6 +51,7 @@
         </div>
         <div class="archive-actions">
           <button class="bb-btn" @click="openArchive(a)">查看</button>
+          <button class="bb-btn" @click="renameArchive(a)">改名</button>
           <button class="bb-btn bb-btn-danger" :disabled="deletingId === a.id" @click="removeArchive(a)">
             {{ deletingId === a.id ? '删除中…' : '删除' }}
           </button>
@@ -64,7 +65,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { bbGetSeason } from '../../../services/bbApi'
-import { bbGetArchives, bbCreateArchive, bbDeleteArchive, type BBArchiveSummary } from '../../../services/bbArchiveApi'
+import { bbGetArchives, bbCreateArchive, bbDeleteArchive, bbRenameArchive, type BBArchiveSummary } from '../../../services/bbArchiveApi'
 
 const router = useRouter()
 const archives = ref<BBArchiveSummary[]>([])
@@ -113,8 +114,25 @@ async function createArchive() {
   }
 }
 
-async function removeArchive(a: BBArchiveSummary) {
-  if (deletingId.value) return
+async function renameArchive(a: BBArchiveSummary) {
+  const input = window.prompt('请输入新的历史赛季名称', a.name)
+  if (input === null) return
+  const name = input.trim()
+  if (!name) {
+    alert('名称不能为空')
+    return
+  }
+  if (name === a.name) return
+  try {
+    const updated = await bbRenameArchive(a.id, name)
+    a.name = updated.name
+    archives.value = [...archives.value]
+  } catch (e: any) {
+    alert(e?.message || '改名失败')
+  }
+}
+
+async function removeArchive(a: BBArchiveSummary) {  if (deletingId.value) return
   if (!confirm(`确定删除历史赛季「${a.name}」吗？\n\n删除后该赛季的聊天记录、比赛数据和小游戏复盘将无法恢复。`)) return
   deletingId.value = a.id
   try {

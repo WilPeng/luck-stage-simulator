@@ -203,6 +203,32 @@ router.post('/', auth, async (req, res) => {
   }
 })
 
+// PATCH /:id - 修改历史赛季名称（管理员）
+router.patch('/:id', auth, async (req, res) => {
+  try {
+    if (!isAdmin(req)) {
+      return res.status(403).json({ success: false, error: '只有管理员可以修改历史赛季', code: 'FORBIDDEN' })
+    }
+    const archive = await BBSeasonArchive.findOne({ id: req.params.id, gameId: 'bigbrother' })
+    if (!archive) {
+      return res.status(404).json({ success: false, error: '历史赛季不存在', code: 'ARCHIVE_NOT_FOUND' })
+    }
+    const name = String(req.body?.name || '').trim()
+    if (!name) {
+      return res.status(400).json({ success: false, error: '名称不能为空', code: 'INVALID_NAME' })
+    }
+    if (name.length > 80) {
+      return res.status(400).json({ success: false, error: '名称不能超过 80 个字符', code: 'NAME_TOO_LONG' })
+    }
+    archive.name = name
+    await archive.save()
+    res.json({ success: true, data: archive.toObject() })
+  } catch (e) {
+    console.error('rename archive error:', e)
+    res.status(500).json({ success: false, error: '修改历史赛季名称失败', code: 'SERVER_ERROR' })
+  }
+})
+
 // DELETE /:id - 删除历史赛季（管理员）
 router.delete('/:id', auth, async (req, res) => {
   try {

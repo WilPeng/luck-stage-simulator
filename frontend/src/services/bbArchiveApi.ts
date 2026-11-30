@@ -66,6 +66,13 @@ export async function bbDeleteArchive(id: string): Promise<{ id: string }> {
   return doRequest<{ id: string }>(`/archive/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
 
+export async function bbRenameArchive(id: string, name: string): Promise<BBArchiveSummary> {
+  return doRequest<BBArchiveSummary>(`/archive/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ name })
+  })
+}
+
 export async function bbGetArchiveEvents(id: string): Promise<any> {
   return doRequest<any>(`/archive/${encodeURIComponent(id)}/events`)
 }
