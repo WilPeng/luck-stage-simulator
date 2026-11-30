@@ -233,6 +233,7 @@ const stageItemsAll = [
   { icon: '🎯', text: '赛季设置', path: '/games/bigbrother/admin/stage', perm: 'stage' },
   { icon: '🏁', text: '终局F3 / 冠军', path: '/games/bigbrother/admin/endgame', perm: 'endgame' },
   { icon: '🏆', text: '季终结算', path: '/games/bigbrother/admin/season-result', perm: 'season-result' },
+  { icon: '🗂️', text: '历史赛季', path: '/games/bigbrother/admin/history-seasons', perm: 'stage' },
 ]
 
 const stageList = [

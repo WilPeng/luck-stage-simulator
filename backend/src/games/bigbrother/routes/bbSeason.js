@@ -14,6 +14,8 @@ const BBJuryQA = require('../models/BBJuryQA')
 const BBHouseguest = require('../models/BBHouseguest')
 const BBChatMessage = require('../models/BBChatMessage')
 const BBOperationLog = require('../models/BBOperationLog')
+const BBMinigameReplay = require('../models/BBMinigameReplay')
+const BBBroadcast = require('../models/BBBroadcast')
 const {
   generateId, logAction, getCurrentSeason,
   BB_STAGE_ORDER, BB_STAGE_NAME, getStageStatus, getEndgameStatus, getStageName, getStageIndex, getNextStage,
@@ -421,7 +423,8 @@ router.post('/reset', auth, requireAdmin, async (req, res) => {
   try {
     const modelsToClear = [
       BBHohRecord, BBNomination, BBVetoRecord, BBEvictionVote, BBEviction,
-      BBChatMessage, BBRound, BBOperationLog, BBChampionVote, BBJuryQA
+      BBChatMessage, BBRound, BBOperationLog, BBChampionVote, BBJuryQA,
+      BBMinigameReplay, BBBroadcast
     ]
     for (const model of modelsToClear) {
       if (model.deleteMany) await model.deleteMany({ gameId: 'bigbrother' })

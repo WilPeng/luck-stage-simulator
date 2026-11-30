@@ -76,6 +76,26 @@ const nominate = ids => ok('/nomination/set', { nomineeIds:ids, nomineeNames:ids
 const vote = (voter,targetId) => ok('/eviction/vote', { targetId }, voter)
 const vetoFixture = () => col('BBVetoRecord').insertOne({ ...filter,id:'veto',winnerId:'e',winnerName:'E',status:'won',ceremony:{started:true,messages:[]} })
 
+test('无胜者的小游戏结果不触发 HOH 或 POV 的随机模拟', async () => {
+  const minigameResult = { winnerId: '', minigameId: 'minority' }
+
+  await fixture(null, 'hoh_competition')
+  const hoh = await request('/hoh/competition', { minigameResult })
+  assert.equal(hoh.code, 'INVALID_WINNER')
+  assert.equal(await col('BBHohRecord').countDocuments(filter), 0)
+  assert.equal((await ok('/hoh/competition', {})).competitionType, 'luck')
+
+  await fixture(null, 'veto_competition', ['b', 'c'])
+  await col('BBVetoRecord').insertOne({
+    ...filter, id: 'drawn-veto', status: 'drawn',
+    participants: [{ playerId: 'a', playerName: 'A' }, { playerId: 'b', playerName: 'B' }]
+  })
+  const veto = await request('/veto/competition', { minigameResult })
+  assert.equal(veto.code, 'INVALID_WINNER')
+  assert.equal((await col('BBVetoRecord').findOne(filter)).winnerId, undefined)
+  assert.ok((await ok('/veto/competition', {})).winnerId)
+})
+
 test('安全挑战阻止胜者被提名', async () => {
   await fixture('safety_suite','nomination')
   await twist('safety_suite',{target:'b'})

@@ -25,7 +25,7 @@
         <!-- 弹珠得分：地图与所有落点 -->
         <div v-if="adminView.type === 'marble-score' && adminView.map" class="oa-marble">
           <MarbleMap :map="adminView.map" :throws="adminView.throws || []" />
-          <div class="oa-marble-note">数字 = 选手编号 · 颜色 = 选手专属颜色</div>
+          <div class="oa-marble-note">出界区 0 分 · 数字 = 选手编号 · 颜色 = 选手专属颜色</div>
         </div>
 
         <!-- 毒酒：图形化转盘盘面（含毒酒位置） -->

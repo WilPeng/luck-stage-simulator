@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { BBHouseguest } from '../types/bigbrother'
 import { bbLogin, bbAdminLogin, bbLogout, bbGetCurrentUser } from '../services/bbApi'
+import { bbHistoryLogin } from '../services/bbArchiveApi'
 
 export const useBbAuthStore = defineStore('bbAuth', () => {
   const currentUser = ref<BBHouseguest | null>(null)
@@ -9,6 +10,9 @@ export const useBbAuthStore = defineStore('bbAuth', () => {
   const isLoggedIn = computed(() => !!currentUser.value)
   const isAdmin = computed(() => currentUser.value?.role === 'admin')
   const isHouseguest = computed(() => currentUser.value?.role === 'houseguest')
+  const isHistoryMode = computed(() => !!(currentUser.value as any)?.historyMode)
+  const historyArchiveId = computed(() => (currentUser.value as any)?.archiveId || '')
+  const historyArchiveName = computed(() => (currentUser.value as any)?.archiveName || '')
   const playerStatus = computed(() => currentUser.value?.status || '')
   const isEvictedPlayer = computed(() => ['evicted', 'walked'].includes(playerStatus.value))
   const isJuryPlayer = computed(() => playerStatus.value === 'jury')
@@ -41,6 +45,12 @@ export const useBbAuthStore = defineStore('bbAuth', () => {
   async function adminLogin(username: string, password: string) {
     const result = await bbAdminLogin(username, password)
     persist(result.token, result.user)
+    return result
+  }
+
+  async function historyLogin(archiveId: string, username: string, password: string) {
+    const result = await bbHistoryLogin(archiveId, username, password)
+    persist(result.token, result.user as BBHouseguest)
     return result
   }
 
@@ -88,7 +98,8 @@ export const useBbAuthStore = defineStore('bbAuth', () => {
 
   return {
     currentUser, isLoggedIn, isAdmin, isHouseguest,
+    isHistoryMode, historyArchiveId, historyArchiveName,
     playerStatus, isEvictedPlayer, isJuryPlayer, isRestrictedPlayer,
-    gameKey, loginUser, adminLogin, logout, restoreSession, refreshCurrentUser
+    gameKey, loginUser, adminLogin, historyLogin, logout, restoreSession, refreshCurrentUser
   }
 })

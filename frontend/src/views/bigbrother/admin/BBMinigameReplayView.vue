@@ -2,7 +2,7 @@
   <div class="mg-replay wb-page">
     <header class="page-header wb-header">
       <div class="wb-heading">
-        <h1>小游戏复盘</h1>
+        <h1>{{ archiveId ? '历史赛季观战 / 复盘' : '小游戏复盘' }}</h1>
       </div>
       <div class="wb-page-tools">
         <div class="filters">
@@ -611,6 +611,7 @@
 import { sanitizeRichText } from '../../../utils/richText'
 import { ref, computed, onMounted } from 'vue'
 import { bbGetMinigameReplays, bbGetMinigameReplay, bbDeleteMinigameReplay, bbBatchDeleteMinigameReplays } from '../../../services/bbApi'
+import { bbGetArchiveReplays, bbGetArchiveReplay } from '../../../services/bbArchiveApi'
 import SkillContestReplay from '../../../components/bigbrother/minigames/SkillContestReplay.vue'
 import RoundContestReplay from '../../../components/bigbrother/minigames/RoundContestReplay.vue'
 import ContestStandings from '../../../components/bigbrother/minigames/ContestStandings.vue'
@@ -625,7 +626,7 @@ import MarbleScoreReplay from '../../../components/bigbrother/minigames/MarbleSc
 import MarbleMap from '../../../components/bigbrother/minigames/MarbleMap.vue'
 import HideAndGoVetoSpectator from '../../../components/bigbrother/minigames/HideAndGoVetoSpectator.vue'
 
-defineProps<{ readonly?: boolean }>()
+const props = defineProps<{ readonly?: boolean; archiveId?: string }>()
 
 const list = ref<any[]>([])
 const detail = ref<any>(null)
@@ -922,7 +923,9 @@ function toggle(i: number) { expanded.value = { ...expanded.value, [i]: !expande
 
 async function loadList() {
   try {
-    list.value = await bbGetMinigameReplays({ gameType: filterGameType.value || undefined, limit: 200 })
+    list.value = props.archiveId
+      ? await bbGetArchiveReplays(props.archiveId, { gameType: filterGameType.value || undefined, limit: 200 })
+      : await bbGetMinigameReplays({ gameType: filterGameType.value || undefined, limit: 200 })
     selectedIds.value = selectedIds.value.filter(id => list.value.some(r => r.id === id))
   } catch { list.value = [] }
 }
@@ -930,7 +933,9 @@ let requestNumber = 0
 async function openReplay(id: string) {
   const current = ++requestNumber
   try {
-    const replay = await bbGetMinigameReplay(id)
+    const replay = props.archiveId
+      ? await bbGetArchiveReplay(props.archiveId, id)
+      : await bbGetMinigameReplay(id)
     if (requestNumber !== current) return
     detail.value = replay
     expanded.value = {}

@@ -8,7 +8,7 @@
     "dev": "nodemon src/index.js",
     "seed": "node src/seed.js",
     "test:twists": "node --test test/bbRoundTwists.test.js",
-    "test": "node --test test/poker17.engine.test.js test/poker17.room.test.js test/bbHouseguest.password.test.js"
+    "test": "node --test test/poker17.engine.test.js test/poker17.room.test.js test/bbHouseguest.password.test.js test/bbMinigameResults.test.js"
   },
   "dependencies": {
     "@socket.io/redis-adapter": "^8.3.0",

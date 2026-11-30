@@ -89,7 +89,7 @@ registerGame({
 
   getWinners(state) {
     if (!state || !state.winners) return []
-    return state.winners.map(w => ({ playerId: w.playerId, playerName: w.playerName }))
+    return state.winners.map(w => w.playerId)
   },
 
   getState(state, playerId) {

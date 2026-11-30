@@ -61,13 +61,27 @@
       <section class="panel-wrap">
         <div class="panel">
           <header class="login-panel-head">
-            <h2 class="panel-title">选手登录</h2>
+            <h2 class="panel-title">{{ historyMode ? '历史赛季登录' : '选手登录' }}</h2>
+            <p v-if="historyMode" class="panel-sub">查看已归档赛季的比赛、聊天与复盘</p>
           </header>
 
           <div v-if="error" class="alert err" role="alert">{{ error }}</div>
           <div v-if="success" class="alert ok" role="status">{{ success }}</div>
 
           <form class="form" @submit.prevent="handleLogin">
+            <div v-if="historyMode" class="login-input">
+              <label for="login-archive">历史赛季</label>
+              <div class="field">
+                <span class="field-icon">🗂️</span>
+                <select id="login-archive" v-model="selectedArchiveId" :disabled="isLoading || isCooldown">
+                  <option value="">选择要进入的历史赛季…</option>
+                  <option v-for="a in archives" :key="a.id" :value="a.id">
+                    {{ a.name }}{{ a.championName ? ' · 冠军 ' + a.championName : '' }}
+                  </option>
+                </select>
+              </div>
+              <p v-if="!archivesLoading && !archives.length" class="archive-empty">暂无可登录的历史赛季，请联系管理员先将已结束的赛季归档。</p>
+            </div>
             <div class="login-input">
               <label for="login-username">账号 / 用户名</label>
               <div class="field">
@@ -101,7 +115,7 @@
             </div>
 
             <button type="submit" class="submit" :disabled="isLoading || isCooldown">
-              <span>{{ isLoading ? '登录中…' : isCooldown ? `请等待 ${cooldownLeft}s` : '进入萌学园' }}</span>
+              <span>{{ isLoading ? '登录中…' : isCooldown ? `请等待 ${cooldownLeft}s` : historyMode ? '进入历史赛季' : '进入萌学园' }}</span>
               <span class="arrow">→</span>
             </button>
           </form>
@@ -110,6 +124,16 @@
             <span class="admin-shield">🛡️</span>
             <span>管理员登录入口</span>
             <span class="chev">›</span>
+          </button>
+
+          <button v-if="!historyMode" type="button" class="admin-btn history-btn" @click="switchToHistory">
+            <span class="admin-shield">🗂️</span>
+            <span>历史赛季选手登录</span>
+            <span class="chev">›</span>
+          </button>
+          <button v-else type="button" class="admin-btn" @click="switchToCurrent">
+            <span class="chev left">‹</span>
+            <span>返回当前赛季登录</span>
           </button>
 
           <div class="footer">© 萌学园 · 真人秀模拟系统</div>
@@ -123,14 +147,21 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useBbAuthStore } from '../../stores/bbAuthStore'
 import { useRouter, useRoute } from 'vue-router'
+import { bbGetHistoryArchivesPublic, type BBArchiveSummary } from '../../services/bbArchiveApi'
 
 const authStore = useBbAuthStore()
 const router = useRouter()
 const route = useRoute()
 
 const SAVED_KEY = 'bigbrother_saved_player'
+const SAVED_HISTORY_KEY = 'bigbrother_saved_history_player'
 const COOLDOWN_KEY = 'bigbrother_login_cooldown_until'
 const COOLDOWN_MS = 5000
+
+const historyMode = ref(false)
+const archives = ref<BBArchiveSummary[]>([])
+const archivesLoading = ref(false)
+const selectedArchiveId = ref('')
 
 const username = ref('')
 const password = ref('')
@@ -176,26 +207,75 @@ function restoreCooldown() {
   } catch {}
 }
 
+function savedKey() {
+  return historyMode.value ? SAVED_HISTORY_KEY : SAVED_KEY
+}
+
 function loadSaved() {
   try {
-    const raw = localStorage.getItem(SAVED_KEY)
+    const raw = localStorage.getItem(savedKey())
     if (!raw) return null
-    return JSON.parse(raw) as { username: string; password: string; remember: boolean }
+    return JSON.parse(raw) as { username: string; password: string; remember: boolean; archiveId?: string }
   } catch { return null }
+}
+
+function applySaved() {
+  const saved = loadSaved()
+  if (!saved) {
+    if (historyMode.value) selectedArchiveId.value = ''
+    return
+  }
+  username.value = saved.username || ''
+  rememberMe.value = saved.remember !== false
+  password.value = saved.password || ''
+  if (historyMode.value && saved.archiveId) selectedArchiveId.value = saved.archiveId
 }
 
 function saveSaved() {
   try {
     if (rememberMe.value && username.value.trim()) {
-      localStorage.setItem(SAVED_KEY, JSON.stringify({
+      localStorage.setItem(savedKey(), JSON.stringify({
         username: username.value.trim(),
         password: password.value,
-        remember: true
+        remember: true,
+        archiveId: historyMode.value ? selectedArchiveId.value : ''
       }))
     } else {
-      localStorage.removeItem(SAVED_KEY)
+      localStorage.removeItem(savedKey())
     }
   } catch {}
+}
+
+function switchToHistory() {
+  historyMode.value = true
+  error.value = ''
+  success.value = ''
+  applySaved()
+  if (!archives.value.length) loadArchives()
+}
+
+function switchToCurrent() {
+  historyMode.value = false
+  error.value = ''
+  success.value = ''
+  applySaved()
+}
+
+async function loadArchives() {
+  archivesLoading.value = true
+  try {
+    archives.value = await bbGetHistoryArchivesPublic()
+    if (historyMode.value) {
+      if (selectedArchiveId.value && !archives.value.some(a => a.id === selectedArchiveId.value)) {
+        selectedArchiveId.value = ''
+      }
+      if (!selectedArchiveId.value && archives.value.length) selectedArchiveId.value = archives.value[0].id
+    }
+  } catch (e: any) {
+    if (historyMode.value) error.value = e?.message || '加载历史赛季失败'
+  } finally {
+    archivesLoading.value = false
+  }
 }
 
 function goAdminLogin() {
@@ -208,6 +288,11 @@ async function handleLogin() {
     success.value = ''
     return
   }
+  if (historyMode.value && !selectedArchiveId.value) {
+    error.value = '请选择要进入的历史赛季'
+    success.value = ''
+    return
+  }
   if (!username.value.trim() || !password.value) {
     error.value = '请输入账号和密码'
     success.value = ''
@@ -217,6 +302,19 @@ async function handleLogin() {
   error.value = ''
   success.value = ''
   try {
+    if (historyMode.value) {
+      const result = await authStore.historyLogin(selectedArchiveId.value, username.value.trim(), password.value)
+      if (!result.user?.historyMode) {
+        error.value = '历史赛季登录失败'
+        return
+      }
+      saveSaved()
+      success.value = '登录成功，正在进入历史赛季...'
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      await router.replace(`/games/bigbrother/archive/${selectedArchiveId.value}/home`)
+      return
+    }
+
     const result = await authStore.loginUser(username.value.trim(), password.value)
     if (!result.user || result.user.role !== 'houseguest') {
       error.value = '请使用选手账号登录（管理员请走管理员入口）'
@@ -240,11 +338,8 @@ async function handleLogin() {
 
 onMounted(() => {
   restoreCooldown()
-  const saved = loadSaved()
-  if (!saved) return
-  username.value = saved.username || ''
-  rememberMe.value = saved.remember !== false
-  if (saved.password) password.value = saved.password
+  loadArchives()
+  applySaved()
 })
 
 onBeforeUnmount(() => {
@@ -396,6 +491,14 @@ onBeforeUnmount(() => {
   flex: 1; min-width: 0; background: transparent; border: none; outline: none;
   color: #f1edff; font-size: 15px;
 }
+.field select {
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: #f1edff; font-size: 14px; font-family: inherit;
+}
+.field select option { background: #1b1130; color: #ece7fb; }
+.archive-empty {
+  margin: 8px 2px 0; font-size: 12px; line-height: 1.5; color: #c9a9ff;
+}
 .field input::placeholder { color: #8f83b8; }
 .eye { display: inline-flex; background: none; border: none; color: #a99bd0; cursor: pointer; padding: 4px; }
 .eye:hover { color: #d7c8ff; }
@@ -428,6 +531,10 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(200, 175, 255, 0.45); border-radius: 12px;
   font-size: 15px; cursor: pointer; transition: all 0.2s;
 }
+.form + .admin-btn { margin-top: 16px; }
+.admin-btn + .admin-btn { margin-top: 10px; }
+.history-btn { border-color: rgba(230, 201, 136, 0.45); }
+.history-btn:hover { border-color: #e6c988; }
 .admin-btn:hover { border-color: #d9c07a; color: #fff; background: rgba(217, 192, 122, 0.12); }
 .admin-shield { font-size: 15px; }
 .admin-btn .chev { margin-left: auto; padding-right: 6px; color: #b7a9dd; }

@@ -71,6 +71,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'stage', name: 'BBAdminStage', component: () => import('../views/bigbrother/admin/BBStageView.vue') },
       { path: 'endgame', name: 'BBAdminEndgame', component: () => import('../views/bigbrother/admin/BBEndgameView.vue') },
       { path: 'season-result', name: 'BBAdminSeasonResult', component: () => import('../views/bigbrother/admin/BBSeasonResultView.vue') },
+      { path: 'history-seasons', name: 'BBAdminHistorySeasons', component: () => import('../views/bigbrother/admin/BBHistorySeasonsView.vue') },
       ...weeklyTwistRoutes('Admin'),
       { path: 'minigame-live', name: 'BBAdminMinigameLive', component: () => import('../views/bigbrother/admin/BBMinigameLiveView.vue') },
       { path: 'minigame-replay', name: 'BBAdminMinigameReplay', component: () => import('../views/bigbrother/admin/BBMinigameReplayView.vue') },
@@ -84,6 +85,25 @@ const routes: RouteRecordRaw[] = [
       { path: 'round/:round/bbbb', name: 'BBAdminRoundBbbb', component: () => import('../views/bigbrother/admin/BBBBView.vue') },
       { path: 'round/:round/eviction-vote', name: 'BBAdminRoundEvictionVote', component: () => import('../views/bigbrother/admin/BBEvictionVoteView.vue') },
       { path: 'round/:round/eviction', name: 'BBAdminRoundEviction', component: () => import('../views/bigbrother/admin/BBEvictionResultView.vue') }
+    ]
+  },
+  // ===== 历史赛季（管理员 / 历史赛季选手只读）=====
+  {
+    path: '/games/bigbrother/archive/:archiveId',
+    name: 'BBArchive',
+    redirect: (to) => `/games/bigbrother/archive/${to.params.archiveId}/home`,
+    meta: { requiresArchive: true },
+    component: () => import('../layouts/BBArchiveLayout.vue'),
+    children: [
+      { path: 'home', name: 'BBArchiveHome', component: () => import('../views/bigbrother/archive/BBArchiveHomeView.vue') },
+      { path: 'events', name: 'BBArchiveEvents', component: () => import('../views/bigbrother/archive/BBArchiveEventsView.vue') },
+      { path: 'chats', name: 'BBArchiveChats', component: () => import('../views/bigbrother/archive/BBArchiveChatView.vue') },
+      {
+        path: 'replays',
+        name: 'BBArchiveReplays',
+        component: () => import('../views/bigbrother/admin/BBMinigameReplayView.vue'),
+        props: (route) => ({ archiveId: String(route.params.archiveId), readonly: true })
+      }
     ]
   },
   // ===== 默认重定向 =====
@@ -116,6 +136,21 @@ router.beforeEach(async (to) => {
   if (!authStore.isLoggedIn) {
     const isAdminArea = to.path.startsWith('/games/bigbrother/admin')
     return isAdminArea ? '/games/bigbrother/admin/login' : '/games/bigbrother/login'
+  }
+
+  // 历史赛季账号：只能浏览自己的归档，且全部为只读
+  if (authStore.isHistoryMode) {
+    const archiveId = authStore.historyArchiveId
+    const prefix = `/games/bigbrother/archive/${archiveId}`
+    if (!archiveId) return '/games/bigbrother/login'
+    if (to.path === prefix || to.path.startsWith(`${prefix}/`)) return true
+    return `${prefix}/home`
+  }
+
+  // 归档浏览：管理员可查看任意历史赛季；现役选手不可进入
+  if (to.path.startsWith('/games/bigbrother/archive')) {
+    if (!authStore.isAdmin) return '/games/bigbrother/player/home'
+    return true
   }
 
   if (to.meta.requiresAdmin && !authStore.isAdmin) {

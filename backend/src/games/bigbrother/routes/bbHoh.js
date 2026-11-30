@@ -134,6 +134,9 @@ async function getEligibleForHoh(season) {
 router.post('/competition', async (req, res) => {
   try {
     const { minigameResult } = req.body || {}
+    if (minigameResult && !minigameResult.winnerId) {
+      return res.status(400).json({ success: false, error: '小游戏未产生胜者', code: 'INVALID_WINNER' })
+    }
     const { getCollection } = require('../../../config/db')
     const col = getCollection('BBHouseguest')
     const season = await getCurrentSeason()
@@ -190,7 +193,7 @@ router.post('/competition', async (req, res) => {
 
     // 如果有小游戏结果，使用小游戏产生的获胜者
     let winner, competitionType, competitionName
-    if (minigameResult && minigameResult.winnerId) {
+    if (minigameResult) {
       winner = activeHouseguests.find(h => h.id === minigameResult.winnerId)
       if (!winner) {
         return res.status(400).json({ success: false, error: '小游戏获胜者不在可参赛名单中（可能是上一轮 HOH）', code: 'INVALID_WINNER' })

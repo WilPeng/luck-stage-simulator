@@ -173,6 +173,10 @@ const avatarMap = ref<Record<string, string | null>>({})
 function avatarOf(name: string) { return avatarMap.value[name] || null }
 
 async function onMinigameFinished(winner: { playerId: string; playerName: string }) {
+  if (!winner.playerId) {
+    activeRoom.value = null
+    return
+  }
   // 通知后端记录获胜者
   try {
     const result = await bbRunHohCompetition({

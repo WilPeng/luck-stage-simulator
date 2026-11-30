@@ -327,6 +327,10 @@ const showPickSection = computed(() => {
 })
 
 async function onMinigameFinished(winner: { playerId: string; playerName: string }) {
+  if (!winner.playerId) {
+    activeRoom.value = null
+    return
+  }
   try {
     const result = await bbRunVetoCompetition({
       winnerId: winner.playerId,

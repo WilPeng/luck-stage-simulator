@@ -9,10 +9,17 @@
         <filter :id="shadowId" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="0.6" stdDeviation="0.9" flood-color="#000" flood-opacity="0.55" />
         </filter>
+        <pattern :id="oobPatternId" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="#1a0f1d" />
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#ff6b6b26" stroke-width="0.9" />
+        </pattern>
       </defs>
 
       <rect :x="0" :y="0" :width="width" :height="height" class="mm-bg" />
+      <rect :x="0" :y="0" :width="width" :height="height" :fill="`url(#${oobPatternId})`" />
+      <rect :x="inner.x" :y="inner.y" :width="inner.w" :height="inner.h" class="mm-inner-bg" />
       <rect :x="0" :y="0" :width="width" :height="height" :fill="`url(#${glowId})`" />
+      <text :x="width / 2" :y="inner.y / 2 + 1" class="mm-oob-label">出界区 · 0 分</text>
 
       <!-- 不规则区域 -->
       <g class="mm-cells">
@@ -36,6 +43,12 @@
         </g>
       </g>
 
+      <!-- 可玩区域边界 -->
+      <rect
+        :x="inner.x" :y="inner.y" :width="inner.w" :height="inner.h"
+        class="mm-play-border"
+      />
+
       <!-- 历史落点 -->
       <g class="mm-throws">
         <g v-for="(t, i) in throwList" :key="i">
@@ -43,6 +56,7 @@
             :cx="t.x" :cy="t.y" r="2"
             :fill="t.color || '#ffd166'"
             stroke="#120a22" stroke-width="0.5"
+            :class="{ 'mm-miss': t.score === 0 }"
             :filter="`url(#${shadowId})`"
           >
             <title>{{ t.playerName }} · 第{{ t.round }}回合 · {{ t.score }} 分（方向 {{ t.angle }}° / 力度 {{ t.power }}%）</title>
@@ -88,9 +102,11 @@ const props = withDefaults(defineProps<{
 const uid = Math.random().toString(36).slice(2, 9)
 const glowId = computed(() => `mm-glow-${uid}`)
 const shadowId = computed(() => `mm-shadow-${uid}`)
+const oobPatternId = computed(() => `mm-oob-${uid}`)
 
 const width = computed(() => Number(props.map?.width) || 100)
 const height = computed(() => Number(props.map?.height) || 100)
+const inner = computed(() => props.map?.inner || { x: 0, y: 0, w: width.value, h: height.value })
 const origin = computed(() => props.map?.origin || { x: 50, y: 100 })
 const cells = computed(() => props.map?.cells || [])
 const throwList = computed(() => (props.throws || []).filter(t => t && Number.isFinite(t.x) && Number.isFinite(t.y)))
@@ -152,6 +168,25 @@ const arrowHead = computed(() => {
 }
 .mm-svg { display: block; width: 100%; height: 100%; }
 .mm-bg { fill: #0e0a1e; }
+.mm-inner-bg { fill: #0d0a1c; }
+.mm-oob-label {
+  fill: #ff9a9a;
+  font-size: 2.6px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+  user-select: none;
+}
+.mm-play-border {
+  fill: none;
+  stroke: #ff8a8a;
+  stroke-width: 0.35;
+  stroke-dasharray: 1.4 1.2;
+  stroke-opacity: 0.55;
+  pointer-events: none;
+}
 .mm-score {
   fill: #ffffff;
   font-weight: 800;
@@ -173,6 +208,7 @@ const arrowHead = computed(() => {
   pointer-events: none;
   user-select: none;
 }
+.mm-miss { stroke: #ff4444; stroke-width: 0.8; }
 .mm-origin-halo { fill: #ffd16622; }
 .mm-origin { fill: #ffd166; stroke: #120a22; stroke-width: 0.4; }
 .mm-aim { filter: drop-shadow(0 0 1.2px rgba(255, 209, 102, 0.7)); }

@@ -2,13 +2,15 @@ const express = require('express')
 const router = express.Router()
 const jwt = require('jsonwebtoken')
 const BBHouseguest = require('../models/BBHouseguest')
+const BBSeasonArchive = require('../models/BBSeasonArchive')
+const { getCollection } = require('../../../config/db')
 const { auth } = require('../../../middleware/auth')
 const { logAction, BB_ACTION_TYPES } = require('../helpers')
 const { checkPassword, hashPassword, isBcryptHash, isEncryptedPassword } = require('../password')
 
-function issueToken(user) {
+function issueToken(user, extra = {}) {
   return jwt.sign(
-    { userId: user.id, role: user.role, name: user.name },
+    { userId: user.id, role: user.role, name: user.name, ...extra },
     process.env.JWT_SECRET,
     { expiresIn: '24h' }
   )
@@ -83,6 +85,67 @@ router.get('/admin/status', async (req, res) => {
   }
 })
 
+// GET /auth/history/archives - 历史赛季列表（登录页公开）
+router.get('/history/archives', async (req, res) => {
+  try {
+    const archives = await BBSeasonArchive.find({ gameId: 'bigbrother' })
+    const list = archives
+      .sort((a, b) => String(b.archivedAt).localeCompare(String(a.archivedAt)))
+      .map(a => ({
+        id: a.id,
+        name: a.name,
+        archivedAt: a.archivedAt,
+        seasonName: a.seasonName,
+        championName: a.summary?.championName || '',
+        playerCount: a.summary?.playerCount || a.counts?.BBHouseguest || 0,
+        totalRounds: a.summary?.totalRounds || 0
+      }))
+    res.json({ success: true, data: list })
+  } catch (e) {
+    console.error('BB history archives error:', e)
+    res.status(500).json({ success: false, error: '获取历史赛季失败', code: 'SERVER_ERROR' })
+  }
+})
+
+// POST /auth/history/login - 历史赛季选手登录
+router.post('/history/login', async (req, res) => {
+  try {
+    const { archiveId, username, password } = req.body || {}
+    if (!archiveId || !username || !password) {
+      return res.status(400).json({ success: false, error: '请选择历史赛季并填写账号密码', code: 'INVALID_INPUT' })
+    }
+    const archive = await BBSeasonArchive.findOne({ id: String(archiveId), gameId: 'bigbrother' })
+    if (!archive) {
+      return res.status(404).json({ success: false, error: '该历史赛季不存在或已被删除', code: 'ARCHIVE_NOT_FOUND' })
+    }
+    const record = await getCollection('BBArchiveRecord').findOne({
+      archiveId: archive.id,
+      collection: 'BBHouseguest',
+      'data.username': String(username).trim()
+    })
+    const user = record?.data
+    if (!user || !checkPassword(password, user.password)) {
+      return res.status(401).json({ success: false, error: '账号或密码错误', code: 'INVALID_CREDENTIALS' })
+    }
+    const token = issueToken(user, {
+      historyMode: true,
+      archiveId: archive.id,
+      archiveName: archive.name
+    })
+    const safe = { ...user }
+    delete safe.password
+    delete safe.walkUndo
+    delete safe.loginCode
+    safe.historyMode = true
+    safe.archiveId = archive.id
+    safe.archiveName = archive.name
+    return res.json({ success: true, data: safe, token })
+  } catch (e) {
+    console.error('BB history login error:', e)
+    res.status(500).json({ success: false, error: '历史赛季登录失败', code: 'SERVER_ERROR' })
+  }
+})
+
 router.get('/me', async (req, res) => {
   try {
     const authHeader = req.header('Authorization')
@@ -91,6 +154,30 @@ router.get('/me', async (req, res) => {
     }
     const token = authHeader.replace('Bearer ', '')
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
+
+    if (decoded.historyMode) {
+      const archive = await BBSeasonArchive.findOne({ id: decoded.archiveId, gameId: 'bigbrother' })
+      if (!archive) {
+        return res.status(404).json({ success: false, error: '历史赛季不存在', code: 'ARCHIVE_NOT_FOUND' })
+      }
+      const record = await getCollection('BBArchiveRecord').findOne({
+        archiveId: archive.id,
+        collection: 'BBHouseguest',
+        'data.id': decoded.userId
+      })
+      if (!record?.data) {
+        return res.status(404).json({ success: false, error: '历史选手不存在', code: 'USER_NOT_FOUND' })
+      }
+      const safe = { ...record.data }
+      delete safe.password
+      delete safe.walkUndo
+      delete safe.loginCode
+      safe.historyMode = true
+      safe.archiveId = archive.id
+      safe.archiveName = archive.name
+      return res.json({ success: true, data: safe })
+    }
+
     const user = await BBHouseguest.findOne({ id: decoded.userId })
     if (!user) {
       return res.status(404).json({ success: false, error: '用户不存在', code: 'USER_NOT_FOUND' })
@@ -131,10 +218,12 @@ router.post('/logout', async (req, res) => {
     }
     const token = authHeader.replace('Bearer ', '')
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    const user = await BBHouseguest.findOne({ id: decoded.userId })
-    if (user) {
-      user.hasLogin = false
-      await user.save()
+    if (!decoded.historyMode) {
+      const user = await BBHouseguest.findOne({ id: decoded.userId })
+      if (user) {
+        user.hasLogin = false
+        await user.save()
+      }
     }
     res.json({ success: true, data: null })
   } catch (error) {

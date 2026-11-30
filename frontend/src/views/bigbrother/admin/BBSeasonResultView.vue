@@ -14,6 +14,7 @@
             class="bb-btn"
             @click="toggleRevealChats"
           >{{ settlement?.allChatsRevealed ? '🔒 取消公开聊天记录' : '📜 公开全部聊天记录' }}</button>
+          <router-link class="bb-btn" to="/games/bigbrother/admin/history-seasons">🗂️ 归档 / 历史赛季</router-link>
           <button class="bb-btn" :class="{ active: theme === 'black' }" @click="theme = 'black'">🌙 黑色</button>
           <button class="bb-btn" :class="{ active: theme === 'white' }" @click="theme = 'white'">☀️ 白色</button>
           <button class="bb-btn" @click="exportImage" :disabled="exporting">📷 导出图片</button>

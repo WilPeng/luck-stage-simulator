@@ -166,6 +166,11 @@ async function fetchData() {
 }
 
 async function onMinigameFinished(winner: { playerId: string; playerName: string }) {
+  if (!winner.playerId) {
+    activeRoom.value = null
+    gameComponent.value = null
+    return
+  }
   try {
     await bbSetBbbbWinner(winner.playerId, winner.playerName)
     await fetchData()

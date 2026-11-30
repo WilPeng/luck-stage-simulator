@@ -26,7 +26,9 @@ const COLLECTIONS = [
   'BBPowerChallenge', // 实力大挑战题目池
   'BBMinigameReplay', // 小游戏对局回放/复盘
   'BBBroadcast',      // 管理员广播记录
-  'BBJuryQA'          // 陪审团问答（冠军投票前）
+  'BBJuryQA',         // 陪审团问答（冠军投票前）
+  'BBSeasonArchive',  // 历史赛季归档元数据
+  'BBArchiveRecord'   // 历史赛季归档数据（按文档拆分存储）
 ]
 
 let connected = false

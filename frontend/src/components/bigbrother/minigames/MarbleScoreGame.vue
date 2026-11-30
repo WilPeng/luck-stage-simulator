@@ -23,7 +23,7 @@
       <div class="game-icon">🎱</div>
       <h2>{{ gameTitle || '弹珠得分' }}</h2>
       <p class="waiting-desc">{{ rulesText }}</p>
-      <p class="waiting-sub">地图每局随机生成，本局内固定不变。方向箭头与蓄力条会以不同节奏持续摆动，看准时机发射！</p>
+      <p class="waiting-sub">地图每局随机生成，本局内固定不变；各区随机分值互不相同，出发区固定 0 分，四周出界区也计 0 分。方向箭头与蓄力条会以不同节奏持续摆动，看准时机发射！</p>
       <p class="waiting-sub waiting-modes">淘汰：每轮最低分淘汰 1 人 · 单轮：每人 1 次机会比最高分 · 多轮积分：累计得分最高者胜 · 随机 PK：低分淘汰，胜者挑选下一组</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
       <p v-else class="waiting-text">等待管理员开始比赛...</p>
@@ -51,7 +51,7 @@
             :aim-angle="showAim ? liveAngle : null"
             :active-color="me?.color || '#ffd166'"
           />
-          <div class="map-legend">数字 = 选手编号 · 颜色 = 选手颜色 · 仅显示本轮落点</div>
+          <div class="map-legend">出界区 0 分 · 数字 = 选手编号 · 颜色 = 选手颜色 · 仅显示本轮落点</div>
 
           <!-- 地图上层提示 -->
           <div v-if="phase === 'result'" class="map-overlay result-overlay">

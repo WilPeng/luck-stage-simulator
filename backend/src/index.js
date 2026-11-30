@@ -76,6 +76,7 @@ app.use('/api/bigbrother/custom-game', bbGameIdMiddleware, require('./games/bigb
 app.use('/api/bigbrother/game-library', bbGameIdMiddleware, require('./games/bigbrother/routes/bbGameLibrary'))
 app.use('/api/bigbrother/power-challenge', bbGameIdMiddleware, require('./games/bigbrother/routes/bbPowerChallenge'))
 app.use('/api/bigbrother/house', bbGameIdMiddleware, require('./games/bigbrother/routes/bbHouse'))
+app.use('/api/bigbrother/archive', bbGameIdMiddleware, require('./games/bigbrother/routes/bbArchive'))
 
 // 请求体过大等解析错误统一返回 JSON，避免前端只收到 413 HTML
 app.use((err, req, res, next) => {
@@ -326,7 +327,14 @@ async function ensureBBIndexes() {
     ['BBSerpentMark', [{ gameId: 1, roundIndex: 1 }]],
     ['BBHouseRoom', [{ gameId: 1, id: 1 }]],
     ['BBHouseDoor', [{ gameId: 1, id: 1 }]],
-    ['BBHousePassage', [{ gameId: 1 }]]
+    ['BBHousePassage', [{ gameId: 1 }]],
+    ['BBSeasonArchive', [{ gameId: 1 }, { id: 1 }, { archivedAt: -1 }]],
+    ['BBArchiveRecord', [
+      { archiveId: 1, collection: 1 },
+      { archiveId: 1, collection: 1, 'data.createdAt': -1 },
+      { archiveId: 1, collection: 1, 'data.startedAt': -1 },
+      { archiveId: 1, collection: 1, 'data.username': 1 }
+    ]]
   ]
   let created = 0
   for (const [name, idxs] of specs) {

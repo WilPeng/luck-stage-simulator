@@ -2,7 +2,8 @@
  * 弹珠得分 (Marble Score)
  *
  * 规则：
- *  - 每局开始时随机生成一张不规则区域地图（Voronoi 区域），每个区域分值互不相同且本局固定；
+ *  - 每局开始时随机生成一张不规则区域地图（递归随机切割），每个区域分值随机且互不相同；
+ *  - 出发点正上方的区域固定为最低分 0 分；地图四周有出界区，落入出界区同样 0 分；
  *  - 选手发射弹珠时有两个因素：
  *      方向：地图上的方向箭头围绕正上方左右摆动；
  *      力度：地图外的蓄力条来回起伏，决定弹珠飞出的距离；
@@ -22,8 +23,9 @@ const MAP_W = 100
 const MAP_H = 100
 const ORIGIN = { x: 50, y: 100 } // 发射点在底边中点
 const MIN_DIST = 5
-const MAX_DIST = 88
-const MAX_ANGLE = 33 // 箭头最大摆动角度（度）
+const MAX_DIST = 95
+const MAX_ANGLE = 30 // 箭头最大摆动角度（度）
+const BORDER = 7 // 四周出界区宽度
 
 const PLAYER_COLORS = [
   '#ff6b6b', '#4ecdc4', '#ffd166', '#a78bfa', '#60a5fa',
@@ -54,7 +56,7 @@ function shuffle(arr) {
   return arr
 }
 
-// ---------- 地图：Voronoi 不规则区域 ----------
+// ---------- 地图：递归随机切割（非种子点分区） ----------
 
 // 保留 nx*x + ny*y <= c 的一侧
 function clipHalfPlane(poly, nx, ny, c) {
@@ -96,23 +98,54 @@ function cleanPolygon(poly) {
   return out
 }
 
-function voronoiCell(seed, seeds) {
-  let poly = [
-    { x: 0, y: 0 }, { x: MAP_W, y: 0 },
-    { x: MAP_W, y: MAP_H }, { x: 0, y: MAP_H }
-  ]
-  for (const other of seeds) {
-    if (other === seed) continue
-    const nx = other.x - seed.x
-    const ny = other.y - seed.y
-    const c = (other.x * other.x + other.y * other.y - seed.x * seed.x - seed.y * seed.y) / 2
-    poly = clipHalfPlane(poly, nx, ny, c)
-    if (poly.length === 0) break
+function polygonArea(poly) {
+  if (!poly || poly.length < 3) return 0
+  let a = 0
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]
+    const q = poly[(i + 1) % poly.length]
+    a += p.x * q.y - q.x * p.y
   }
-  return cleanPolygon(poly)
+  return Math.abs(a) / 2
+}
+
+function polygonCentroid(poly) {
+  if (!poly || !poly.length) return { x: 0, y: 0 }
+  let a = 0
+  let cx = 0
+  let cy = 0
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]
+    const q = poly[(i + 1) % poly.length]
+    const cross = p.x * q.y - q.x * p.y
+    a += cross
+    cx += (p.x + q.x) * cross
+    cy += (p.y + q.y) * cross
+  }
+  a /= 2
+  if (Math.abs(a) < 1e-9) {
+    const sx = poly.reduce((s, p) => s + p.x, 0)
+    const sy = poly.reduce((s, p) => s + p.y, 0)
+    return { x: sx / poly.length, y: sy / poly.length }
+  }
+  return { x: cx / (6 * a), y: cy / (6 * a) }
+}
+
+function pointInPolygon(x, y, poly) {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i].x
+    const yi = poly[i].y
+    const xj = poly[j].x
+    const yj = poly[j].y
+    const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
+    if (intersect) inside = !inside
+  }
+  return inside
 }
 
 function cellColor(score, maxScore) {
+  if (score <= 0) return 'hsl(220, 16%, 34%)'
   const minScore = 10
   const span = Math.max(1, (maxScore || 100) - minScore)
   const t = Math.max(0, Math.min(1, (score - minScore) / span))
@@ -122,65 +155,120 @@ function cellColor(score, maxScore) {
   return `hsl(${Math.round(hue)}, ${Math.round(sat)}%, ${Math.round(light)}%)`
 }
 
-function generateMap(cellCount, retry = 0) {
+function randomUniqueScores(count) {
+  if (count <= 0) return []
+  const set = new Set()
+  const max = Math.max(100, count * 20)
+  let guard = 0
+  while (set.size < count && guard++ < count * 400) {
+    let v = Math.round(rand(10, max) / 5) * 5
+    if (v < 10) v = 10
+    set.add(v)
+  }
+  let v = 10
+  while (set.size < count) {
+    set.add(v)
+    v += 5
+  }
+  return shuffle([...set])
+}
+
+function splitPolygon(poly, minArea, attempts = 60) {
+  const area = polygonArea(poly)
+  const center = polygonCentroid(poly)
+  const jitter = Math.sqrt(Math.max(area, 0.01)) * 0.18
+  for (let i = 0; i < attempts; i++) {
+    const angle = rand(0, Math.PI)
+    const px = center.x + rand(-jitter, jitter)
+    const py = center.y + rand(-jitter, jitter)
+    const nx = Math.cos(angle)
+    const ny = Math.sin(angle)
+    const c = nx * px + ny * py
+    const a = clipHalfPlane(poly, nx, ny, c)
+    const b = clipHalfPlane(poly, -nx, -ny, -c)
+    if (a.length < 3 || b.length < 3) continue
+    const aa = polygonArea(a)
+    const bb = polygonArea(b)
+    if (aa > minArea && bb > minArea) return [a, b]
+  }
+  return null
+}
+
+function pickRegionByArea(regions) {
+  let total = 0
+  const weights = regions.map(r => Math.pow(Math.max(polygonArea(r), 0.001), 1.25))
+  for (const w of weights) total += w
+  let roll = Math.random() * total
+  for (let i = 0; i < regions.length; i++) {
+    roll -= weights[i]
+    if (roll <= 0) return i
+  }
+  return regions.length - 1
+}
+
+function generateMap(cellCount) {
   const parsed = Math.round(Number(cellCount))
   const n = Math.max(3, Number.isFinite(parsed) ? parsed : 10)
-  const seeds = []
-  let attempts = 0
-  // 区域越多，种子间距越小；数量不设上限
-  const minGap = Math.max(1.2, Math.min(14, Math.sqrt(4000 / n) * 0.9))
-  const useGap = n <= 80
-  const maxAttempts = Math.max(n * 120, 600)
 
-  while (seeds.length < n && attempts < maxAttempts) {
-    attempts++
-    const angle = rand((-MAX_ANGLE + 2) * Math.PI / 180, (MAX_ANGLE - 2) * Math.PI / 180)
-    const r = Math.sqrt(Math.random())
-    const dist = MIN_DIST + 5 + r * (MAX_DIST - MIN_DIST - 9)
-    const x = ORIGIN.x + Math.sin(angle) * dist
-    const y = ORIGIN.y - Math.cos(angle) * dist
-    if (x < 3 || x > MAP_W - 3 || y < 4 || y > MAP_H - 8) continue
-    if (useGap && seeds.some(s => Math.hypot(s.x - x, s.y - y) < minGap)) continue
-    seeds.push({ x, y, dist })
-  }
+  const playX = BORDER
+  const playY = BORDER
+  const playW = MAP_W - BORDER * 2
+  const playH = MAP_H - BORDER * 2
+  const playArea = playW * playH
+  const minArea = Math.max(0.02, playArea / (n * 10))
 
-  // 兜底补点：保证达到管理员设置的区域数量
+  let regions = [[
+    { x: playX, y: playY },
+    { x: playX + playW, y: playY },
+    { x: playX + playW, y: playY + playH },
+    { x: playX, y: playY + playH }
+  ]]
+
   let guard = 0
-  while (seeds.length < n && guard++ < n * 8 + 1000) {
-    const angle = rand((-MAX_ANGLE + 2) * Math.PI / 180, (MAX_ANGLE - 2) * Math.PI / 180)
-    const r = Math.sqrt(Math.random())
-    const dist = MIN_DIST + 5 + r * (MAX_DIST - MIN_DIST - 9)
-    const x = ORIGIN.x + Math.sin(angle) * dist
-    const y = ORIGIN.y - Math.cos(angle) * dist
-    if (x < 1 || x > MAP_W - 1 || y < 1 || y > MAP_H - 1) continue
-    if (useGap && guard < n * 2 && seeds.some(s => Math.hypot(s.x - x, s.y - y) < minGap * 0.6)) continue
-    seeds.push({ x, y, dist })
+  while (regions.length < n && guard++ < n * 8 + 200) {
+    const idx = pickRegionByArea(regions)
+    let parts = splitPolygon(regions[idx], minArea)
+    if (!parts) parts = splitPolygon(regions[idx], 0, 120)
+    if (!parts) break
+    regions.splice(idx, 1, parts[0], parts[1])
   }
 
-  // 按距离远近分配互不相同的分值：越远越高分
-  const ranked = [...seeds].sort((a, b) => a.dist - b.dist)
-  const scoreMap = new Map(ranked.map((s, i) => [s, (i + 1) * 10]))
-  const maxScore = Math.max(10, seeds.length * 10)
+  // 出发点上方（可玩区内底边中点）所在的区域，必须是最低分 0
+  const probe = { x: playX + playW / 2, y: playY + playH - 0.5 }
+  let originIndex = regions.findIndex(poly => pointInPolygon(probe.x, probe.y, poly))
+  if (originIndex < 0) {
+    let best = Infinity
+    regions.forEach((poly, i) => {
+      const c = polygonCentroid(poly)
+      const d = Math.hypot(c.x - probe.x, c.y - probe.y)
+      if (d < best) {
+        best = d
+        originIndex = i
+      }
+    })
+  }
 
-  const cells = seeds.map((seed, idx) => {
-    const score = scoreMap.get(seed) || 10
+  const positives = randomUniqueScores(regions.length - 1)
+  let posIdx = 0
+  const maxScore = Math.max(10, ...positives, 10)
+
+  const cells = regions.map((poly, idx) => {
+    const score = idx === originIndex ? 0 : (positives[posIdx++] || 10)
+    const center = polygonCentroid(poly)
     return {
       id: idx + 1,
       score,
       color: cellColor(score, maxScore),
-      seed: { x: round1(seed.x), y: round1(seed.y) },
-      points: voronoiCell(seed, seeds)
+      seed: { x: round1(center.x), y: round1(center.y) },
+      points: cleanPolygon(poly)
     }
   })
-
-  // 极少数情况下 Voronoi 可能产生退化区域，重新生成整张地图
-  if (cells.some(c => c.points.length < 3) && retry < 4) {
-    return generateMap(cellCount, retry + 1)
-  }
 
   return {
     width: MAP_W,
     height: MAP_H,
+    border: BORDER,
+    inner: { x: playX, y: playY, w: playW, h: playH },
     origin: { x: ORIGIN.x, y: ORIGIN.y },
     minDistance: MIN_DIST,
     maxDistance: MAX_DIST,
@@ -190,13 +278,17 @@ function generateMap(cellCount, retry = 0) {
 }
 
 function findCell(map, x, y) {
-  if (!map || x < 0 || x > map.width || y < 0 || y > map.height) return null
+  if (!map) return null
+  const inner = map.inner || { x: 0, y: 0, w: map.width, h: map.height }
+  if (x < inner.x || x > inner.x + inner.w || y < inner.y || y > inner.y + inner.h) return null
+  for (const cell of map.cells) {
+    if (pointInPolygon(x, y, cell.points)) return cell
+  }
+  // 边界四舍五入兜底：找最近的中心点
   let best = null
   let bestD = Infinity
   for (const cell of map.cells) {
-    const dx = cell.seed.x - x
-    const dy = cell.seed.y - y
-    const d = dx * dx + dy * dy
+    const d = (cell.seed.x - x) ** 2 + (cell.seed.y - y) ** 2
     if (d < bestD) {
       bestD = d
       best = cell
@@ -291,7 +383,7 @@ registerGame({
   id: 'marble-score',
   name: '弹珠得分',
   icon: '🎱',
-  description: '随机生成每个区域分值互不相同的不规则地图，方向箭头与蓄力条以不同周期摆动，点击发射弹珠；支持淘汰、单轮、多轮积分、轮流积分与随机PK淘汰五种模式',
+  description: '随机生成分值互不相同的不规则地图，出发区固定0分，四周出界区也计0分；方向箭头与蓄力条以不同周期摆动，点击发射弹珠；支持淘汰、单轮、多轮积分、轮流积分与随机PK淘汰五种模式',
   category: 'skill',
   playerCount: { min: 2, max: 20 },
   duration: 3600,

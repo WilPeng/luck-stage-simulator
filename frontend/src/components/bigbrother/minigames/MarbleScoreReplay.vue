@@ -12,7 +12,7 @@
     <div class="msr-main">
       <div class="msr-map">
         <MarbleMap :map="meta.map" :throws="displayedThrows" />
-        <div class="msr-map-legend">数字 = 选手编号 · 颜色 = 选手专属颜色</div>
+        <div class="msr-map-legend">出界区 0 分 · 数字 = 选手编号 · 颜色 = 选手专属颜色</div>
         <div class="msr-round-filter">
           <span class="msr-filter-label">落点筛选</span>
           <button class="msr-filter-btn" :class="{ active: selectedRound === 'all' }" @click="selectedRound = 'all'">全部</button>

@@ -283,6 +283,9 @@ router.post('/competition', async (req, res) => {
     if (season.currentStage !== 'veto_competition') {
       return res.status(400).json({ success: false, error: '当前不是否决权竞争阶段，无法操作', code: 'WRONG_STAGE' })
     }
+    if (minigameResult && !minigameResult.winnerId) {
+      return res.status(400).json({ success: false, error: '小游戏未产生胜者', code: 'INVALID_WINNER' })
+    }
     const roundId = `round-${season.currentRound}`
 
     // 读取已有的否决权记录（必须已通过 /draw 抽取了参与者）
@@ -309,7 +312,7 @@ router.post('/competition', async (req, res) => {
     }
     // 如果有小游戏结果，使用小游戏产生的获胜者
     let winner
-    if (minigameResult && minigameResult.winnerId) {
+    if (minigameResult) {
       winner = existingRecord.participants.find(p => p.playerId === minigameResult.winnerId)
       if (!winner) {
         return res.status(400).json({ success: false, error: '小游戏获胜者不在参与者列表中', code: 'INVALID_WINNER' })
