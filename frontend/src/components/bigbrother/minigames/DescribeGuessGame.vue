@@ -1,7 +1,7 @@
 <template>
   <div class="minigame describe-guess">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">💡</div>
+      <div class="game-icon"><BBIcon name="bolt" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!started" class="game-waiting">
-      <div class="game-icon">💡</div>
+      <div class="game-icon"><BBIcon name="bolt" /></div>
       <h2>描述猜谜</h2>
       <p>根据逐条放出的描述猜出答案。每题共 {{ clueTotal }} 条描述，每条间隔放出。任意时刻可作答，每题仅 1 次。越早答对得分越高，答错或超时 0 分。</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -152,40 +152,40 @@ onUnmounted(() => {
 .describe-guess { max-width: 640px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
-.my-score { color: #b39bff; }
+.my-score { color: #9bcac3; }
 .clues { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.clue-line { display: flex; align-items: center; gap: 10px; background: #0f1b2e; border: 1px solid #b39bff33; border-radius: 8px; padding: 10px 14px; text-align: left; color: #d6e4ff; font-size: 15px; }
+.clue-line { display: flex; align-items: center; gap: 10px; background: #0f1b2e; border: 1px solid #9bcac333; border-radius: 8px; padding: 10px 14px; text-align: left; color: #d6e4ff; font-size: 15px; }
 .clue-line.dim { color: #556; justify-content: center; }
-.clue-badge { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #b39bff22; color: #b39bff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.clue-badge { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #9bcac322; color: #9bcac3; font-size: 12px; display: flex; align-items: center; justify-content: center; }
 .clue-text { flex: 1; }
 .answer-area { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 12px; }
-.ans-input { width: 220px; padding: 12px 14px; font-size: 16px; background: #17112a; border: 1px solid #b39bff44; border-radius: 8px; color: #ece7fb; outline: none; }
-.ans-input:focus { border-color: #b39bff; }
-.submit-btn { padding: 12px 24px; font-size: 15px; font-weight: 700; color: #b39bff; background: #b39bff22; border: 2px solid #b39bff; border-radius: 10px; cursor: pointer; }
+.ans-input { width: 220px; padding: 12px 14px; font-size: 16px; background: #17112a; border: 1px solid #9bcac344; border-radius: 8px; color: #edf1f0; outline: none; }
+.ans-input:focus { border-color: #9bcac3; }
+.submit-btn { padding: 12px 24px; font-size: 15px; font-weight: 700; color: #9bcac3; background: #9bcac322; border: 2px solid #9bcac3; border-radius: 10px; cursor: pointer; }
 .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.submitted { color: #b39bff; font-size: 14px; }
+.submitted { color: #9bcac3; font-size: 14px; }
 .hint { color: #7d6fa6; font-size: 13px; }
-.reveal-panel { background: #0f1b2e; border: 1px solid #b39bff44; border-radius: 12px; padding: 18px; text-align: left; }
+.reveal-panel { background: #0f1b2e; border: 1px solid #9bcac344; border-radius: 12px; padding: 18px; text-align: left; }
 .reveal-title { color: #d6e4ff; font-size: 17px; font-weight: 700; text-align: center; }
 .reveal-sub { color: #7d6fa6; font-size: 12px; text-align: center; margin: 4px 0 16px; }
 .dist-section { margin-bottom: 16px; }
-.dist-heading { color: #b39bff; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.dist-heading { color: #9bcac3; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .dist-empty { color: #556; font-size: 13px; }
 .dist-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .dist-label { flex: 0 0 48px; color: #a99bd0; font-size: 13px; }
 .dist-bar { flex: 1; height: 12px; background: #17112a; border-radius: 6px; overflow: hidden; }
-.dist-fill { height: 100%; min-width: 2px; background: linear-gradient(90deg, #7b5cff, #b39bff); border-radius: 6px; transition: width 0.3s ease; }
-.dist-fill.total { background: linear-gradient(90deg, #c9973f, #e6c988); }
+.dist-fill { height: 100%; min-width: 2px; background: #7b5cff; border-radius: 6px; transition: width 0.3s ease; }
+.dist-fill.total { background: #c9973f; }
 .dist-count { flex: 0 0 40px; text-align: right; color: #d6e4ff; font-size: 13px; }
 .reveal-panel .hint { text-align: center; margin-top: 10px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .describe-guess { padding: 12px; }
   .countdown-big { font-size: 52px; }

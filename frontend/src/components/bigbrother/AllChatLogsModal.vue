@@ -4,7 +4,7 @@
       <div class="acl-panel">
         <div class="acl-header">
           <div>
-            <div class="acl-title">📜 全部聊天记录</div>
+            <div class="acl-title"><BBIcon name="list" /> 全部聊天记录</div>
             <div class="acl-sub">冠军诞生后由管理员公开 · 所有房间、私聊与系统消息</div>
           </div>
           <button class="acl-close" @click="$emit('close')">×</button>
@@ -123,54 +123,53 @@ watch(() => props.open, (v) => {
   width: min(1100px, 96vw);
   height: min(88vh, 900px);
   display: flex; flex-direction: column;
-  background: #1b1130;
-  border: 1px solid #b39bff55;
+  background: #1c2022;
+  border: 1px solid #9bcac355;
   border-radius: 14px;
-  box-shadow: 0 24px 80px #000000aa;
   overflow: hidden;
 }
 .acl-header {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid #ffffff10;
-  background: linear-gradient(135deg, #241640, #1b1130);
+  background: #1e2021;
 }
-.acl-title { font-size: 18px; font-weight: 700; color: #ece7fb; }
-.acl-sub { font-size: 12px; color: #8f83b8; margin-top: 3px; }
-.acl-close { background: none; border: none; color: #8f83b8; font-size: 26px; cursor: pointer; line-height: 1; }
-.acl-close:hover { color: #ece7fb; }
+.acl-title { font-size: 18px; font-weight: 700; color: #edf1f0; }
+.acl-sub { font-size: 12px; color: #a0aeac; margin-top: 3px; }
+.acl-close { background: none; border: none; color: #a0aeac; font-size: 26px; cursor: pointer; line-height: 1; }
+.acl-close:hover { color: #edf1f0; }
 .acl-toolbar {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 10px 16px; border-bottom: 1px solid #ffffff10; background: #160d28;
+  padding: 10px 16px; border-bottom: 1px solid #ffffff10; background: #151718;
 }
 .acl-select, .acl-search {
-  background: #120a22; border: 1px solid #b39bff33; border-radius: 8px;
-  color: #ece7fb; font-size: 13px; padding: 7px 10px; outline: none;
+  background: #121516; border: 1px solid #9bcac333; border-radius: 8px;
+  color: #edf1f0; font-size: 13px; padding: 7px 10px; outline: none;
 }
 .acl-search { flex: 1; min-width: 180px; }
-.acl-select:focus, .acl-search:focus { border-color: #b39bff; }
-.acl-count { font-size: 12px; color: #8f83b8; white-space: nowrap; }
+.acl-select:focus, .acl-search:focus { border-color: #9bcac3; }
+.acl-count { font-size: 12px; color: #a0aeac; white-space: nowrap; }
 .acl-btn {
   padding: 7px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
-  background: #b39bff18; border: 1px solid #b39bff66; color: #b39bff;
+  background: #9bcac318; border: 1px solid #9bcac366; color: #9bcac3;
 }
-.acl-btn:hover:not(:disabled) { background: #b39bff28; }
+.acl-btn:hover:not(:disabled) { background: #9bcac328; }
 .acl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .acl-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-.acl-empty { text-align: center; color: #6b5f92; font-size: 14px; padding: 40px 0; }
+.acl-empty { text-align: center; color: #6d7879; font-size: 14px; padding: 40px 0; }
 .acl-msg {
   padding: 9px 12px; border-radius: 10px;
   background: #ffffff05; border: 1px solid #ffffff10;
 }
-.acl-msg.admin { border-color: #e6c98844; background: #e6c98808; }
+.acl-msg.admin { border-color: #d8c59d44; background: #d8c59d08; }
 .acl-msg.system { border-color: #4488ff33; background: #4488ff08; }
 .acl-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .acl-room {
-  font-size: 11px; color: #c9a6ff; background: #b39bff18;
-  border: 1px solid #b39bff33; border-radius: 6px; padding: 1px 8px;
+  font-size: 11px; color: #aeb9ba; background: #9bcac318;
+  border: 1px solid #9bcac333; border-radius: 6px; padding: 1px 8px;
 }
-.acl-sender { font-size: 13px; font-weight: 600; color: #ece7fb; }
-.acl-sender.admin { color: #e6c988; }
-.acl-time { font-size: 11px; color: #6b5f92; margin-left: auto; }
+.acl-sender { font-size: 13px; font-weight: 600; color: #edf1f0; }
+.acl-sender.admin { color: #d8c59d; }
+.acl-time { font-size: 11px; color: #6d7879; margin-left: auto; }
 .acl-content { margin-top: 5px; font-size: 14px; color: #ddd; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
 </style>

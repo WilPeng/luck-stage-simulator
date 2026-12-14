@@ -7,14 +7,14 @@
       :title="notify.enabled ? '提醒已开启，点击设置' : '提醒已关闭，点击开启'"
       @click="open = !open"
     >
-      <span class="notify-icon">{{ notify.enabled ? '🔔' : '🔕' }}</span>
+      <span class="notify-icon"><BBIcon :name="notify.enabled ? 'bell' : 'bell-off'" /></span>
       <span class="notify-label">{{ notify.enabled ? '提醒已开启' : '提醒已关闭' }}</span>
       <span v-if="notify.enabled && notify.permission === 'default'" class="notify-dot"></span>
     </button>
 
     <div v-if="open" class="notify-popover" @click.stop>
       <div class="np-head">
-        <span>🔔 消息提醒</span>
+        <span><BBIcon name="bell" /> 消息提醒</span>
         <button type="button" class="np-close" @click="open = false">✕</button>
       </div>
 
@@ -51,7 +51,7 @@
       <div class="np-sounds">
         <div class="np-sounds-head">
           <span>新消息提示音</span>
-          <button type="button" class="np-preview-btn" @click="preview('message')">▶ 试听</button>
+          <button type="button" class="np-preview-btn" @click="preview('message')"><BBIcon name="play" /> 试听</button>
         </div>
         <div class="np-sound-list">
           <button
@@ -64,7 +64,7 @@
           >
             <span class="np-radio"></span>
             <span class="np-sound-name">{{ opt.label }}</span>
-            <span class="np-play">▶</span>
+            <span class="np-play"><BBIcon name="play" /></span>
           </button>
         </div>
       </div>
@@ -72,7 +72,7 @@
       <div class="np-sounds">
         <div class="np-sounds-head">
           <span>比赛召集提示音</span>
-          <button type="button" class="np-preview-btn" @click="preview('summon')">▶ 试听</button>
+          <button type="button" class="np-preview-btn" @click="preview('summon')"><BBIcon name="play" /> 试听</button>
         </div>
         <div class="np-sound-list">
           <button
@@ -85,7 +85,7 @@
           >
             <span class="np-radio"></span>
             <span class="np-sound-name">{{ opt.label }}</span>
-            <span class="np-play">▶</span>
+            <span class="np-play"><BBIcon name="play" /></span>
           </button>
         </div>
       </div>
@@ -163,27 +163,21 @@ onUnmounted(() => {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 8px;
-  border: 1px solid #b39bff44;
+  border: 1px solid #9bcac344;
   background: transparent;
-  color: #8f83b8;
+  color: #a0aeac;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s;
 }
-.notify-trigger:hover { background: #b39bff15; color: #b39bff; }
-.notify-trigger.active { color: #e6c988; border-color: #e6c98866; background: #e6c98812; }
+.notify-trigger:hover { background: #9bcac315; color: #9bcac3; }
+.notify-trigger.active { color: #d8c59d; border-color: #d8c59d66; background: #d8c59d12; }
 .notify-icon { font-size: 14px; line-height: 1; }
 .notify-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #ff6b6b;
-  box-shadow: 0 0 0 3px #ff6b6b33;
-  animation: np-pulse 1.8s infinite;
-}
-@keyframes np-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
 }
 .notify-popover {
   position: absolute;
@@ -195,17 +189,16 @@ onUnmounted(() => {
   max-height: calc(100vh - 96px);
   overflow-y: auto;
   padding: 14px;
-  background: linear-gradient(135deg, #2a1a4a, #1b1130);
-  border: 1px solid #b39bff55;
+  background: #2c3234;
+  border: 1px solid #9bcac355;
   border-radius: 12px;
-  box-shadow: 0 16px 40px #00000088;
   text-align: left;
 }
 .np-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #e6c988;
+  color: #d8c59d;
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 12px;
@@ -213,14 +206,14 @@ onUnmounted(() => {
 .np-close {
   background: none;
   border: none;
-  color: #8f83b8;
+  color: #a0aeac;
   cursor: pointer;
   font-size: 14px;
 }
 .np-row { display: flex; align-items: flex-start; gap: 12px; }
 .np-text { flex: 1; min-width: 0; }
-.np-title { color: #ece7fb; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
-.np-desc { color: #8f83b8; font-size: 11px; line-height: 1.5; }
+.np-title { color: #edf1f0; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.np-desc { color: #a0aeac; font-size: 11px; line-height: 1.5; }
 .np-switch {
   flex: none;
   width: 42px;
@@ -237,11 +230,11 @@ onUnmounted(() => {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #8f83b8;
+  background: #a0aeac;
   transition: all 0.2s;
 }
-.np-switch.on { background: #e6c98844; border-color: #e6c98888; }
-.np-switch.on span { transform: translateX(18px); background: #e6c988; }
+.np-switch.on { background: #d8c59d44; border-color: #d8c59d88; }
+.np-switch.on span { transform: translateX(18px); background: #d8c59d; }
 .np-permission {
   display: flex;
   align-items: flex-start;
@@ -251,7 +244,7 @@ onUnmounted(() => {
   border-radius: 7px;
   background: #ffffff06;
   border: 1px solid #ffffff10;
-  color: #a99bd0;
+  color: #a4afb0;
   font-size: 11px;
   line-height: 1.45;
 }
@@ -261,48 +254,48 @@ onUnmounted(() => {
   height: 7px;
   margin-top: 3px;
   border-radius: 50%;
-  background: #8f83b8;
+  background: #a0aeac;
 }
 .np-permission.granted { color: #8ee6b0; background: #22c55e14; border-color: #22c55e33; }
 .np-permission.granted .np-perm-dot { background: #8ee6b0; }
 .np-permission.denied { color: #ff9b9b; background: #ff444412; border-color: #ff444433; }
 .np-permission.denied .np-perm-dot { background: #ff6b6b; }
-.np-permission.default .np-perm-dot { background: #e6c988; }
+.np-permission.default .np-perm-dot { background: #d8c59d; }
 .np-btn {
   width: 100%;
   padding: 7px 10px;
   border-radius: 7px;
-  border: 1px solid #b39bff44;
+  border: 1px solid #9bcac344;
   background: transparent;
-  color: #b39bff;
+  color: #9bcac3;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s;
 }
-.np-btn:hover { background: #b39bff18; }
-.np-btn-primary { border-color: #e6c98866; color: #e6c988; }
-.np-btn-primary:hover { background: #e6c98818; }
+.np-btn:hover { background: #9bcac318; }
+.np-btn-primary { border-color: #d8c59d66; color: #d8c59d; }
+.np-btn-primary:hover { background: #d8c59d18; }
 .np-sounds { margin-top: 14px; }
 .np-sounds-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 7px;
-  color: #cfc4ea;
+  color: #cad5d6;
   font-size: 12px;
   font-weight: 600;
 }
 .np-preview-btn {
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid #b39bff44;
+  border: 1px solid #9bcac344;
   background: transparent;
-  color: #b39bff;
+  color: #9bcac3;
   font-size: 10px;
   cursor: pointer;
   transition: all 0.2s;
 }
-.np-preview-btn:hover { background: #b39bff18; }
+.np-preview-btn:hover { background: #9bcac318; }
 .np-sound-list { display: flex; flex-direction: column; gap: 5px; }
 .np-sound {
   display: flex;
@@ -313,30 +306,30 @@ onUnmounted(() => {
   border-radius: 7px;
   border: 1px solid #ffffff12;
   background: #ffffff05;
-  color: #a99bd0;
+  color: #a4afb0;
   font-size: 12px;
   text-align: left;
   cursor: pointer;
   transition: all 0.2s;
 }
-.np-sound:hover { background: #b39bff12; border-color: #b39bff44; }
-.np-sound.selected { background: #e6c98812; border-color: #e6c98866; color: #e6c988; }
+.np-sound:hover { background: #9bcac312; border-color: #9bcac344; }
+.np-sound.selected { background: #d8c59d12; border-color: #d8c59d66; color: #d8c59d; }
 .np-radio {
   flex: none;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  border: 1px solid #6b5f92;
+  border: 1px solid #6d7879;
   transition: all 0.2s;
 }
 .np-sound.selected .np-radio {
-  border-color: #e6c988;
-  background: radial-gradient(circle, #e6c988 0 42%, transparent 46%);
+  border-color: #d8c59d;
+  background: transparent;
 }
 .np-sound-name { flex: 1; min-width: 0; }
-.np-play { flex: none; font-size: 9px; color: #7d6fa6; }
-.np-sound.selected .np-play { color: #e6c988; }
-.np-tip { margin-top: 12px; color: #6b5f92; font-size: 10px; line-height: 1.4; }
+.np-play { flex: none; font-size: 9px; color: #7c8788; }
+.np-sound.selected .np-play { color: #d8c59d; }
+.np-tip { margin-top: 12px; color: #6d7879; font-size: 10px; line-height: 1.4; }
 
 @media (max-width: 768px) {
   .notify-label { display: none; }

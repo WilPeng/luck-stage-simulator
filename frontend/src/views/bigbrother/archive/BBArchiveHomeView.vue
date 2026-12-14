@@ -4,7 +4,6 @@
     <template v-else>
       <section class="hero-card">
         <div class="hero-main">
-          <div class="hero-kicker">历史赛季归档</div>
           <h1>{{ archive?.name || events?.season?.name || '历史赛季' }}</h1>
           <div class="hero-meta">
             <span>共 {{ season.totalRounds || 0 }} 轮</span>
@@ -15,7 +14,7 @@
           </div>
         </div>
         <div v-if="championName" class="champion-box">
-          <div class="champion-crown">🏆</div>
+          <div class="champion-crown"><BBIcon name="trophy" /></div>
           <div>
             <div class="champion-label">本赛季冠军</div>
             <div class="champion-name">{{ championName }}</div>
@@ -26,19 +25,19 @@
 
       <section class="stat-grid">
         <div class="stat-card">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"><BBIcon name="users" /></div>
           <div><div class="stat-value">{{ players.length }}</div><div class="stat-label">参赛选手</div></div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">📅</div>
+          <div class="stat-icon"><BBIcon name="calendar" /></div>
           <div><div class="stat-value">{{ season.totalRounds || 0 }}</div><div class="stat-label">赛季轮次</div></div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">💬</div>
+          <div class="stat-icon"><BBIcon name="chat" /></div>
           <div><div class="stat-value">{{ archive?.counts?.BBChatMessage ?? '—' }}</div><div class="stat-label">聊天记录</div></div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">🎬</div>
+          <div class="stat-icon"><BBIcon name="camera" /></div>
           <div><div class="stat-value">{{ archive?.counts?.BBMinigameReplay ?? '—' }}</div><div class="stat-label">小游戏复盘</div></div>
         </div>
       </section>
@@ -55,7 +54,7 @@
             <div class="player-info">
               <div class="player-name">
                 {{ p.name }}
-                <span v-if="p.id === championId" class="crown">👑</span>
+                <span v-if="p.id === championId" class="crown"><BBIcon name="crown" /></span>
               </div>
               <div class="player-status">{{ statusLabel(p.status) }}</div>
             </div>
@@ -132,51 +131,45 @@ onMounted(load)
 
 <style scoped>
 .archive-home { display: flex; flex-direction: column; gap: 18px; }
-.empty { color: #8f83b8; text-align: center; padding: 30px; font-size: 14px; }
+.empty { color: #a0aeac; text-align: center; padding: 30px; font-size: 14px; }
 .hero-card {
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  padding: 26px 28px; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(74, 50, 120, 0.55), rgba(28, 16, 54, 0.85));
-  border: 1px solid rgba(230, 201, 136, 0.28);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--bb-border);
 }
-.hero-kicker { font-size: 12px; letter-spacing: 2px; color: #c9a24f; text-transform: uppercase; }
 .hero-main h1 { margin: 8px 0 10px; font-size: 28px; color: #fff; }
-.hero-meta { display: flex; gap: 7px; flex-wrap: wrap; font-size: 13px; color: #b3a6d6; }
+.hero-meta { display: flex; gap: 7px; flex-wrap: wrap; font-size: 13px; color: #aeb9ba; }
 .champion-box {
-  display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 14px;
-  background: linear-gradient(135deg, rgba(230, 201, 136, 0.16), rgba(120, 80, 40, 0.16));
-  border: 1px solid rgba(230, 201, 136, 0.45);
+  display: flex; align-items: center; gap: 14px; color: var(--bb-text-secondary);
 }
 .champion-crown { font-size: 34px; }
-.champion-label { font-size: 11px; color: #b3a6d6; letter-spacing: 1px; }
+.champion-label { font-size: 11px; color: #aeb9ba; letter-spacing: 1px; }
 .champion-name { font-size: 22px; font-weight: 700; color: #f4d98d; margin-top: 2px; }
-.runner-up { font-size: 12px; color: #cbbfe6; margin-top: 4px; }
+.runner-up { font-size: 12px; color: #c5d0d1; margin-top: 4px; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 .stat-card {
-  display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 12px;
-  background: rgba(30, 18, 54, 0.75); border: 1px solid rgba(179, 155, 255, 0.16);
+  display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bb-border);
 }
 .stat-icon { font-size: 26px; }
-.stat-value { font-size: 20px; font-weight: 700; color: #ece7fb; }
-.stat-label { font-size: 12px; color: #8f83b8; margin-top: 2px; }
-.panel { padding: 20px 22px; border-radius: 14px; background: rgba(30, 18, 54, 0.7); border: 1px solid rgba(179, 155, 255, 0.16); }
+.stat-value { font-size: 20px; font-weight: 700; color: #edf1f0; }
+.stat-label { font-size: 12px; color: #a0aeac; margin-top: 2px; }
+.panel { padding-block-start: 8px; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.panel-head h2 { margin: 0; font-size: 17px; color: #f2ecff; }
-.link { color: #b39bff; font-size: 13px; text-decoration: none; }
-.link:hover { color: #e6c988; }
+.panel-head h2 { margin: 0; font-size: 17px; color: #ecf7f8; }
+.link { color: #9bcac3; font-size: 13px; text-decoration: none; }
+.link:hover { color: #d8c59d; }
 .player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .player-card {
-  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--bb-border);
 }
-.player-card.champion { border-color: rgba(230, 201, 136, 0.6); background: rgba(230, 201, 136, 0.08); }
+.player-card.champion .crown { color: var(--bb-gold); }
 .player-card.walked { opacity: 0.65; }
-.player-name { font-size: 14px; color: #ece7fb; display: flex; align-items: center; gap: 5px; }
+.player-name { font-size: 14px; color: #edf1f0; display: flex; align-items: center; gap: 5px; }
 .crown { font-size: 13px; }
-.player-status { font-size: 11px; color: #8f83b8; margin-top: 3px; }
+.player-status { font-size: 11px; color: #a0aeac; margin-top: 3px; }
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-.info-item { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.03); }
-.info-item span { font-size: 12px; color: #8f83b8; }
-.info-item b { font-size: 14px; color: #ece7fb; font-weight: 600; }
+.info-item { display: flex; flex-direction: column; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--bb-border); }
+.info-item span { font-size: 12px; color: #a0aeac; }
+.info-item b { font-size: 14px; color: #edf1f0; font-weight: 600; }
 </style>

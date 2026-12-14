@@ -1,7 +1,7 @@
 <template>
   <div class="minigame quick-math">
     <div v-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🧮</div>
+      <div class="game-icon"><BBIcon name="list" /></div>
       <h2>快速算术</h2>
       <p>完成10道两位数加减法，用时最短者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -21,18 +21,18 @@
             @keyup.enter="submitAnswer" />
           <button class="submit-btn" :disabled="cooling" @click="submitAnswer">{{ cooling ? `冷却 ${coolRemain}s` : '确认' }}</button>
         </div>
-        <div v-if="cooling" class="result-feedback wrong">❌ 答错，{{ coolRemain }} 秒后可重试</div>
+        <div v-if="cooling" class="result-feedback wrong"><BBIcon name="close" /> 答错，{{ coolRemain }} 秒后可重试</div>
         <div v-else-if="lastResult" class="result-feedback" :class="{ correct: lastResult.correct, wrong: !lastResult.correct }">
-          {{ lastResult.correct ? '✅ 正确！' : lastResult.retryUsed ? '已使用免冷却重试，可以立即作答' : '❌ 错误，请重试' }}
+          {{ lastResult.correct ? '正确！' : lastResult.retryUsed ? '已使用免冷却重试，可以立即作答' : '错误，请重试' }}
         </div>
       </div>
       <div v-else class="completed">
-        <span class="done-msg">✅ 全部完成！等待其他玩家...</span>
+        <span class="done-msg">全部完成！等待其他玩家...</span>
       </div>
     </div>
 
     <div v-else class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '未知' }}</span>
@@ -92,32 +92,32 @@ onUnmounted(() => { if (cooldownTimer) clearInterval(cooldownTimer) })
 .retry-benefit { margin-left: 8px; color: #f4d79c; }
 .quick-math { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #ece7fb; margin-bottom: 8px; }
-.game-waiting p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
+.game-waiting p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { margin-bottom: 24px; color: #8f83b8; font-size: 14px; }
-.question { font-size: 36px; font-weight: 700; color: #ece7fb; margin-bottom: 20px; }
+.game-header { margin-bottom: 24px; color: #a0aeac; font-size: 14px; }
+.question { font-size: 36px; font-weight: 700; color: #edf1f0; margin-bottom: 20px; }
 .answer-input { display: flex; gap: 12px; justify-content: center; align-items: center; }
 .math-input {
-  background: #1b1130; border: 2px solid #b39bff44; color: #ece7fb; padding: 10px 16px;
+  background: #1c2022; border: 2px solid #9bcac344; color: #edf1f0; padding: 10px 16px;
   border-radius: 8px; font-size: 24px; width: 140px; text-align: center; outline: none;
 }
-.math-input:focus { border-color: #b39bff; }
+.math-input:focus { border-color: #9bcac3; }
 .submit-btn {
-  background: #b39bff22; border: 1px solid #b39bff; color: #b39bff; padding: 10px 24px;
+  background: #9bcac322; border: 1px solid #9bcac3; color: #9bcac3; padding: 10px 24px;
   border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.2s;
 }
-.submit-btn:hover { background: #b39bff33; }
+.submit-btn:hover { background: #9bcac333; }
 .result-feedback { margin-top: 12px; font-size: 16px; font-weight: 600; }
-.result-feedback.correct { color: #b39bff; }
+.result-feedback.correct { color: #9bcac3; }
 .result-feedback.wrong { color: #ff4444; }
 .completed { margin-top: 40px; }
-.done-msg { font-size: 18px; color: #b39bff; }
-.game-finished h2 { font-size: 22px; color: #ece7fb; margin-bottom: 16px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.done-msg { font-size: 18px; color: #9bcac3; }
+.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
+.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .quick-math { padding: 12px; }
   .countdown-big { font-size: 52px; }

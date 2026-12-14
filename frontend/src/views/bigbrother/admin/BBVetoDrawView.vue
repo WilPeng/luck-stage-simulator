@@ -8,12 +8,12 @@
         </div>
       </div>
       <div class="wb-page-tools">
-        <button v-if="veto?.winnerId" class="bb-btn bb-btn-danger header-undo" @click="undoVetoCompetition">↩ 撤销 POV 产生</button>
+        <button v-if="veto?.winnerId" class="bb-btn bb-btn-danger header-undo" @click="undoVetoCompetition"><BBIcon name="back" /> 撤销 POV 产生</button>
       </div>
     </header>
 
     <div v-if="twistInfo?.isNoPendantChallenge" class="twist-info-bar">
-      <span class="twist-item no-pendant">🚫 无护符挑战：本轮跳过否决权，无人持有否决权</span>
+      <span class="twist-item no-pendant"><BBIcon name="warning" /> 无护符挑战：本轮跳过否决权，无人持有否决权</span>
     </div>
 
     <div v-else class="veto-draw-workspace">
@@ -23,16 +23,16 @@
       </section>
       <div class="wb-lanes wb-draw-state">
         <div v-if="veto?.winnerId" class="veto-winner-banner">
-          <span class="banner-icon">🛡️</span>
+          <span class="banner-icon"><BBIcon name="shield" /></span>
           <div class="banner-text">
             <div class="banner-title">{{ veto.winnerName }} 赢得否决权！</div>
-            <div class="banner-sub">{{ veto.used ? '✅ 已使用否决权' : '⏳ 尚未使用（进入否决权会议阶段后可救人或跳过）' }}</div>
+            <div class="banner-sub">{{ veto.used ? '已使用否决权' : '尚未使用（进入否决权会议阶段后可救人或跳过）' }}</div>
           </div>
         </div>
 
         <!-- 当前状态 -->
         <div v-if="veto" class="veto-card" :class="{ drawn: veto.participants?.length > 0 }">
-          <div class="veto-icon">🎲</div>
+          <div class="veto-icon"><BBIcon name="game" /></div>
           <div class="veto-info">
             <div class="veto-label">否决权抽选状态</div>
             <div v-if="veto.participants && veto.participants.length > 0" class="veto-participants">
@@ -52,7 +52,7 @@
                   {{ p.playerName }}
                   <span v-if="p.playerId === hohId" class="role-badge hoh-badge">HOH</span>
                   <span v-if="nomineeIds.includes(p.playerId)" class="role-badge nominee-badge">提名</span>
-                  <span v-if="p.playerId === veto.winnerId" class="role-badge winner-badge">🏆</span>
+                  <span v-if="p.playerId === veto.winnerId" class="role-badge winner-badge"><BBIcon name="trophy" /></span>
                   <span v-if="p.source === 'drawn'" class="role-badge random-badge">抽中</span>
                   <span v-if="p.source === 'default' && p.playerId !== hohId && !nomineeIds.includes(p.playerId)" class="role-badge default-badge">必定</span>
                   <span v-if="p.source === 'picked'" class="role-badge picked-badge">
@@ -68,7 +68,7 @@
         </div>
       </div>
       <div v-if="canPick.length > 0" class="pick-section wb-panel">
-        <h3>🎯 房客自选</h3>
+        <h3>房客自选</h3>
         <p class="pick-hint">以下被抽中的HOH/提名者可从其他房客中各选1人加入POV：</p>
         <div v-for="picker in canPick" :key="picker.playerId" class="pick-row">
           <div class="pick-row-header">
@@ -101,8 +101,8 @@
         <h3>操作</h3>
         <div class="action-buttons">
           <button class="bb-btn bb-btn-draw" @click="drawParticipants" :disabled="drawing">
-            <span v-if="drawing" class="drawing-spin">🎲</span>
-            <span v-else>🎲</span>
+            <span v-if="drawing" class="drawing-spin"><BBIcon name="game" /></span>
+            <span v-else><BBIcon name="game" /></span>
             {{ drawing ? '抽取中...' : veto?.participants?.length ? '重新抽取参与者' : '抽取参与者' }}
           </button>
           <button
@@ -110,7 +110,7 @@
             class="bb-btn bb-btn-minigame"
             @click="showMinigameModal = true"
           >
-            🎮 小游戏竞争
+            <BBIcon name="game" /> 小游戏竞争
           </button>
           <button
             v-if="veto?.participants?.length && !veto?.winnerId && allPicksDone"
@@ -118,7 +118,7 @@
             @click="runCompetition"
             :disabled="competing"
           >
-            🏆 随机否决权
+            <BBIcon name="trophy" /> 随机否决权
           </button>
         </div>
         <!-- 小游戏房间状态 -->
@@ -126,11 +126,11 @@
           <span class="status-badge">{{ statusText }}</span>
           <span class="status-info">{{ activeRoom.minigameId }} · {{ activeRoom.participants.length }}人<template v-if="activeRoom.targetScore"> · 目标 {{ activeRoom.targetScore }}</template></span>
           <div class="room-actions">
-            <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="▶ 开始比赛" @start="startMinigame" />
+            <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="开始比赛" @start="startMinigame" />
             <button v-if="activeRoom.status === 'waiting'" class="bb-btn bb-btn-danger" @click="stopMinigame">✕ 取消房间</button>
-            <button v-if="activeRoom.status === 'playing'" class="bb-btn bb-btn-warn" @click="pauseMinigame">⏸ 暂停</button>
-            <button v-if="activeRoom.status === 'paused'" class="bb-btn bb-btn-primary" @click="resumeMinigame">▶ 恢复</button>
-            <button v-if="activeRoom.status === 'playing' || activeRoom.status === 'paused'" class="bb-btn bb-btn-danger" @click="stopMinigame">⏹ 停止</button>
+            <button v-if="activeRoom.status === 'playing'" class="bb-btn bb-btn-warn" @click="pauseMinigame"><BBIcon name="pause" /> 暂停</button>
+            <button v-if="activeRoom.status === 'paused'" class="bb-btn bb-btn-primary" @click="resumeMinigame"><BBIcon name="play" /> 恢复</button>
+            <button v-if="activeRoom.status === 'playing' || activeRoom.status === 'paused'" class="bb-btn bb-btn-danger" @click="stopMinigame"><BBIcon name="stop" /> 停止</button>
           </div>
         </div>
 
@@ -140,7 +140,7 @@
 
         <!-- 目标设置确认创建 -->
         <div v-if="selectedMinigameId" class="target-setup">
-          <div class="target-setup-title">🎮 已选择「{{ selectedMinigameId }}」，设置胜出目标（可选）</div>
+          <div class="target-setup-title"><BBIcon name="game" /> 已选择「{{ selectedMinigameId }}」，设置胜出目标（可选）</div>
           <div class="target-setup-row">
             <input v-model.number="targetScore" type="number" min="1" class="target-input" :placeholder="targetInputHint" />
             <button class="bb-btn bb-btn-primary" :disabled="creating" @click="createRoomWithTarget">✓ 创建房间</button>
@@ -150,7 +150,7 @@
 
         <!-- 实时进度（管理员观察） -->
         <div v-if="activeRoom && progress" class="progress-panel">
-          <div class="progress-title">📊 实时进度</div>
+          <div class="progress-title"><BBIcon name="list" /> 实时进度</div>
           <table class="progress-table">
             <thead>
               <tr><th>选手</th><th>当前进度</th><th>状态</th></tr>
@@ -174,7 +174,7 @@
                   </div>
                 </td>
                 <td class="p-status">
-                  <span v-if="activeRoom?.winner?.playerId === row.playerId" class="win-badge">🏆 胜者</span>
+                  <span v-if="activeRoom?.winner?.playerId === row.playerId" class="win-badge"><BBIcon name="trophy" /> 胜者</span>
                   <span v-else-if="(row as any).done" class="done-badge">✓ 完成</span>
                   <span v-else class="playing-badge">进行中</span>
                 </td>
@@ -185,7 +185,7 @@
 
         <!-- 手动指定胜者 -->
         <div v-if="activeRoom && activeRoom.status !== 'finished'" class="manual-winner">
-          <div class="manual-winner-title">🏆 手动指定胜者并结束比赛</div>
+          <div class="manual-winner-title"><BBIcon name="trophy" /> 手动指定胜者并结束比赛</div>
           <div class="manual-winner-row">
             <select v-model="selectingManualWinnerId" class="pick-select">
               <option value="">-- 选择胜者 --</option>
@@ -194,7 +194,7 @@
               </option>
             </select>
             <button class="bb-btn bb-btn-primary" :disabled="!selectingManualWinnerId || settingWinner" @click="confirmManualWinner">
-              {{ settingWinner ? '确认中...' : '🏆 指定胜者' }}
+              {{ settingWinner ? '确认中...' : '指定胜者' }}
             </button>
           </div>
         </div>
@@ -218,7 +218,7 @@
 
     <!-- POV 抽卡（存活 > 6） -->
     <div class="card-draw-section wb-panel">
-      <h3>🃏 POV 抽卡（存活 &gt; 6 时使用）</h3>
+      <h3>POV 抽卡（存活 &gt; 6 时使用）</h3>
       <VetoCardDraw :state="cardState" :isAdmin="true" :canDeal="true" @deal="dealCards" @draw="drawCard" />
     </div>
   </div>
@@ -702,62 +702,62 @@ onUnmounted(stopProgressPolling)
 .bb-veto-draw { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .header-undo { margin-left: auto; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
 
-.twist-info-bar { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
-.twist-item { font-size: 13px; color: #a99bd0; }
-.twist-item.no-pendant { color: #e6c988; }
+.twist-info-bar { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
+.twist-item { font-size: 13px; color: #a4afb0; }
+.twist-item.no-pendant { color: #d8c59d; }
 
 /* 获胜者横幅 */
 .veto-winner-banner {
   display: flex; align-items: center; gap: 16px;
-  background: linear-gradient(135deg, #e6c98822, #ff880015);
-  border: 1px solid #e6c988;
+  background: #d8c59d22;
+  border: 1px solid #d8c59d;
   border-radius: 12px;
   padding: 18px 22px;
   margin-bottom: 16px;
 }
 .veto-winner-banner .banner-icon { font-size: 40px; }
 .veto-winner-banner .banner-text { flex: 1; }
-.veto-winner-banner .banner-title { font-size: 20px; font-weight: 700; color: #e6c988; }
-.veto-winner-banner .banner-sub { font-size: 13px; color: #a99bd0; margin-top: 4px; }
+.veto-winner-banner .banner-title { font-size: 20px; font-weight: 700; color: #d8c59d; }
+.veto-winner-banner .banner-sub { font-size: 13px; color: #a4afb0; margin-top: 4px; }
 
 /* 步骤说明 */
-.step-card { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.step-title { font-size: 16px; font-weight: 600; color: #ece7fb; margin-bottom: 12px; }
+.step-card { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.step-title { font-size: 16px; font-weight: 600; color: #edf1f0; margin-bottom: 12px; }
 .step-list { list-style: none; padding: 0; margin: 0; }
-.step-list li { font-size: 13px; color: #a99bd0; padding: 6px 0; padding-left: 20px; position: relative; }
-.step-list li::before { content: '•'; position: absolute; left: 6px; color: #b39bff; }
-.step-list strong { color: #b39bff; }
+.step-list li { font-size: 13px; color: #a4afb0; padding: 6px 0; padding-left: 20px; position: relative; }
+.step-list li::before { content: '•'; position: absolute; left: 6px; color: #9bcac3; }
+.step-list strong { color: #9bcac3; }
 
 /* 否决权卡片 */
-.veto-card { background: linear-gradient(135deg, #1b1130, #2a1a4a); border: 1px solid #4a3d6e; border-radius: 12px; padding: 24px; display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
-.veto-card.drawn { border-color: #b39bff44; }
+.veto-card { background: #1c2022; border: 1px solid #4a5556; border-radius: 12px; padding: 24px; display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
+.veto-card.drawn { border-color: #9bcac344; }
 .veto-icon { font-size: 48px; flex-shrink: 0; }
 .veto-info { flex: 1; }
-.veto-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; margin-bottom: 8px; }
-.no-draw p { color: #6b5f92; font-size: 14px; }
+.veto-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; margin-bottom: 8px; }
+.no-draw p { color: #6d7879; font-size: 14px; }
 
 .veto-participants { margin-top: 0; }
-.veto-subtitle { font-size: 13px; color: #a99bd0; margin-bottom: 12px; }
-.has-winner { color: #e6c988; font-weight: 600; }
+.veto-subtitle { font-size: 13px; color: #a4afb0; margin-bottom: 12px; }
+.has-winner { color: #d8c59d; font-weight: 600; }
 
 .participant-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .participant-tag {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 14px;
-  background: #1b1130;
-  border: 1px solid #b39bff22;
+  background: #1c2022;
+  border: 1px solid #9bcac322;
   border-radius: 8px;
-  font-size: 13px; color: #cfc4ea;
+  font-size: 13px; color: #cad5d6;
   transition: all 0.2s;
 }
 .participant-tag.winner {
-  border-color: #e6c988; background: #e6c98810; color: #e6c988; font-weight: 600;
+  border-color: #d8c59d; background: #d8c59d10; color: #d8c59d; font-weight: 600;
 }
 .participant-tag.picked {
-  border-color: #aa44ff44; background: #aa44ff10;
+  border-color: #434c4e44; background: #434c4e10;
 }
 
 .role-badge {
@@ -765,25 +765,25 @@ onUnmounted(stopProgressPolling)
 }
 .hoh-badge { background: #4488ff22; color: #4488ff; border: 1px solid #4488ff33; }
 .nominee-badge { background: #ff444422; color: #ff4444; border: 1px solid #ff444433; }
-.winner-badge { background: #e6c98822; color: #e6c988; border: 1px solid #e6c98833; font-size: 12px; padding: 0 4px; }
-.random-badge { background: #b39bff15; color: #b39bff; border: 1px solid #b39bff33; }
+.winner-badge { background: #d8c59d22; color: #d8c59d; border: 1px solid #d8c59d33; font-size: 12px; padding: 0 4px; }
+.random-badge { background: #9bcac315; color: #9bcac3; border: 1px solid #9bcac333; }
 .default-badge { background: #4488ff15; color: #4488ff; border: 1px solid #4488ff33; }
-.picked-badge { background: #aa44ff22; color: #aa44ff; border: 1px solid #aa44ff33; }
-.picked-badge small { color: #aa44ff88; font-size: 10px; }
+.picked-badge { background: #434c4e22; color: #434c4e; border: 1px solid #434c4e33; }
+.picked-badge small { color: #434c4e88; font-size: 10px; }
 
 /* 自选区域 */
 .pick-section {
-  background: linear-gradient(135deg, #1b1130, #2a1a4a);
-  border: 1px solid #aa44ff44;
+  background: #1c2022;
+  border: 1px solid #434c4e44;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
 }
-.pick-section h3 { margin: 0 0 4px; font-size: 16px; color: #ece7fb; }
-.pick-hint { font-size: 13px; color: #8f83b8; margin: 0 0 16px; }
+.pick-section h3 { margin: 0 0 4px; font-size: 16px; color: #edf1f0; }
+.pick-hint { font-size: 13px; color: #a0aeac; margin: 0 0 16px; }
 .pick-row {
-  background: #1b1130;
-  border: 1px solid #b39bff11;
+  background: #1c2022;
+  border: 1px solid #9bcac311;
   border-radius: 8px;
   padding: 12px 16px;
   margin-bottom: 10px;
@@ -793,40 +793,40 @@ onUnmounted(stopProgressPolling)
   display: flex; align-items: center; gap: 8px;
   margin-bottom: 10px;
 }
-.picker-name { font-size: 14px; font-weight: 600; color: #ece7fb; }
+.picker-name { font-size: 14px; font-weight: 600; color: #edf1f0; }
 .picker-role {
   font-size: 10px; padding: 1px 8px; border-radius: 4px; font-weight: 500;
 }
 .picker-role.hoh { background: #4488ff22; color: #4488ff; border: 1px solid #4488ff33; }
 .picker-role.nominee { background: #ff444422; color: #ff4444; border: 1px solid #ff444433; }
-.pick-done-badge { font-size: 12px; color: #b39bff; margin-left: auto; }
+.pick-done-badge { font-size: 12px; color: #9bcac3; margin-left: auto; }
 .pick-row-actions { display: flex; gap: 10px; align-items: center; }
 .pick-select {
   flex: 1;
-  background: #221540; border: 1px solid #b39bff22; color: #cfc4ea;
+  background: #1d1f20; border: 1px solid #9bcac322; color: #cad5d6;
   padding: 8px 12px; border-radius: 6px; font-size: 13px; outline: none;
 }
-.pick-select:focus { border-color: #aa44ff44; }
-.pick-select option { background: #221540; color: #cfc4ea; }
+.pick-select:focus { border-color: #434c4e44; }
+.pick-select option { background: #1d1f20; color: #cad5d6; }
 
 .bb-btn-pick {
-  border-color: #aa44ff44 !important; color: #aa44ff !important; white-space: nowrap;
+  border-color: #434c4e44 !important; color: #434c4e !important; white-space: nowrap;
 }
-.bb-btn-pick:hover:not(:disabled) { background: #aa44ff15 !important; }
+.bb-btn-pick:hover:not(:disabled) { background: #434c4e15 !important; }
 
 /* 操作区 */
-.action-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; }
-.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.action-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; }
+.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.action-hint { font-size: 12px; color: #e6c988; margin: 12px 0 0; }
+.action-hint { font-size: 12px; color: #d8c59d; margin: 12px 0 0; }
 
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-.bb-btn:hover:not(:disabled) { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.bb-btn:hover:not(:disabled) { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .bb-btn-draw { border-color: #4488ff44; color: #4488ff; }
 .bb-btn-draw:hover:not(:disabled) { background: #4488ff15; }
-.bb-btn-compete { border-color: #e6c98844; color: #e6c988; }
-.bb-btn-compete:hover:not(:disabled) { background: #e6c98815; }
+.bb-btn-compete { border-color: #d8c59d44; color: #d8c59d; }
+.bb-btn-compete:hover:not(:disabled) { background: #d8c59d15; }
 
 /* 抽取动画 */
 .drawing-spin {
@@ -837,55 +837,55 @@ onUnmounted(stopProgressPolling)
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-.bb-btn-minigame { border-color: #e6c98844; color: #e6c988; }
-.bb-btn-minigame:hover:not(:disabled) { background: #e6c98815; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
-.bb-btn-warn { border-color: #e6c98866; color: #e6c988; }
-.bb-btn-warn:hover { background: #e6c98822; }
+.bb-btn-minigame { border-color: #d8c59d44; color: #d8c59d; }
+.bb-btn-minigame:hover:not(:disabled) { background: #d8c59d15; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
+.bb-btn-warn { border-color: #d8c59d66; color: #d8c59d; }
+.bb-btn-warn:hover { background: #d8c59d22; }
 .bb-btn-danger { border-color: #ff444466; color: #ff4444; }
 .bb-btn-danger:hover { background: #ff444422; }
-.room-status { margin-top: 14px; padding: 10px 16px; background: #ffffff05; border: 1px solid #b39bff22; border-radius: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.room-status.playing { border-color: #b39bff; }
-.room-status.paused { border-color: #e6c988; }
-.room-status.finished { border-color: #e6c988; }
+.room-status { margin-top: 14px; padding: 10px 16px; background: #ffffff05; border: 1px solid #9bcac322; border-radius: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.room-status.playing { border-color: #9bcac3; }
+.room-status.paused { border-color: #d8c59d; }
+.room-status.finished { border-color: #d8c59d; }
 .room-actions { display: flex; gap: 8px; margin-left: auto; }
-.status-badge { font-size: 12px; font-weight: 600; color: #b39bff; padding: 2px 10px; background: #b39bff10; border-radius: 4px; }
-.status-info { flex: 1; font-size: 13px; color: #a99bd0; }
+.status-badge { font-size: 12px; font-weight: 600; color: #9bcac3; padding: 2px 10px; background: #9bcac310; border-radius: 4px; }
+.status-info { flex: 1; font-size: 13px; color: #a4afb0; }
 .bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; width: 400px; max-width: 90vw; }
+.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; width: 400px; max-width: 90vw; }
 .bb-modal-lg { width: 700px; max-width: 92vw; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 
 /* 目标设置 */
-.target-setup { margin-top: 12px; padding: 12px 16px; background: #ffffff05; border: 1px solid #aa44ff44; border-radius: 8px; }
-.target-setup-title { font-size: 13px; color: #aa44ff; margin-bottom: 8px; }
+.target-setup { margin-top: 12px; padding: 12px 16px; background: #ffffff05; border: 1px solid #434c4e44; border-radius: 8px; }
+.target-setup-title { font-size: 13px; color: #434c4e; margin-bottom: 8px; }
 .target-setup-row { display: flex; gap: 10px; align-items: center; }
-.target-input { flex: 1; background: #221540; border: 1px solid #aa44ff44; color: #ece7fb; padding: 8px 12px; border-radius: 6px; font-size: 13px; outline: none; }
-.target-input::placeholder { color: #7d6fa6; }
+.target-input { flex: 1; background: #1d1f20; border: 1px solid #434c4e44; color: #edf1f0; padding: 8px 12px; border-radius: 6px; font-size: 13px; outline: none; }
+.target-input::placeholder { color: #7c8788; }
 
 /* 实时进度 */
 .progress-panel { margin-top: 12px; padding: 12px 16px; background: #ffffff05; border: 1px solid #4488ff33; border-radius: 8px; }
 .progress-title { font-size: 13px; font-weight: 600; color: #4488ff; margin-bottom: 10px; }
 .progress-table { width: 100%; border-collapse: collapse; }
-.progress-table th, .progress-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #b39bff11; font-size: 13px; color: #cfc4ea; }
-.progress-table th { color: #8f83b8; font-weight: 500; font-size: 11px; text-transform: uppercase; }
-.progress-table tr.winner { background: #e6c98808; }
-.progress-table tr.winner td { color: #e6c988; }
+.progress-table th, .progress-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #9bcac311; font-size: 13px; color: #cad5d6; }
+.progress-table th { color: #a0aeac; font-weight: 500; font-size: 11px; text-transform: uppercase; }
+.progress-table tr.winner { background: #d8c59d08; }
+.progress-table tr.winner td { color: #d8c59d; }
 .sub-list { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.sub-item { font-size: 12px; color: #9becc6; background: #b39bff10; border-radius: 4px; padding: 2px 8px; }
-.p-avatar { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #b39bff22; color: #b39bff; align-items: center; justify-content: center; margin-right: 8px; font-size: 12px; }
+.sub-item { font-size: 12px; color: #9becc6; background: #9bcac310; border-radius: 4px; padding: 2px 8px; }
+.p-avatar { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #9bcac322; color: #9bcac3; align-items: center; justify-content: center; margin-right: 8px; font-size: 12px; }
 .p-score { min-width: 120px; }
 .p-bar { width: 120px; height: 5px; background: #ffffff10; border-radius: 3px; margin-top: 4px; overflow: hidden; }
-.p-bar-fill { height: 100%; background: linear-gradient(90deg, #b39bff, #4488ff); border-radius: 3px; transition: width 0.4s; }
-.win-badge { color: #e6c988; font-weight: 600; }
-.done-badge { color: #b39bff; }
-.playing-badge { color: #8f83b8; }
+.p-bar-fill { height: 100%; background: #9bcac3; border-radius: 3px; transition: width 0.4s; }
+.win-badge { color: #d8c59d; font-weight: 600; }
+.done-badge { color: #9bcac3; }
+.playing-badge { color: #a0aeac; }
 
 /* 手动指定胜者 */
-.manual-winner { margin-top: 12px; padding: 12px 16px; background: #ffffff05; border: 1px solid #e6c98844; border-radius: 8px; }
-.manual-winner-title { font-size: 13px; font-weight: 600; color: #e6c988; margin-bottom: 8px; }
+.manual-winner { margin-top: 12px; padding: 12px 16px; background: #ffffff05; border: 1px solid #d8c59d44; border-radius: 8px; }
+.manual-winner-title { font-size: 13px; font-weight: 600; color: #d8c59d; margin-bottom: 8px; }
 .manual-winner-row { display: flex; gap: 10px; align-items: center; }
 </style>

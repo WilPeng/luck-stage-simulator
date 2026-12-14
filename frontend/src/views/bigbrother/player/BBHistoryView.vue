@@ -11,7 +11,7 @@
         <h3>HOH 历史</h3>
         <div class="list">
           <div v-for="r in hohHistory" :key="r.id" class="list-item">
-            <span class="item-icon">👑</span>
+            <span class="item-icon"><BBIcon name="crown" /></span>
             <span class="item-text">{{ r.winnerName }} - {{ r.competitionName }}</span>
             <span class="item-time">{{ formatTime(r.createdAt) }}</span>
           </div>
@@ -23,7 +23,7 @@
         <h3>淘汰历史</h3>
         <div class="list">
           <div v-for="e in evictionHistory" :key="e.id" class="list-item evicted">
-            <span class="item-icon">🚪</span>
+            <span class="item-icon"><BBIcon name="door" /></span>
             <span class="item-text">{{ e.evictedName }} 被淘汰 ({{ e.voteCount }}/{{ e.totalVotes }}票)</span>
             <span class="item-time">{{ formatTime(e.createdAt) }}</span>
           </div>
@@ -59,14 +59,14 @@ onMounted(loadHistory)
 <style scoped>
 .bb-history { max-width: 800px; margin: 0 auto; }
 .page-header { margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .list { display: flex; flex-direction: column; gap: 8px; }
-.list-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #b39bff05; border-radius: 8px; }
+.list-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #9bcac305; border-radius: 8px; }
 .list-item.evicted { background: #ff444405; }
 .item-icon { font-size: 18px; }
-.item-text { flex: 1; font-size: 14px; color: #cfc4ea; }
-.item-time { font-size: 12px; color: #6b5f92; white-space: nowrap; }
-.empty { text-align: center; color: #6b5f92; padding: 24px; }
+.item-text { flex: 1; font-size: 14px; color: #cad5d6; }
+.item-time { font-size: 12px; color: #6d7879; white-space: nowrap; }
+.empty { text-align: center; color: #6d7879; padding: 24px; }
 </style>

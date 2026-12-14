@@ -2,7 +2,7 @@
   <div class="archive-chats">
     <header class="page-head">
       <div>
-        <h1>💬 聊天记录</h1>
+        <h1>聊天记录</h1>
         <p>归档后的聊天记录已全部解锁，可回看历史赛季的公共、房间与私聊内容。</p>
       </div>
       <div class="total-count">共 {{ total }} 条</div>
@@ -12,7 +12,7 @@
       <input v-model="keyword" class="bb-input" placeholder="搜索内容 / 发送者…" @keyup.enter="reload" />
       <select v-model="roomId" class="bb-select" @change="reload">
         <option value="">全部房间</option>
-        <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.icon || '🏠' }} {{ r.name || r.id }}</option>
+        <option v-for="r in rooms" :key="r.id" :value="r.id"> {{ r.name || r.id }}</option>
       </select>
       <select v-model="chatType" class="bb-select" @change="reload">
         <option value="">全部类型</option>
@@ -20,7 +20,7 @@
         <option value="public">公共聊天</option>
         <option value="private">私聊</option>
       </select>
-      <button class="bb-btn" @click="reload">🔄 刷新</button>
+      <button class="bb-btn" @click="reload"><BBIcon name="refresh" /> 刷新</button>
     </div>
 
     <div class="chat-panel">
@@ -67,7 +67,7 @@ const roomId = ref('')
 const chatType = ref('')
 const keyword = ref('')
 
-const roomNameById = computed(() => new Map(rooms.value.map(r => [r.id, `${r.icon || '🏠'} ${r.name || r.id}`])))
+const roomNameById = computed(() => new Map(rooms.value.map(r => [r.id, r.name || r.id])))
 
 function typeLabel(m: any) {
   if (m.chatType === 'private') return '私聊'
@@ -126,42 +126,42 @@ onMounted(init)
 <style scoped>
 .archive-chats { display: flex; flex-direction: column; gap: 14px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.page-head h1 { margin: 0 0 6px; font-size: 22px; color: #f2ecff; }
-.page-head p { margin: 0; font-size: 13px; color: #8f83b8; }
-.total-count { font-size: 13px; color: #b3a6d6; }
+.page-head h1 { margin: 0 0 6px; font-size: 22px; color: #ecf7f8; }
+.page-head p { margin: 0; font-size: 13px; color: #a0aeac; }
+.total-count { font-size: 13px; color: #aeb9ba; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .bb-input, .bb-select {
-  background: rgba(16, 10, 34, 0.7); border: 1px solid rgba(179, 155, 255, 0.28);
-  color: #ece7fb; border-radius: 8px; padding: 8px 12px; font-size: 13px; outline: none;
+  background: rgba(19, 21, 22, 0.7); border: 1px solid rgba(155, 202, 195, 0.28);
+  color: #edf1f0; border-radius: 8px; padding: 8px 12px; font-size: 13px; outline: none;
   font-family: inherit; min-width: 150px;
 }
-.bb-input:focus, .bb-select:focus { border-color: #b39bff; }
-.bb-select option { background: #1b1130; }
+.bb-input:focus, .bb-select:focus { border-color: #9bcac3; }
+.bb-select option { background: #1c2022; }
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
 }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn:hover { background: #9bcac322; }
 .chat-panel {
-  padding: 16px; border-radius: 14px; background: rgba(30, 18, 54, 0.7);
-  border: 1px solid rgba(179, 155, 255, 0.16); max-height: 72vh; overflow-y: auto;
+  padding: 16px; border-radius: 14px; background: rgba(27, 29, 30, 0.7);
+  border: 1px solid rgba(155, 202, 195, 0.16); max-height: 72vh; overflow-y: auto;
 }
 .load-more {
   display: block; width: 100%; margin-bottom: 12px; padding: 9px;
-  background: rgba(179, 155, 255, 0.08); border: 1px dashed rgba(179, 155, 255, 0.3);
-  color: #b39bff; border-radius: 8px; cursor: pointer; font-size: 12px;
+  background: rgba(155, 202, 195, 0.08); border: 1px dashed rgba(155, 202, 195, 0.3);
+  color: #9bcac3; border-radius: 8px; cursor: pointer; font-size: 12px;
 }
-.empty { color: #8f83b8; text-align: center; padding: 30px; font-size: 14px; }
+.empty { color: #a0aeac; text-align: center; padding: 30px; font-size: 14px; }
 .msg-row { display: flex; gap: 10px; padding: 8px 4px; }
 .msg-main { flex: 1; min-width: 0; }
 .msg-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12px; }
-.sender { color: #d9c8ff; font-weight: 600; }
+.sender { color: #ced9da; font-weight: 600; }
 .admin-tag { font-size: 10px; color: #ff6b8a; border: 1px solid #ff6b8a55; padding: 0 5px; border-radius: 4px; }
 .type-tag { font-size: 10px; color: #9fd8ff; background: rgba(99, 199, 255, 0.1); padding: 1px 6px; border-radius: 999px; }
-.time { color: #6b5f92; font-variant-numeric: tabular-nums; }
+.time { color: #6d7879; font-variant-numeric: tabular-nums; }
 .bubble {
   margin-top: 5px; padding: 8px 12px; border-radius: 9px; display: inline-block; max-width: 100%;
-  background: rgba(255, 255, 255, 0.05); color: #ece7fb; font-size: 13px; line-height: 1.55;
+  background: rgba(255, 255, 255, 0.05); color: #edf1f0; font-size: 13px; line-height: 1.55;
   word-break: break-word; white-space: pre-wrap;
 }
 .private-to { margin-top: 4px; font-size: 11px; color: #ff9ab0; }

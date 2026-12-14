@@ -18,10 +18,10 @@
         </button>
         <div v-for="f in folders" :key="f.id" class="folder-chip-wrap">
           <button class="folder-chip" :aria-pressed="selectedFolderId === f.id" :class="{ active: selectedFolderId === f.id }" @click="selectedFolderId = f.id">
-            📁 {{ f.name }} <span class="chip-count">{{ folderGameCount(f) }}</span>
+            <BBIcon name="archive" /> {{ f.name }} <span class="chip-count">{{ folderGameCount(f) }}</span>
           </button>
-          <button class="chip-op" title="重命名文件夹" @click="renameFolder(f)">✏️</button>
-          <button class="chip-op" title="删除文件夹" @click="deleteFolder(f)">🗑️</button>
+          <button class="chip-op" title="重命名文件夹" @click="renameFolder(f)"><BBIcon name="edit" /></button>
+          <button class="chip-op" title="删除文件夹" @click="deleteFolder(f)"><BBIcon name="trash" /></button>
         </div>
         <button class="folder-chip add-folder" @click="createFolder">+ 新建文件夹</button>
       </aside>
@@ -46,7 +46,7 @@
               <button class="reorder-btn" :disabled="idx === visibleGames.length - 1" title="下移" @click="moveGame(g.key, 1)">↓</button>
             </div>
 
-            <div class="game-icon">{{ g.icon }}</div>
+            <div class="game-icon"><BBIcon :name="g.icon" /></div>
             <div class="game-info">
               <div class="game-name">{{ g.name }}</div>
               <div class="game-desc">{{ g.description || '暂无描述' }}</div>
@@ -66,7 +66,7 @@
                 </template>
               </div>
               <div v-if="foldersOf(g.key).length" class="game-folders">
-                <span v-for="f in foldersOf(g.key)" :key="f.id" class="folder-tag">📁 {{ f.name }}</span>
+                <span v-for="f in foldersOf(g.key)" :key="f.id" class="folder-tag"><BBIcon name="archive" /> {{ f.name }}</span>
               </div>
 
               <div class="card-footer">
@@ -323,16 +323,16 @@ onMounted(fetchData)
 <style scoped>
 .bb-game-library { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn-primary { border-color: #b39bff; background: #b39bff22; }
-.bb-btn-xs { padding: 4px 12px; font-size: 12px; border-radius: 4px; border: 1px solid #b39bff33; background: transparent; color: #b39bff; cursor: pointer; transition: all 0.2s; }
-.bb-btn-xs:hover { background: #b39bff22; }
-.btn-warn { border-color: #e6c98866; color: #e6c988; }
-.btn-warn:hover { background: #e6c98822; }
-.btn-success { border-color: #b39bff66; color: #b39bff; }
-.btn-success:hover { background: #b39bff22; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn-primary { border-color: #9bcac3; background: #9bcac322; }
+.bb-btn-xs { padding: 4px 12px; font-size: 12px; border-radius: 4px; border: 1px solid #9bcac333; background: transparent; color: #9bcac3; cursor: pointer; transition: all 0.2s; }
+.bb-btn-xs:hover { background: #9bcac322; }
+.btn-warn { border-color: #d8c59d66; color: #d8c59d; }
+.btn-warn:hover { background: #d8c59d22; }
+.btn-success { border-color: #9bcac366; color: #9bcac3; }
+.btn-success:hover { background: #9bcac322; }
 .btn-edit { border-color: #4488ff66; color: #4488ff; }
 .btn-edit:hover { background: #4488ff22; }
 .btn-danger { border-color: #ff444466; color: #ff4444; }
@@ -340,47 +340,47 @@ onMounted(fetchData)
 
 .folder-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .folder-chip-wrap { display: flex; align-items: center; gap: 2px; }
-.folder-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #b39bff33; background: #17112a44; color: #a99bd0; font-size: 13px; cursor: pointer; transition: all 0.2s; }
-.folder-chip:hover { border-color: #b39bff66; color: #ece7fb; }
-.folder-chip.active { border-color: #b39bff; background: #b39bff22; color: #ece7fb; }
-.chip-count { font-size: 11px; color: #8f83b8; background: #ffffff10; border-radius: 999px; padding: 0 6px; }
-.chip-op { background: transparent; border: none; color: #8f83b8; cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 4px; }
-.chip-op:hover { background: #ffffff12; color: #ece7fb; }
-.add-folder { border-style: dashed; color: #8f83b8; }
+.folder-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #9bcac333; background: #17191a44; color: #a4afb0; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+.folder-chip:hover { border-color: #9bcac366; color: #edf1f0; }
+.folder-chip.active { border-color: #9bcac3; background: #9bcac322; color: #edf1f0; }
+.chip-count { font-size: 11px; color: #a0aeac; background: #ffffff10; border-radius: 999px; padding: 0 6px; }
+.chip-op { background: transparent; border: none; color: #a0aeac; cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 4px; }
+.chip-op:hover { background: #ffffff12; color: #edf1f0; }
+.add-folder { border-style: dashed; color: #a0aeac; }
 
-.empty-state { color: #6b5f92; font-size: 14px; padding: 20px 0; }
+.empty-state { color: #6d7879; font-size: 14px; padding: 20px 0; }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
-.game-card { display: flex; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid #b39bff22; border-radius: 10px; background: #17112a44; transition: all 0.2s; position: relative; z-index: 1; }
-.game-card:hover { border-color: #b39bff44; background: #17112a66; }
+.game-card { display: flex; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid #9bcac322; border-radius: 10px; background: #17191a44; transition: all 0.2s; position: relative; z-index: 1; }
+.game-card:hover { border-color: #9bcac344; background: #17191a66; }
 .game-card.menu-open { z-index: 50; }
 .game-card.builtin { opacity: 0.85; }
 .game-card.disabled { opacity: 0.5; }
 .reorder { position: absolute; top: 34px; right: 10px; display: flex; flex-direction: column; gap: 2px; }
-.reorder-btn { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #b39bff33; background: #17112a; color: #b39bff; cursor: pointer; font-size: 12px; line-height: 1; }
-.reorder-btn:hover:not(:disabled) { background: #b39bff22; }
+.reorder-btn { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #9bcac333; background: #17191a; color: #9bcac3; cursor: pointer; font-size: 12px; line-height: 1; }
+.reorder-btn:hover:not(:disabled) { background: #9bcac322; }
 .reorder-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .game-icon { font-size: 36px; line-height: 1; flex-shrink: 0; }
 .game-info { flex: 1; min-width: 0; }
-.game-name { font-size: 16px; font-weight: 600; color: #ece7fb; margin-bottom: 4px; }
-.game-desc { font-size: 13px; color: #8f83b8; margin-bottom: 8px; line-height: 1.4; }
+.game-name { font-size: 16px; font-weight: 600; color: #edf1f0; margin-bottom: 4px; }
+.game-desc { font-size: 13px; color: #a0aeac; margin-bottom: 8px; line-height: 1.4; }
 .game-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #b39bff15; color: #b39bff; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #9bcac315; color: #9bcac3; }
 .tag-quiz { background: #4488ff15; color: #4488ff; }
-.tag-score { background: #e6c98815; color: #e6c988; }
-.meta-text { font-size: 12px; color: #6b5f92; }
+.tag-score { background: #d8c59d15; color: #d8c59d; }
+.meta-text { font-size: 12px; color: #6d7879; }
 .game-folders { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.folder-tag { font-size: 11px; padding: 1px 7px; border-radius: 4px; background: #e6c98818; color: #e6c988; }
-.game-badge { position: absolute; top: 8px; right: 8px; font-size: 10px; padding: 2px 6px; border-radius: 3px; background: #b39bff15; color: #b39bff; }
-.builtin-badge { background: #8f83b815; color: #a99bd0; }
+.folder-tag { font-size: 11px; padding: 1px 7px; border-radius: 4px; background: #d8c59d18; color: #d8c59d; }
+.game-badge { position: absolute; top: 8px; right: 8px; font-size: 10px; padding: 2px 6px; border-radius: 3px; background: #9bcac315; color: #9bcac3; }
+.builtin-badge { background: #a0aeac15; color: #a4afb0; }
 .custom-badge { background: #4488ff18; color: #4488ff; }
 .card-footer { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .folder-menu { position: relative; }
 .folder-menu[open] { z-index: 60; }
-.folder-menu-btn { list-style: none; cursor: pointer; font-size: 12px; padding: 4px 12px; border-radius: 4px; border: 1px solid #e6c98866; color: #e6c988; user-select: none; }
+.folder-menu-btn { list-style: none; cursor: pointer; font-size: 12px; padding: 4px 12px; border-radius: 4px; border: 1px solid #d8c59d66; color: #d8c59d; user-select: none; }
 .folder-menu-btn::-webkit-details-marker { display: none; }
-.folder-menu[open] .folder-menu-btn { background: #e6c98822; }
-.folder-menu-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1000; min-width: 160px; max-height: 220px; overflow-y: auto; padding: 8px; border: 1px solid #b39bff33; border-radius: 8px; background: #1b1130; box-shadow: 0 8px 24px #00000066; }
-.folder-menu-item { display: flex; align-items: center; gap: 8px; padding: 5px 6px; font-size: 13px; color: #cdc3ea; cursor: pointer; border-radius: 4px; }
-.folder-menu-item:hover { background: #b39bff15; }
-.folder-menu-empty { margin: 0; padding: 4px 6px; font-size: 12px; color: #6b5f92; }
+.folder-menu[open] .folder-menu-btn { background: #d8c59d22; }
+.folder-menu-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1000; min-width: 160px; max-height: 220px; overflow-y: auto; padding: 8px; border: 1px solid #9bcac333; border-radius: 8px; background: #1c2022; }
+.folder-menu-item { display: flex; align-items: center; gap: 8px; padding: 5px 6px; font-size: 13px; color: #c9d4d5; cursor: pointer; border-radius: 4px; }
+.folder-menu-item:hover { background: #9bcac315; }
+.folder-menu-empty { margin: 0; padding: 4px 6px; font-size: 12px; color: #6d7879; }
 </style>

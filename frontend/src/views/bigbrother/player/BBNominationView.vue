@@ -2,10 +2,10 @@
   <div class="bb-nomination-player">
     <header class="nomination-masthead">
       <div>
-        <span class="nomination-round">第 {{ roundNum }} 周</span>
         <h1>提名仪式</h1>
+        <span class="nomination-round">第 {{ roundNum }} 周</span>
       </div>
-      <div class="nomination-badges">
+      <div class="nomination-context">
         <span v-if="isHistory">历史记录</span>
         <span v-else-if="isFuture">未开始</span>
         <span v-else>{{ isDirectDemocracy ? '直接民主' : '钥匙仪式' }}</span>
@@ -319,14 +319,14 @@ onMounted(loadData)
 .bb-nomination-player { max-width: 1000px; margin: 0 auto; }
 
 
-.bb-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #e6c988, #ff8800); border: none; border-radius: 8px; color: #000; font-size: 16px; font-weight: 600; cursor: pointer; }
+.bb-btn { width: 100%; padding: 12px; background: #d8c59d; border: none; border-radius: 8px; color: #000; font-size: 16px; font-weight: 600; cursor: pointer; }
 .bb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 
-.success-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #b39bff; color: #000; padding: 12px 24px; border-radius: 8px; font-weight: 600; }
+.success-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #9bcac3; color: #000; padding: 12px 24px; border-radius: 8px; font-weight: 600; }
 
 /* 直接民主样式 */
-.bb-select-sm { padding: 6px 10px; background: #1b1130; border: 1px solid #4a3d6e; border-radius: 6px; color: #fff; font-size: 12px; width: 180px; }
+.bb-select-sm { padding: 6px 10px; background: #1c2022; border: 1px solid #4a5556; border-radius: 6px; color: #fff; font-size: 12px; width: 180px; }
 .bb-select-sm:focus { border-color: #3498db; outline: none; }
-.bb-select-sm option { background: #1b1130; color: #fff; }
+.bb-select-sm option { background: #1c2022; color: #fff; }
 </style>

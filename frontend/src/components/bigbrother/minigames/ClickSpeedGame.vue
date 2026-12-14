@@ -2,7 +2,7 @@
   <div class="minigame click-speed">
     <!-- 等待中 -->
     <div v-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">👆</div>
+      <div class="game-icon"><BBIcon name="target" /></div>
       <h2>快速点击</h2>
       <p>10秒内尽可能多地点击下方按钮，点击次数最多者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -12,7 +12,7 @@
     <!-- 游戏中 -->
     <div v-else-if="!finished" class="game-playing">
       <div class="game-header">
-        <span class="timer">⏱️ {{ timeLeft }}s</span>
+        <span class="timer"><BBIcon name="clock" /> {{ timeLeft }}s</span>
         <span class="score">点击: {{ currentScore }}</span>
       </div>
       <button class="click-btn" @mousedown.prevent="handleClick" @touchstart.prevent="handleClick">
@@ -23,7 +23,7 @@
 
     <!-- 结束 -->
     <div v-else class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '未知' }}</span>
@@ -92,31 +92,31 @@ onMounted(() => connect())
 <style scoped>
 .click-speed { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #ece7fb; margin-bottom: 8px; }
-.game-waiting p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
+.game-waiting p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 18px; color: #ece7fb; }
-.score { color: #b39bff; font-weight: 600; }
+.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 18px; color: #edf1f0; }
+.score { color: #9bcac3; font-weight: 600; }
 .click-btn {
-  width: min(200px, 62vw); height: min(200px, 62vw); border-radius: 50%; border: 3px solid #b39bff;
-  background: linear-gradient(135deg, #b39bff33, #b39bff11); color: #b39bff;
+  width: min(200px, 62vw); height: min(200px, 62vw); border-radius: 50%; border: 3px solid #9bcac3;
+  background: #9bcac333; color: #9bcac3;
   font-size: 24px; font-weight: 700; cursor: pointer; user-select: none;
   transition: all 0.1s; margin: 20px auto; display: flex; align-items: center; justify-content: center;
 }
-.click-btn:active { transform: scale(0.9); background: #b39bff55; }
+.click-btn:active { transform: scale(0.9); background: #9bcac355; }
 .hint { color: #6b5f92; font-size: 13px; }
-.game-finished h2 { font-size: 22px; color: #ece7fb; margin-bottom: 16px; }
+.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
 .winner-info { margin-bottom: 24px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 .scoreboard { max-width: 400px; margin: 0 auto; }
 .score-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #ffffff05; border-radius: 8px; margin-bottom: 6px; }
-.score-row.me { background: #b39bff10; border: 1px solid #b39bff33; }
-.rank { font-weight: 700; color: #e6c988; width: 40px; }
-.name { flex: 1; text-align: left; color: #ece7fb; }
-.pts { color: #b39bff; font-weight: 500; }
+.score-row.me { background: #9bcac310; border: 1px solid #9bcac333; }
+.rank { font-weight: 700; color: #d8c59d; width: 40px; }
+.name { flex: 1; text-align: left; color: #edf1f0; }
+.pts { color: #9bcac3; font-weight: 500; }
 @media (max-width: 480px) {
   .click-speed { padding: 12px; }
   .countdown-big { font-size: 52px; }

@@ -2,7 +2,7 @@
   <div class="minigame-selector">
     <div class="selector-header">
       <div class="selector-title">
-        <span class="selector-icon">🎮</span>
+        <span class="selector-icon"><BBIcon name="game" /></span>
         <span v-if="showTitle">选择一个 HOH 竞争小游戏</span>
       </div>
       <div class="category-tabs">
@@ -13,7 +13,7 @@
           :class="{ active: activeCategory === tab.key }"
           @click="activeCategory = tab.key"
         >
-          <span class="cat-tab-icon">{{ tab.icon }}</span>
+          <span class="cat-tab-icon"><BBIcon :name="tab.icon" /></span>
           <span class="cat-tab-label">{{ tab.label }}</span>
         </button>
       </div>
@@ -23,7 +23,7 @@
           :class="{ active: activeFolderId === null }"
           @click="activeFolderId = null"
         >
-          <span class="cat-tab-icon">📁</span>
+          <span class="cat-tab-icon"><BBIcon name="archive" /></span>
           <span class="cat-tab-label">全部文件夹</span>
         </button>
         <button
@@ -33,7 +33,7 @@
           :class="{ active: activeFolderId === f.id }"
           @click="activeFolderId = f.id"
         >
-          <span class="cat-tab-icon">📁</span>
+          <span class="cat-tab-icon"><BBIcon name="archive" /></span>
           <span class="cat-tab-label">{{ f.name }}</span>
           <span class="folder-count">{{ folderGameCount(f) }}</span>
         </button>
@@ -46,7 +46,7 @@
     </div>
 
     <div v-else-if="filteredGames.length === 0" class="empty-state">
-      <span class="empty-icon">🔍</span>
+      <span class="empty-icon"><BBIcon name="search" /></span>
       <span>该分类下暂无小游戏</span>
     </div>
 
@@ -60,7 +60,7 @@
         <div class="card-glow"></div>
         <div class="card-inner">
           <div class="card-top">
-            <span class="card-icon">{{ game.icon }}</span>
+            <span class="card-icon"><BBIcon :name="game.icon" /></span>
             <span class="card-category-badge">{{ categoryName(game.category) }}</span>
           </div>
           <div class="card-name">{{ game.name }}</div>
@@ -68,15 +68,15 @@
           <div class="card-footer">
             <div class="card-meta">
               <span class="meta-item">
-                <span class="meta-icon">👥</span>
+                <span class="meta-icon"><BBIcon name="users" /></span>
                 {{ game.playerCount.min }}-{{ game.playerCount.max }}人
               </span>
               <span class="meta-item">
-                <span class="meta-icon">⏱</span>
+                <span class="meta-icon"><BBIcon name="clock" /></span>
                 {{ game.duration }}s
               </span>
             </div>
-            <span class="card-play-icon">▶</span>
+            <span class="card-play-icon"><BBIcon name="play" /></span>
           </div>
         </div>
       </button>
@@ -174,7 +174,7 @@ onMounted(async () => {
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #ece7fb;
+  color: #edf1f0;
 }
 
 .selector-icon {
@@ -195,7 +195,7 @@ onMounted(async () => {
   border-radius: 20px;
   border: 1px solid #ffffff12;
   background: #ffffff06;
-  color: #8f83b8;
+  color: #a0aeac;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -203,15 +203,15 @@ onMounted(async () => {
 }
 
 .cat-tab:hover {
-  border-color: #b39bff33;
+  border-color: #9bcac333;
   color: #bdb3dd;
-  background: #b39bff08;
+  background: #9bcac308;
 }
 
 .cat-tab.active {
-  border-color: #b39bff66;
-  background: #b39bff15;
-  color: #b39bff;
+  border-color: #9bcac366;
+  background: #9bcac315;
+  color: #9bcac3;
   font-weight: 500;
 }
 
@@ -229,14 +229,14 @@ onMounted(async () => {
 }
 
 .folder-tab.active {
-  border-color: #e6c98866;
-  background: #e6c98818;
-  color: #e6c988;
+  border-color: #d8c59d66;
+  background: #d8c59d18;
+  color: #d8c59d;
 }
 
 .folder-count {
   font-size: 10px;
-  color: #8f83b8;
+  color: #a0aeac;
   background: #ffffff10;
   border-radius: 999px;
   padding: 0 6px;
@@ -256,8 +256,8 @@ onMounted(async () => {
 .loading-spinner {
   width: 28px;
   height: 28px;
-  border: 2px solid #b39bff22;
-  border-top-color: #b39bff;
+  border: 2px solid #9bcac322;
+  border-top-color: #9bcac3;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -300,7 +300,7 @@ onMounted(async () => {
 }
 
 .game-card:hover {
-  border-color: #b39bff55;
+  border-color: #9bcac355;
   transform: translateY(-2px);
 }
 
@@ -316,7 +316,7 @@ onMounted(async () => {
   position: absolute;
   inset: -1px;
   border-radius: 12px;
-  background: radial-gradient(ellipse at 50% 0%, #b39bff15 0%, transparent 70%);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -328,7 +328,7 @@ onMounted(async () => {
   flex-direction: column;
   gap: 10px;
   padding: 22px 20px 18px;
-  background: linear-gradient(165deg, #1e1436 0%, #0d0d24 100%);
+  background: #1e1436;
   border-radius: 11px;
   height: 100%;
   box-sizing: border-box;
@@ -343,14 +343,13 @@ onMounted(async () => {
 .card-icon {
   font-size: 38px;
   line-height: 1;
-  filter: drop-shadow(0 2px 8px rgba(179, 155, 255, 0.15));
 }
 
 .card-category-badge {
   font-size: 10px;
-  color: #b39bff99;
-  background: #b39bff12;
-  border: 1px solid #b39bff22;
+  color: #9bcac399;
+  background: #9bcac312;
+  border: 1px solid #9bcac322;
   border-radius: 10px;
   padding: 2px 8px;
   font-weight: 500;
@@ -403,8 +402,8 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #b39bff18;
-  color: #b39bff;
+  background: #9bcac318;
+  color: #9bcac3;
   font-size: 10px;
   opacity: 0;
   transform: scale(0.8);

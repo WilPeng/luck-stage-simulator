@@ -16,14 +16,14 @@
         <h2>赛程进度</h2>
         <div class="round-overview">
           <div class="stat-card current-round">
-            <div class="stat-icon">📅</div>
+            <div class="stat-icon"><BBIcon name="calendar" /></div>
             <div class="stat-info">
               <div class="stat-value">{{ seasonStore.currentRoundNumber }} / {{ seasonStore.totalRounds }}</div>
               <div class="stat-label">当前轮次</div>
             </div>
           </div>
           <div class="stat-card stage-info">
-            <div class="stat-icon">🎯</div>
+            <div class="stat-icon"><BBIcon name="target" /></div>
             <div class="stat-info">
               <div class="stat-value stage-name">{{ seasonStore.stageName }}</div>
               <div class="stat-label">当前阶段</div>
@@ -40,35 +40,35 @@
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon">👥</div>
+          <div class="stat-icon"><BBIcon name="users" /></div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.total }}</div>
             <div class="stat-label">总房客数</div>
           </div>
         </div>
         <div class="stat-card active">
-          <div class="stat-icon">✅</div>
+          <div class="stat-icon"><BBIcon name="check" /></div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.active }}</div>
             <div class="stat-label">活跃房客</div>
           </div>
         </div>
         <div class="stat-card evicted">
-          <div class="stat-icon">🚪</div>
+          <div class="stat-icon"><BBIcon name="door" /></div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.evicted }}</div>
             <div class="stat-label">已淘汰</div>
           </div>
         </div>
         <div class="stat-card jury">
-          <div class="stat-icon">⚖️</div>
+          <div class="stat-icon"><BBIcon name="scales" /></div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.jury }}</div>
             <div class="stat-label">陪审团</div>
           </div>
         </div>
         <div class="stat-card walked">
-          <div class="stat-icon">🚶</div>
+          <div class="stat-icon"><BBIcon name="door" /></div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.walked }}</div>
             <div class="stat-label">退赛</div>
@@ -81,27 +81,27 @@
       <h2>快捷操作</h2>
       <div class="action-grid">
         <button type="button" class="action-card" @click="goTo('/games/bigbrother/admin/houseguests')">
-          <span class="action-icon">👥</span>
+          <span class="action-icon"><BBIcon name="users" /></span>
           <span class="action-text">房客管理</span>
         </button>
         <button type="button" class="action-card" @click="goTo('/games/bigbrother/admin/stage')">
-          <span class="action-icon">🎯</span>
+          <span class="action-icon"><BBIcon name="target" /></span>
           <span class="action-text">赛程矩阵</span>
         </button>
         <button type="button" class="action-card" @click="runHohCompetition()">
-          <span class="action-icon">👑</span>
+          <span class="action-icon"><BBIcon name="crown" /></span>
           <span class="action-text">模拟 HOH 竞争</span>
         </button>
         <button type="button" class="action-card" @click="goToStage('hoh')">
-          <span class="action-icon">📋</span>
+          <span class="action-icon"><BBIcon name="list" /></span>
           <span class="action-text">管理提名</span>
         </button>
         <button type="button" class="action-card" @click="runVetoCompetition()">
-          <span class="action-icon">🛡️</span>
+          <span class="action-icon"><BBIcon name="shield" /></span>
           <span class="action-text">模拟否决权竞争</span>
         </button>
         <button type="button" class="action-card" @click="goToStage('eviction')">
-          <span class="action-icon">🗳️</span>
+          <span class="action-icon"><BBIcon name="vote" /></span>
           <span class="action-text">淘汰投票</span>
         </button>
       </div>
@@ -173,44 +173,38 @@ onMounted(async () => {
 <style scoped>
 .bb-dashboard { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn:hover { background: #9bcac322; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .stat-card {
-  background: linear-gradient(135deg, #1b1130, #2a1a4a);
-  border: 1px solid #b39bff22; border-radius: 12px;
-  padding: 20px; display: flex; align-items: center; gap: 16px;
-  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bb-border);
 }
-.stat-card:hover { border-color: #b39bff; transform: translateY(-2px); }
-.stat-card.active { border-left: 3px solid #b39bff; }
-.stat-card.evicted { border-left: 3px solid #ff4444; }
-.stat-card.jury { border-left: 3px solid #e6c988; }
-.stat-card.walked { border-left: 3px solid #ff8800; }
-.stat-card.current-round { border-left: 3px solid #4488ff; }
-.stat-card.stage-info { border-left: 3px solid #b39bff; }
-.stat-icon { font-size: 28px; }
+.stat-icon { color: var(--bb-text-secondary); font-size: 18px; }
 .stat-info .stat-value { font-size: 24px; font-weight: 700; color: #fff; }
 .stat-info .stat-value.stage-name { font-size: 16px; }
-.stat-info .stat-label { font-size: 12px; color: #8f83b8; margin-top: 2px; }
+.stat-info .stat-label { font-size: 12px; color: #a0aeac; margin-top: 2px; }
 .progress-section { margin-bottom: 24px; }
-.progress-section h2 { font-size: 18px; font-weight: 600; color: #ece7fb; margin: 0 0 12px; }
+.progress-section h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 12px; }
 .progress-bar-container { display: flex; align-items: center; gap: 12px; }
-.progress-bar { flex: 1; height: 12px; background: #2a1a4a; border-radius: 6px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #b39bff, #8b6bff); border-radius: 6px; transition: width 0.5s; }
-.progress-label { font-size: 13px; color: #b39bff; white-space: nowrap; }
-.quick-actions h2 { font-size: 18px; font-weight: 600; color: #ece7fb; margin: 0 0 12px; }
+.progress-bar { flex: 1; height: 12px; background: #2c3234; border-radius: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: #9bcac3; border-radius: 6px; transition: width 0.5s; }
+.progress-label { font-size: 13px; color: #9bcac3; white-space: nowrap; }
+.quick-actions h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 12px; }
 .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 .action-card {
-  background: #1b1130; border: 1px solid #b39bff22;
+  background: #1c2022; border: 1px solid #9bcac322;
   border-radius: 10px; padding: 20px; text-align: center;
   cursor: pointer; transition: all 0.3s;
 }
-.action-card:hover { border-color: #b39bff; transform: translateY(-2px); background: #2a1a4a; }
+.action-card:hover { border-color: #9bcac3; background: #2c3234; }
 .action-icon { display: block; font-size: 32px; margin-bottom: 8px; }
-.action-text { font-size: 13px; color: #a99bd0; }
+.action-text { font-size: 13px; color: #a4afb0; }
 </style>

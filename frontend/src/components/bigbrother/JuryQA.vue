@@ -7,7 +7,7 @@
   >
     <div class="jc-head">
       <div>
-        <div class="jc-title">🎤 陪审团问答室</div>
+        <div class="jc-title"><BBIcon name="mic" /> 陪审团问答室</div>
         <div class="jc-sub">冠军投票前，陪审团与决赛二人进行问答</div>
       </div>
       <div class="jc-phase-badge" :class="room.phase">{{ room.phaseName || phaseLabel }}</div>
@@ -88,7 +88,7 @@
     <!-- 消息区 -->
     <div ref="messagesEl" class="jc-messages">
       <div v-if="!room.messages.length" class="jc-empty">
-        <span class="jc-empty-icon">💬</span>
+        <span class="jc-empty-icon"><BBIcon name="chat" /></span>
         <span>{{ emptyHint }}</span>
       </div>
 
@@ -408,8 +408,8 @@ onUnmounted(() => {
 .jury-chat {
   display: flex;
   flex-direction: column;
-  background: #1b1130;
-  border: 1px solid #aa44ff44;
+  background: #1c2022;
+  border: 1px solid #434c4e44;
   border-radius: 12px;
   margin-bottom: 18px;
   overflow: hidden;
@@ -422,17 +422,17 @@ onUnmounted(() => {
   gap: 12px;
   padding: 14px 18px;
   border-bottom: 1px solid #ffffff10;
-  background: linear-gradient(135deg, #241640, #1b1130);
+  background: #1e2021;
 }
-.jc-title { font-size: 16px; font-weight: 700; color: #aa44ff; }
-.jc-sub { font-size: 12px; color: #b3a6d6; margin-top: 2px; }
+.jc-title { font-size: 16px; font-weight: 700; color: #434c4e; }
+.jc-sub { font-size: 12px; color: #aeb9ba; margin-top: 2px; }
 .jc-phase-badge {
   font-size: 12px; padding: 4px 12px; border-radius: 10px;
-  background: #aa44ff18; border: 1px solid #aa44ff44; color: #c9a6ff; white-space: nowrap;
+  background: #434c4e18; border: 1px solid #434c4e44; color: #aeb9ba; white-space: nowrap;
 }
 .jc-phase-badge.opening { background: #4488ff18; border-color: #4488ff55; color: #7fb0ff; }
-.jc-phase-badge.qa { background: #aa44ff18; border-color: #aa44ff55; color: #c9a6ff; }
-.jc-phase-badge.closing { background: #e6c98818; border-color: #e6c98855; color: #e6c988; }
+.jc-phase-badge.qa { background: #434c4e18; border-color: #434c4e55; color: #aeb9ba; }
+.jc-phase-badge.closing { background: #d8c59d18; border-color: #d8c59d55; color: #d8c59d; }
 
 /* 选手端放大：高度由 JS 撑满到可视窗口底部 */
 .jury-chat.large { min-height: 0; }
@@ -446,67 +446,66 @@ onUnmounted(() => {
 .jc-public-order {
   padding: 10px 16px;
   border-bottom: 1px solid #ffffff10;
-  background: #160d28;
+  background: #151718;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .jc-public-order-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.jc-public-order-title { font-size: 12px; color: #8f83b8; font-weight: 600; }
-.jc-public-order-turn { font-size: 12px; color: #c9a6ff; }
+.jc-public-order-title { font-size: 12px; color: #a0aeac; font-weight: 600; }
+.jc-public-order-turn { font-size: 12px; color: #aeb9ba; }
 .jc-public-order-turn strong { color: #fff; }
 .jc-public-order-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .jc-order-chip {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12px; color: #cfc4ea; background: #ffffff08;
+  font-size: 12px; color: #cad5d6; background: #ffffff08;
   border: 1px solid #ffffff14; border-radius: 999px; padding: 3px 10px;
 }
-.jc-order-chip.turn { color: #c9a6ff; border-color: #aa44ff88; background: #aa44ff1c; font-weight: 700; }
-.jc-order-chip.mine { box-shadow: 0 0 0 1px #b39bff55; }
-.jc-order-chip-no { color: #8f83b8; font-size: 11px; }
-.jc-order-chip.turn .jc-order-chip-no { color: #c9a6ff; }
+.jc-order-chip.turn { color: #aeb9ba; border-color: #434c4e88; background: #434c4e1c; font-weight: 700; }
+.jc-order-chip-no { color: #a0aeac; font-size: 11px; }
+.jc-order-chip.turn .jc-order-chip-no { color: #aeb9ba; }
 .jc-order-chip-name { white-space: nowrap; }
-.jc-public-order-note { font-size: 11px; color: #8f83b8; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.jc-public-order-note { font-size: 11px; color: #a0aeac; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .jc-next-turn {
   padding: 3px 12px; border-radius: 6px; cursor: pointer; font-size: 11px;
-  background: #aa44ff22; border: 1px solid #aa44ff88; color: #c9a6ff;
+  background: #434c4e22; border: 1px solid #434c4e88; color: #aeb9ba;
 }
-.jc-next-turn:hover { background: #aa44ff33; }
+.jc-next-turn:hover { background: #434c4e33; }
 
 /* 管理员控制台 */
 .jc-admin {
   padding: 12px 16px;
   border-bottom: 1px solid #ffffff10;
-  background: #160d28;
+  background: #151718;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .jc-admin-row { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-.jc-admin-label { font-size: 12px; color: #8f83b8; min-width: 56px; padding-top: 4px; }
+.jc-admin-label { font-size: 12px; color: #a0aeac; min-width: 56px; padding-top: 4px; }
 .jc-phase-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .jc-phase-btn {
   padding: 4px 12px; border-radius: 8px; cursor: pointer; font-size: 12px;
-  background: #2a1a4a; border: 1px solid #4a3d6e; color: #cfc4ea;
+  background: #2c3234; border: 1px solid #4a5556; color: #cad5d6;
 }
-.jc-phase-btn.active { border-color: #aa44ff; color: #c9a6ff; background: #aa44ff22; }
+.jc-phase-btn.active { border-color: #434c4e; color: #aeb9ba; background: #434c4e22; }
 .jc-order-list { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
 .jc-order-item {
-  display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cfc4ea;
+  display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cad5d6;
   padding: 3px 8px; border-radius: 6px; background: #ffffff06;
 }
-.jc-order-item.turn { background: #aa44ff22; color: #e3d1ff; }
-.jc-order-idx { width: 16px; color: #8f83b8; }
+.jc-order-item.turn { background: #434c4e22; color: #d6e1e2; }
+.jc-order-idx { width: 16px; color: #a0aeac; }
 .jc-order-name { flex: 1; }
-.jc-order-empty { font-size: 12px; color: #6b5f92; }
+.jc-order-empty { font-size: 12px; color: #6d7879; }
 .jc-order-actions { display: flex; gap: 6px; }
 .jc-mini {
-  background: #2a1a4a; border: 1px solid #4a3d6e; color: #cfc4ea;
+  background: #2c3234; border: 1px solid #4a5556; color: #cad5d6;
   border-radius: 4px; cursor: pointer; padding: 2px 8px; font-size: 11px;
 }
 .jc-mini:disabled { opacity: 0.3; cursor: not-allowed; }
-.jc-mini.save { border-color: #aa44ff88; color: #c9a6ff; }
-.jc-turn-hint { font-size: 12px; color: #c9a6ff; }
+.jc-mini.save { border-color: #434c4e88; color: #aeb9ba; }
+.jc-turn-hint { font-size: 12px; color: #aeb9ba; }
 .jc-turn-hint strong { color: #fff; }
 
 /* 消息区 */
@@ -521,7 +520,7 @@ onUnmounted(() => {
 }
 .jc-empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; color: #6b5f92; font-size: 13px; padding: 48px 0;
+  gap: 8px; color: #6d7879; font-size: 13px; padding: 48px 0;
 }
 .jc-empty-icon { font-size: 28px; }
 .jc-msg-wrap { display: flex; flex-direction: column; }
@@ -533,67 +532,66 @@ onUnmounted(() => {
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid #ffffff14;
-  background: #2a1a4a;
+  background: #2c3234;
 }
-.jc-bubble.jury { border-color: #aa44ff33; }
+.jc-bubble.jury { border-color: #434c4e33; }
 .jc-bubble.other { border-bottom-left-radius: 4px; }
 .jc-bubble.mine { border-bottom-right-radius: 4px; }
 /* F2 发言高亮 */
 .jc-bubble.finalist {
-  background: linear-gradient(135deg, #e6c98820, #b39bff16);
-  border-color: #e6c98888;
-  box-shadow: 0 0 0 1px #e6c98833, 0 0 16px #e6c98822;
+  background: #d8c59d20;
+  border-color: #d8c59d88;
 }
 .jc-bubble.finalist .jc-name { color: #ffe9b0; }
-.jc-bubble.finalist .jc-role.finalist { color: #e6c988; background: #e6c9881c; }
+.jc-bubble.finalist .jc-role.finalist { color: #d8c59d; background: #d8c59d1c; }
 .jc-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 4px; }
-.jc-name { color: #ece7fb; font-weight: 600; }
-.jc-role { color: #aa44ff; background: #aa44ff18; border-radius: 6px; padding: 0 6px; }
-.jc-role.finalist { color: #b39bff; background: #b39bff18; }
-.jc-time { color: #6b5f92; margin-left: auto; }
-.jc-text { font-size: 14px; line-height: 1.55; color: #f0ebff; white-space: pre-wrap; word-break: break-word; }
+.jc-name { color: #edf1f0; font-weight: 600; }
+.jc-role { color: #434c4e; background: #434c4e18; border-radius: 6px; padding: 0 6px; }
+.jc-role.finalist { color: #9bcac3; background: #9bcac318; }
+.jc-time { color: #6d7879; margin-left: auto; }
+.jc-text { font-size: 14px; line-height: 1.55; color: #ecf7f8; white-space: pre-wrap; word-break: break-word; }
 .jc-quote {
   margin-bottom: 8px; padding: 8px 10px; border-radius: 8px;
-  background: #120a22; border-left: 3px solid #b39bff; 
+  background: #121516; border-left: 3px solid #9bcac3;
 }
-.jc-quote-head { font-size: 11px; color: #b39bff; margin-bottom: 2px; }
-.jc-quote-body { font-size: 12px; color: #a99bd0; white-space: pre-wrap; word-break: break-word; }
+.jc-quote-head { font-size: 11px; color: #9bcac3; margin-bottom: 2px; }
+.jc-quote-body { font-size: 12px; color: #a4afb0; white-space: pre-wrap; word-break: break-word; }
 .jc-answer-row { display: flex; justify-content: flex-end; margin-top: 8px; }
 .jc-answer-btn {
   padding: 3px 12px; border-radius: 6px; cursor: pointer; font-size: 11px;
-  background: #b39bff18; border: 1px solid #b39bff66; color: #b39bff;
+  background: #9bcac318; border: 1px solid #9bcac366; color: #9bcac3;
 }
-.jc-answer-btn:hover { background: #b39bff33; }
+.jc-answer-btn:hover { background: #9bcac333; }
 
 .jc-admin-msg {
   align-self: center; max-width: 80%; text-align: center;
-  font-size: 12px; color: #8f83b8; background: #ffffff08;
+  font-size: 12px; color: #a0aeac; background: #ffffff08;
   border: 1px dashed #ffffff22; border-radius: 10px; padding: 6px 12px;
 }
-.jc-admin-msg-tag { color: #e6c988; font-weight: 600; margin-right: 6px; }
+.jc-admin-msg-tag { color: #d8c59d; font-weight: 600; margin-right: 6px; }
 
 /* 输入区 */
-.jc-composer { border-top: 1px solid #ffffff10; padding: 12px 14px; background: #160d28; }
+.jc-composer { border-top: 1px solid #ffffff10; padding: 12px 14px; background: #151718; }
 .jc-reply-preview {
   margin-bottom: 8px; padding: 8px 10px; border-radius: 8px;
-  background: #120a22; border: 1px solid #b39bff33;
+  background: #121516; border: 1px solid #9bcac333;
 }
-.jc-reply-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #b39bff; }
-.jc-reply-x { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 14px; }
-.jc-reply-text { font-size: 12px; color: #a99bd0; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jc-reply-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9bcac3; }
+.jc-reply-x { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 14px; }
+.jc-reply-text { font-size: 12px; color: #a4afb0; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jc-input-row { display: flex; gap: 8px; }
 .jc-input {
-  flex: 1; padding: 10px 14px; background: #120a22;
-  border: 1px solid #aa44ff44; border-radius: 8px; color: #ece7fb;
+  flex: 1; padding: 10px 14px; background: #121516;
+  border: 1px solid #434c4e44; border-radius: 8px; color: #edf1f0;
   font-size: 14px; outline: none;
 }
-.jc-input:focus { border-color: #aa44ff; }
+.jc-input:focus { border-color: #434c4e; }
 .jc-input:disabled { opacity: 0.5; }
 .jc-send {
   padding: 10px 22px; border-radius: 8px; cursor: pointer; font-size: 14px;
-  background: #aa44ff22; border: 1px solid #aa44ff88; color: #c9a6ff;
+  background: #434c4e22; border: 1px solid #434c4e88; color: #aeb9ba;
 }
-.jc-send:hover:not(:disabled) { background: #aa44ff33; }
+.jc-send:hover:not(:disabled) { background: #434c4e33; }
 .jc-send:disabled { opacity: 0.4; cursor: not-allowed; }
-.jc-hint { font-size: 11px; color: #8f83b8; margin-top: 8px; }
+.jc-hint { font-size: 11px; color: #a0aeac; margin-top: 8px; }
 </style>

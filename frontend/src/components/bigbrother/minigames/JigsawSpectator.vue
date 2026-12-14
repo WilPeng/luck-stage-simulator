@@ -1,7 +1,7 @@
 <template>
   <div class="jigsaw-spectator">
     <div class="js-head">
-      <span class="js-title">🧩 全体选手盘面</span>
+      <span class="js-title"><BBIcon name="game" /> 全体选手盘面</span>
       <span class="js-meta">{{ board?.size || 5 }}×{{ board?.size || 5 }} · {{ board?.imageUrl ? '图片拼图' : '数字拼图' }}</span>
     </div>
 
@@ -15,8 +15,8 @@
         <div class="js-p-head">
           <BBAvatar :name="p.playerName" size="sm" />
           <span class="js-name">{{ p.playerName }}</span>
-          <span v-if="p.done" class="js-status done">✅ 完成</span>
-          <span v-else-if="p.cooldownRemaining > 0" class="js-status cooling">⏳ {{ p.cooldownRemaining }}s</span>
+          <span v-if="p.done" class="js-status done">完成</span>
+          <span v-else-if="p.cooldownRemaining > 0" class="js-status cooling"><BBIcon name="clock" /> {{ p.cooldownRemaining }}s</span>
           <span v-else class="js-status">{{ p.placed }}/{{ p.total }}</span>
         </div>
 
@@ -86,29 +86,29 @@ function pct(p: any) {
 
 <style scoped>
 .jigsaw-spectator {
-  background: #120a22;
-  border: 1px solid #b39bff22;
+  background: #121516;
+  border: 1px solid #9bcac322;
   border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
 }
 .js-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.js-title { font-size: 14px; font-weight: 700; color: #b39bff; }
-.js-meta { font-size: 12px; color: #8f83b8; }
+.js-title { font-size: 14px; font-weight: 700; color: #9bcac3; }
+.js-meta { font-size: 12px; color: #a0aeac; }
 .js-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
 .js-player { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 10px; padding: 9px; }
-.js-player.done { border-color: #e6c988; background: #e6c9880e; }
+.js-player.done { border-color: #d8c59d; background: #d8c59d0e; }
 .js-player.cooling { border-color: #ff444455; }
 .js-p-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; min-width: 0; }
-.js-name { flex: 1; font-size: 12.5px; color: #ece7fb; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.js-name { flex: 1; font-size: 12.5px; color: #edf1f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .js-status { font-size: 11px; color: #b3a6d6; white-space: nowrap; }
-.js-status.done { color: #e6c988; font-weight: 700; }
+.js-status.done { color: #d8c59d; font-weight: 700; }
 .js-status.cooling { color: #ff6b6b; }
 .js-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; width: 100%; aspect-ratio: 1; background: #000; border-radius: 6px; overflow: hidden; }
 .js-cell { position: relative; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; }
 .js-num { font-size: 9px; color: #ffffffcc; font-weight: 700; }
 .js-progress { height: 4px; background: #ffffff12; border-radius: 2px; overflow: hidden; margin-top: 7px; }
-.js-fill { height: 100%; background: linear-gradient(90deg, #b39bff, #e6c988); transition: width 0.25s ease; }
+.js-fill { height: 100%; background: #9bcac3; transition: width 0.25s ease; }
 .js-empty { color: #6b5f92; font-size: 13px; padding: 20px; grid-column: 1 / -1; text-align: center; }
 @media (max-width: 560px) {
   .js-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }

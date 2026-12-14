@@ -1,7 +1,7 @@
 <template>
   <div class="minigame spot-difference">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🔍</div>
+      <div class="game-icon"><BBIcon name="search" /></div>
       <h2>找不同</h2>
       <p>两个10×10颜色矩阵中有若干处不同，在右图中点击不同处并提交，第一个找齐者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -19,7 +19,7 @@
 
     <div v-else class="game-playing">
       <div v-if="hidden" class="cooldown-panel">
-        <div class="cool-icon">❌</div>
+        <div class="cool-icon"><BBIcon name="close" /></div>
         <p class="cool-title">答案不对，请稍后再试</p>
         <p class="cool-timer">{{ cooldownRemaining }}s 后重新显示矩阵</p>
       </div>
@@ -128,9 +128,9 @@ onUnmounted(() => {
 .spot-difference { max-width: 720px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { color: #a99bd0; font-size: 14px; margin-bottom: 12px; }
@@ -139,15 +139,15 @@ p { color: #8f83b8; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; width: min(320px, 88vw); }
 .cell { aspect-ratio: 1/1; border-radius: 3px; border: 1px solid #00000033; }
 .cell.clickable { cursor: pointer; }
-.cell.marked { outline: 3px solid #b39bff; outline-offset: -2px; box-shadow: 0 0 8px #b39bff; }
-.submit-btn { margin-top: 18px; padding: 12px 40px; font-size: 16px; font-weight: 700; color: #b39bff; background: #b39bff22; border: 2px solid #b39bff; border-radius: 10px; cursor: pointer; }
-.submit-btn:hover { background: #b39bff33; }
+.cell.marked { outline: 3px solid #9bcac3; outline-offset: -2px; }
+.submit-btn { margin-top: 18px; padding: 12px 40px; font-size: 16px; font-weight: 700; color: #9bcac3; background: #9bcac322; border: 2px solid #9bcac3; border-radius: 10px; cursor: pointer; }
+.submit-btn:hover { background: #9bcac333; }
 .cooldown-panel { padding: 60px 20px; }
 .cool-icon { font-size: 56px; }
 .cool-title { color: #ff6b6b; font-size: 18px; margin: 12px 0 6px; }
-.cool-timer { color: #e6c988; font-size: 20px; font-weight: 700; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.cool-timer { color: #d8c59d; font-size: 20px; font-weight: 700; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .spot-difference { padding: 12px; }
   .countdown-big { font-size: 52px; }

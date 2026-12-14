@@ -1,6 +1,6 @@
 <template>
   <div class="poker17">
-    <div v-if="combinedError" class="p17-error">⚠️ {{ combinedError }}</div>
+    <div v-if="combinedError" class="p17-error"><BBIcon name="warning" /> {{ combinedError }}</div>
 
     <!-- 倒计时 -->
     <div v-if="showCountdown" class="p17-countdown">
@@ -26,12 +26,12 @@
         <BBAvatar :name="opponentName" :avatar="avatarOf(opponentId)" size="md" />
         <div class="p17-player-info">
           <div class="p17-player-name">{{ opponentName }}</div>
-          <div class="p17-player-chips">🪙 {{ chipsOf(opponentId) }}</div>
+          <div class="p17-player-chips"><BBIcon name="circle" /> {{ chipsOf(opponentId) }}</div>
         </div>
         <div class="p17-player-bet" v-if="betsOf(opponentId)">下注 {{ betsOf(opponentId) }}</div>
         <div class="p17-opponent-hand">
           <template v-if="!opponentHandRevealed">
-            <div v-for="n in opponentHandCount" :key="n" class="p17-card back">🂠</div>
+            <div v-for="n in opponentHandCount" :key="n" class="p17-card back"><BBIcon name="cards" /></div>
           </template>
           <template v-else>
             <div v-for="(card, i) in opponentHand" :key="'o' + i" class="p17-card" :class="card.color">
@@ -43,7 +43,7 @@
       </div>
 
       <div class="p17-center">
-        <div class="p17-pot-big">🪙 {{ gs.pot }}</div>
+        <div class="p17-pot-big"><BBIcon name="circle" /> {{ gs.pot }}</div>
         <div class="p17-status">{{ statusHint }}</div>
         <div v-if="gs.currentBet > 0 && (gs.phase === 'bet1' || gs.phase === 'bet2')" class="p17-current-bet">
           当前需跟注 {{ gs.action.callAmount }}
@@ -55,7 +55,7 @@
         <BBAvatar :name="myName" :avatar="avatarOf(myId)" size="md" />
         <div class="p17-player-info">
           <div class="p17-player-name">{{ myName }}<span class="p17-me">（你）</span></div>
-          <div class="p17-player-chips">🪙 {{ chipsOf(myId) }}</div>
+          <div class="p17-player-chips"><BBIcon name="circle" /> {{ chipsOf(myId) }}</div>
         </div>
         <div class="p17-player-bet" v-if="betsOf(myId)">下注 {{ betsOf(myId) }}</div>
       </div>
@@ -91,7 +91,7 @@
           <div class="p17-ctrl-title">切牌阶段</div>
           <p class="p17-ctrl-desc">双方各有一次切牌机会，切牌只改变牌堆顺序，不会公开牌面。</p>
           <div class="p17-btn-row">
-            <button v-if="gs.cut.canCut" class="p17-btn primary" @click="cutDeck">✂️ 切牌（随机）</button>
+            <button v-if="gs.cut.canCut" class="p17-btn primary" @click="cutDeck">切牌（随机）</button>
             <span v-else class="p17-muted">你已切牌，等待对手…</span>
             <span class="p17-muted">对手：{{ gs.cut.done[opponentId] ? '已切牌' : '未切牌' }}</span>
           </div>
@@ -170,14 +170,14 @@
               </div>
             </div>
             <div v-else-if="lastResult.type === 'fold'" class="p17-result-simple">
-              <div class="p17-result-icon">🏳️</div>
+              <div class="p17-result-icon"><BBIcon name="flag" /></div>
               <div>
                 <strong>{{ lastResult.folderName }}</strong> 弃牌，<strong>{{ lastResult.winnerNames.join('、') }}</strong>
                 赢得全部底池 {{ lastResult.pot }} 枚（含双方底注）。
               </div>
             </div>
             <div v-else class="p17-result-simple">
-              <div class="p17-result-icon">🤝</div>
+              <div class="p17-result-icon"><BBIcon name="game" /></div>
               <div>双方连续过牌，本局 No Contest；双方底注共 {{ lastResult.refundedAnte }} 枚已退还。</div>
             </div>
           </div>
@@ -190,7 +190,7 @@
 
       <!-- 比赛结束 -->
       <div v-if="matchOver" class="p17-match-over">
-        <div class="p17-final-title">🏆 比赛结束</div>
+        <div class="p17-final-title"><BBIcon name="trophy" /> 比赛结束</div>
         <div class="p17-final-players">
           <div v-for="p in finalPlayers" :key="p.playerId" class="p17-final-player" :class="{ winner: p.isWinner }">
             <BBAvatar :name="p.playerName" :avatar="avatarOf(p.playerId)" size="sm" />
@@ -471,35 +471,35 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.poker17 { max-width: 860px; margin: 0 auto; color: #ece7fb; }
+.poker17 { max-width: 860px; margin: 0 auto; color: #edf1f0; }
 .p17-error { background: #ff444422; border: 1px solid #ff444466; color: #ffb4b4; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
 
 /* 等待房 */
-.p17-waiting { text-align: center; padding: 40px 20px; background: linear-gradient(160deg, #1b1130, #241640); border: 1px solid #b39bff33; border-radius: 18px; }
+.p17-waiting { text-align: center; padding: 40px 20px; background: #1c2022; border: 1px solid #9bcac333; border-radius: 18px; }
 .p17-waiting-icon { font-size: 64px; margin-bottom: 8px; }
 .p17-waiting h2 { margin: 0 0 8px; font-size: 26px; color: #f0eadf; letter-spacing: 1px; }
 .p17-waiting-sub { color: #9a8cc2; font-size: 14px; margin: 0 0 20px; }
-.p17-room-code { display: inline-flex; align-items: center; gap: 10px; background: #0f0920; border: 1px dashed #b39bff55; border-radius: 10px; padding: 8px 14px; margin-bottom: 22px; color: #b3a6d6; font-size: 12px; }
-.p17-room-code code { color: #e6c988; font-size: 13px; user-select: all; }
+.p17-room-code { display: inline-flex; align-items: center; gap: 10px; background: #0f0920; border: 1px dashed #9bcac355; border-radius: 10px; padding: 8px 14px; margin-bottom: 22px; color: #b3a6d6; font-size: 12px; }
+.p17-room-code code { color: #d8c59d; font-size: 13px; user-select: all; }
 .p17-waiting-players { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
 .p17-seat { display: flex; align-items: center; gap: 10px; min-width: 200px; padding: 12px 14px; border: 1px solid #ffffff14; border-radius: 12px; background: #ffffff06; text-align: left; }
-.p17-seat.online { border-color: #b39bff55; }
+.p17-seat.online { border-color: #9bcac355; }
 .p17-seat.empty { border-style: dashed; opacity: 0.7; }
 .p17-empty-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ffffff08; display: flex; align-items: center; justify-content: center; color: #6b5f92; font-size: 20px; }
-.p17-seat-name { font-size: 14px; color: #ece7fb; }
-.p17-me { color: #b39bff; font-size: 11px; margin-left: 4px; }
-.p17-seat-meta { display: flex; gap: 8px; margin-top: 4px; font-size: 11px; color: #8f83b8; }
-.p17-host { color: #e6c988; }
+.p17-seat-name { font-size: 14px; color: #edf1f0; }
+.p17-me { color: #9bcac3; font-size: 11px; margin-left: 4px; }
+.p17-seat-meta { display: flex; gap: 8px; margin-top: 4px; font-size: 11px; color: #a0aeac; }
+.p17-host { color: #d8c59d; }
 .p17-online { color: #7ee0b0; }
-.p17-offline { color: #8f83b8; }
+.p17-offline { color: #a0aeac; }
 .p17-waiting-actions { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
-.p17-wait-hint { color: #8f83b8; font-size: 13px; }
+.p17-wait-hint { color: #a0aeac; font-size: 13px; }
 
 /* 通用按钮 */
-.p17-btn { background: #ffffff08; border: 1px solid #b39bff44; color: #c9bdf0; padding: 10px 20px; border-radius: 9px; font-size: 14px; cursor: pointer; transition: all 0.18s; }
-.p17-btn:hover:not(:disabled) { background: #b39bff18; border-color: #b39bff; color: #ece7fb; }
-.p17-btn.primary { background: linear-gradient(135deg, #b39bff33, #7b5cd622); border-color: #b39bff; color: #e3d9ff; font-weight: 600; }
-.p17-btn.primary:hover:not(:disabled) { background: #b39bff44; }
+.p17-btn { background: #ffffff08; border: 1px solid #9bcac344; color: #c9bdf0; padding: 10px 20px; border-radius: 9px; font-size: 14px; cursor: pointer; transition: all 0.18s; }
+.p17-btn:hover:not(:disabled) { background: #9bcac318; border-color: #9bcac3; color: #edf1f0; }
+.p17-btn.primary { background: #9bcac333; border-color: #9bcac3; color: #e3d9ff; font-weight: 600; }
+.p17-btn.primary:hover:not(:disabled) { background: #9bcac344; }
 .p17-btn.danger { border-color: #ff6b6b55; color: #ff9d9d; }
 .p17-btn.danger:hover:not(:disabled) { background: #ff444422; border-color: #ff6b6b; }
 .p17-btn.ghost { border-color: #ffffff22; color: #a99bd0; }
@@ -508,91 +508,91 @@ onMounted(() => {
 /* 倒计时 */
 .p17-countdown { text-align: center; padding: 90px 20px; }
 .p17-countdown-label { color: #b3a6d6; font-size: 16px; }
-.p17-countdown-value { font-size: 96px; font-weight: 800; color: #e6c988; line-height: 1.1; animation: p17pulse 0.8s ease-in-out infinite; }
+.p17-countdown-value { font-size: 96px; font-weight: 800; color: #d8c59d; line-height: 1.1; animation: p17pulse 0.8s ease-in-out infinite; }
 @keyframes p17pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
 /* 牌桌 */
-.p17-table { position: relative; background: radial-gradient(ellipse at 50% 30%, #2c1d50 0%, #170e2a 70%); border: 1px solid #b39bff2e; border-radius: 20px; padding: 16px; box-shadow: 0 20px 60px #00000066 inset; }
+.p17-table { position: relative; background: #170e2a; border: 1px solid #9bcac32e; border-radius: 20px; padding: 16px; }
 .p17-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 8px 14px; font-size: 13px; color: #b3a6d6; }
-.p17-phase { color: #e6c988; font-weight: 600; }
-.p17-pot strong { color: #e6c988; }
+.p17-phase { color: #d8c59d; font-weight: 600; }
+.p17-pot strong { color: #d8c59d; }
 .p17-player { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #ffffff05; border: 1px solid transparent; transition: border-color 0.2s; }
-.p17-player.active { border-color: #e6c98888; background: #e6c9880d; }
+.p17-player.active { border-color: #d8c59d88; background: #d8c59d0d; }
 .p17-player-info { min-width: 90px; }
-.p17-player-name { font-size: 14px; color: #ece7fb; }
-.p17-player-chips { font-size: 12px; color: #e6c988; margin-top: 2px; }
-.p17-player-bet { margin-left: auto; font-size: 12px; color: #b39bff; background: #b39bff12; padding: 3px 8px; border-radius: 999px; }
+.p17-player-name { font-size: 14px; color: #edf1f0; }
+.p17-player-chips { font-size: 12px; color: #d8c59d; margin-top: 2px; }
+.p17-player-bet { margin-left: auto; font-size: 12px; color: #9bcac3; background: #9bcac312; padding: 3px 8px; border-radius: 999px; }
 .p17-opponent-hand { display: flex; gap: 3px; margin-left: 8px; }
 .p17-opponent-hand .p17-card { width: 34px; height: 48px; font-size: 12px; }
 .p17-center { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px; }
-.p17-pot-big { font-size: 26px; font-weight: 800; color: #e6c988; text-shadow: 0 0 18px #e6c98844; }
+.p17-pot-big { font-size: 26px; font-weight: 800; color: #d8c59d; }
 .p17-status { font-size: 13px; color: #9a8cc2; }
-.p17-current-bet { font-size: 12px; color: #b39bff; }
+.p17-current-bet { font-size: 12px; color: #9bcac3; }
 
 .p17-hand-wrap { margin-top: 14px; }
 .p17-hand { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 92px; }
-.p17-card { width: 62px; height: 88px; border-radius: 8px; background: linear-gradient(160deg, #fdfaf2, #e9e0cc); color: #17112a; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 16px #00000055; border: 1px solid #ffffff55; user-select: none; transition: transform 0.15s, box-shadow 0.15s; }
+.p17-card { width: 62px; height: 88px; border-radius: 8px; background: #fdfaf2; color: #17112a; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ffffff55; user-select: none; transition: transform 0.15s; }
 .p17-card.red { color: #c0392b; }
-.p17-card.black { color: #1b1130; }
+.p17-card.black { color: #1c2022; }
 .p17-card.purple { color: #7b4bd3; }
-.p17-card.joker { background: linear-gradient(160deg, #3b2566, #241640); color: #e6c988; border-color: #e6c98866; }
+.p17-card.joker { background: #3b2566; color: #d8c59d; border-color: #d8c59d66; }
 .p17-card .rank { font-size: 20px; font-weight: 800; line-height: 1; }
 .p17-card .suit { font-size: 20px; line-height: 1.1; }
 .p17-card.hand-card.selectable { cursor: pointer; }
-.p17-card.hand-card.selectable:hover { transform: translateY(-5px); box-shadow: 0 12px 22px #00000077; }
-.p17-card.hand-card.selected { transform: translateY(-8px); box-shadow: 0 0 0 2px #b39bff, 0 14px 24px #00000088; }
-.p17-card.back { background: linear-gradient(160deg, #3d2a68, #251747); color: #b39bff55; align-items: center; justify-content: center; font-size: 22px; border-color: #b39bff33; }
+.p17-card.hand-card.selectable:hover { transform: translateY(-5px); }
+.p17-card.hand-card.selected { transform: translateY(-8px); box-shadow: 0 0 0 2px #9bcac3, 0 14px 24px #00000088; }
+.p17-card.back { background: #3d2a68; color: #9bcac355; align-items: center; justify-content: center; font-size: 22px; border-color: #9bcac333; }
 .p17-no-hand { color: #6b5f92; font-size: 13px; padding: 30px; }
-.p17-exchange-hint { text-align: center; color: #b39bff; font-size: 12px; margin-top: 8px; }
+.p17-exchange-hint { text-align: center; color: #9bcac3; font-size: 12px; margin-top: 8px; }
 
 /* 操作区 */
-.p17-controls { margin-top: 16px; background: #110a20cc; border: 1px solid #b39bff22; border-radius: 14px; padding: 14px 16px; }
-.p17-ctrl-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #ece7fb; margin-bottom: 8px; }
-.p17-turn-tag { font-size: 11px; font-weight: 500; color: #8f83b8; background: #ffffff08; border-radius: 999px; padding: 2px 9px; }
-.p17-turn-tag.mine { color: #e6c988; background: #e6c98818; }
+.p17-controls { margin-top: 16px; background: #110a20cc; border: 1px solid #9bcac322; border-radius: 14px; padding: 14px 16px; }
+.p17-ctrl-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #edf1f0; margin-bottom: 8px; }
+.p17-turn-tag { font-size: 11px; font-weight: 500; color: #a0aeac; background: #ffffff08; border-radius: 999px; padding: 2px 9px; }
+.p17-turn-tag.mine { color: #d8c59d; background: #d8c59d18; }
 .p17-ctrl-desc { margin: 0 0 10px; font-size: 12px; color: #9a8cc2; line-height: 1.7; }
-.p17-muted { color: #8f83b8; font-size: 13px; }
+.p17-muted { color: #a0aeac; font-size: 13px; }
 .p17-btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .p17-bet-meta { font-size: 12px; color: #b3a6d6; margin-bottom: 8px; }
 .p17-wager { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.p17-wager input[type="range"] { flex: 1; accent-color: #b39bff; }
-.p17-wager-value { min-width: 44px; text-align: center; color: #e6c988; font-weight: 700; background: #e6c98812; border-radius: 8px; padding: 4px 8px; }
+.p17-wager input[type="range"] { flex: 1; accent-color: #9bcac3; }
+.p17-wager-value { min-width: 44px; text-align: center; color: #d8c59d; font-weight: 700; background: #d8c59d12; border-radius: 8px; padding: 4px 8px; }
 
 /* 结算 */
 .p17-result { margin-bottom: 12px; }
 .p17-showdown { display: flex; flex-direction: column; gap: 6px; }
 .p17-showdown-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #ffffff05; border: 1px solid transparent; }
-.p17-showdown-row.winner { border-color: #e6c98866; background: #e6c9880d; }
-.p17-showdown-name { width: 86px; font-size: 13px; color: #ece7fb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p17-showdown-row.winner { border-color: #d8c59d66; background: #d8c59d0d; }
+.p17-showdown-name { width: 86px; font-size: 13px; color: #edf1f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .p17-showdown-cards { display: flex; gap: 4px; flex-wrap: wrap; }
-.p17-mini-card { font-size: 12px; padding: 4px 7px; border-radius: 5px; background: #fdfaf2; color: #1b1130; font-weight: 700; }
+.p17-mini-card { font-size: 12px; padding: 4px 7px; border-radius: 5px; background: #fdfaf2; color: #1c2022; font-weight: 700; }
 .p17-mini-card.red { color: #c0392b; }
-.p17-mini-card.black { color: #1b1130; }
+.p17-mini-card.black { color: #1c2022; }
 .p17-mini-card.purple { color: #7b4bd3; }
-.p17-showdown-row.winner .p17-mini-card { box-shadow: 0 0 0 2px #e6c988, 0 0 10px #e6c98866; }
-.p17-showdown-type { margin-left: auto; font-size: 12px; color: #b39bff; }
+.p17-showdown-row.winner .p17-mini-card { box-shadow: 0 0 0 2px #d8c59d, 0 0 10px #d8c59d66; }
+.p17-showdown-type { margin-left: auto; font-size: 12px; color: #9bcac3; }
 .p17-showdown-delta { width: 52px; text-align: right; font-weight: 700; font-size: 13px; }
 .p17-vs { text-align: center; color: #6b5f92; font-size: 11px; letter-spacing: 2px; }
 .up { color: #7ee0b0; }
 .down { color: #ff8d8d; }
-.p17-result-summary { text-align: center; margin-top: 8px; font-size: 13px; color: #e6c988; }
+.p17-result-summary { text-align: center; margin-top: 8px; font-size: 13px; color: #d8c59d; }
 .p17-result-simple { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: #c9bdf0; line-height: 1.7; }
 .p17-result-icon { font-size: 26px; }
 
 /* 比赛结束 */
-.p17-match-over { position: absolute; inset: 0; border-radius: 20px; background: rgba(13, 7, 26, 0.92); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
-.p17-final-title { font-size: 26px; font-weight: 800; color: #e6c988; margin-bottom: 18px; }
+.p17-match-over { position: absolute; inset: 0; border-radius: 20px; background: rgba(13, 7, 26, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+.p17-final-title { font-size: 26px; font-weight: 800; color: #d8c59d; margin-bottom: 18px; }
 .p17-final-players { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
 .p17-final-player { min-width: 190px; padding: 16px; border-radius: 14px; background: #ffffff06; border: 1px solid #ffffff14; text-align: center; }
-.p17-final-player.winner { border-color: #e6c988; background: #e6c9880d; }
-.p17-final-name { margin-top: 8px; font-size: 14px; color: #ece7fb; }
+.p17-final-player.winner { border-color: #d8c59d; background: #d8c59d0d; }
+.p17-final-name { margin-top: 8px; font-size: 14px; color: #edf1f0; }
 .p17-final-chips { margin-top: 6px; font-size: 13px; color: #b3a6d6; }
-.p17-final-chips strong { color: #e6c988; }
+.p17-final-chips strong { color: #d8c59d; }
 .p17-final-net { margin-top: 4px; font-size: 15px; font-weight: 700; }
-.p17-final-badge { margin-top: 8px; display: inline-block; font-size: 11px; color: #1b1130; background: #e6c988; border-radius: 999px; padding: 2px 10px; }
-.p17-final-winner { font-size: 16px; color: #ece7fb; margin-bottom: 6px; }
-.p17-final-reason { font-size: 12px; color: #b39bff; margin-bottom: 6px; }
-.p17-final-total { font-size: 12px; color: #8f83b8; margin-bottom: 18px; }
+.p17-final-badge { margin-top: 8px; display: inline-block; font-size: 11px; color: #1c2022; background: #d8c59d; border-radius: 999px; padding: 2px 10px; }
+.p17-final-winner { font-size: 16px; color: #edf1f0; margin-bottom: 6px; }
+.p17-final-reason { font-size: 12px; color: #9bcac3; margin-bottom: 6px; }
+.p17-final-total { font-size: 12px; color: #a0aeac; margin-bottom: 18px; }
 
 @media (max-width: 640px) {
   .p17-table { padding: 10px; }

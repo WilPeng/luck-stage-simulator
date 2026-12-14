@@ -1,7 +1,7 @@
 <template>
   <div class="minigame dice-duel">
     <div v-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🎲</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>骰子对决</h2>
       <p>3轮策略性投骰子，每轮选择1-4个骰子，总分最接近且不超过目标值者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -23,7 +23,7 @@
             {{ n }}个骰子
           </button>
         </div>
-        <button class="roll-btn" @click="rollDice">🎲 投骰子！</button>
+        <button class="roll-btn" @click="rollDice"><BBIcon name="game" /> 投骰子！</button>
       </div>
 
       <div v-if="lastRoll && lastRoll.length > 0" class="last-roll">
@@ -33,7 +33,7 @@
       </div>
 
       <div v-if="roundsDone >= totalRounds" class="completed">
-        <span class="done-msg">✅ 全部完成！等待其他玩家...</span>
+        <span class="done-msg">全部完成！等待其他玩家...</span>
       </div>
 
       <div class="round-history">
@@ -46,7 +46,7 @@
     </div>
 
     <div v-else class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '未知' }}</span>
@@ -108,37 +108,37 @@ onMounted(() => connect())
 <style scoped>
 .dice-duel { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #ece7fb; margin-bottom: 8px; }
-.game-waiting p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
+.game-waiting p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; color: #ece7fb; }
+.game-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; color: #edf1f0; }
 .dice-select { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
 .dice-count-btn {
-  padding: 10px 20px; background: #ffffff08; border: 2px solid #b39bff33; color: #a99bd0;
+  padding: 10px 20px; background: #ffffff08; border: 2px solid #9bcac333; color: #a99bd0;
   border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.2s;
 }
-.dice-count-btn.selected { border-color: #b39bff; color: #b39bff; background: #b39bff10; }
+.dice-count-btn.selected { border-color: #9bcac3; color: #9bcac3; background: #9bcac310; }
 .roll-btn {
-  background: linear-gradient(135deg, #b39bff33, #b39bff11); border: 2px solid #b39bff;
-  color: #b39bff; padding: 14px 40px; border-radius: 12px; font-size: 20px;
+  background: #9bcac333; border: 2px solid #9bcac3;
+  color: #9bcac3; padding: 14px 40px; border-radius: 12px; font-size: 20px;
   cursor: pointer; transition: all 0.2s; margin-bottom: 20px;
 }
-.roll-btn:hover { background: #b39bff44; transform: scale(1.05); }
-.last-roll { margin-bottom: 16px; font-size: 18px; color: #ece7fb; }
-.roll-label { color: #8f83b8; margin-right: 8px; }
+.roll-btn:hover { background: #9bcac344; transform: scale(1.05); }
+.last-roll { margin-bottom: 16px; font-size: 18px; color: #edf1f0; }
+.roll-label { color: #a0aeac; margin-right: 8px; }
 .dice-face { font-size: 32px; margin: 0 4px; }
 .dice-face.small { font-size: 20px; }
-.roll-total { font-weight: 700; color: #e6c988; margin-left: 8px; }
+.roll-total { font-weight: 700; color: #d8c59d; margin-left: 8px; }
 .round-history { margin-top: 20px; text-align: left; max-width: 300px; margin-left: auto; margin-right: auto; }
 .history-row { padding: 6px 0; color: #a99bd0; font-size: 14px; display: flex; align-items: center; gap: 4px; }
-.history-total { color: #e6c988; font-weight: 600; margin-left: 4px; }
+.history-total { color: #d8c59d; font-weight: 600; margin-left: 4px; }
 .completed { margin-top: 24px; }
-.done-msg { font-size: 18px; color: #b39bff; }
-.game-finished h2 { font-size: 22px; color: #ece7fb; margin-bottom: 16px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.done-msg { font-size: 18px; color: #9bcac3; }
+.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
+.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .countdown-big { font-size: 52px; }
   .game-icon { font-size: 48px; }

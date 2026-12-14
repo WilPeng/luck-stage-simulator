@@ -2,7 +2,7 @@
   <div class="minigame marble-score">
     <!-- 结束 -->
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winnerNames || '无胜者' }}</span>
@@ -20,7 +20,7 @@
 
     <!-- 等待开始 -->
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🎱</div>
+      <div class="game-icon"><BBIcon name="target" /></div>
       <h2>{{ gameTitle || '弹珠得分' }}</h2>
       <p class="waiting-desc">{{ rulesText }}</p>
       <p class="waiting-sub">地图每局随机生成，本局内固定不变；区域越小越容易出高分，各区随机分值互不相同，出发区固定 0 分，四周出界区也计 0 分。方向箭头与蓄力条会以不同节奏持续摆动，看准时机发射！</p>
@@ -33,7 +33,7 @@
     <div v-else class="game-playing">
       <div class="ms-header">
         <div class="ms-title">
-          <span class="ms-icon">🎱</span>
+          <span class="ms-icon"><BBIcon name="target" /></span>
           <span>弹珠得分</span>
           <span class="mode-badge" :class="mode">{{ modeLabel }}</span>
         </div>
@@ -57,10 +57,10 @@
           <div v-if="phase === 'result'" class="map-overlay result-overlay">
             <template v-if="mode === 'pk'">
               <div class="overlay-big">{{ pkResultText }}</div>
-              <div v-if="eliminatedNames" class="overlay-small out">⚠️ {{ eliminatedNames }} 被淘汰</div>
+              <div v-if="eliminatedNames" class="overlay-small out"><BBIcon name="warning" /> {{ eliminatedNames }} 被淘汰</div>
             </template>
             <template v-else-if="mode === 'elimination' && eliminatedNames">
-              <div class="overlay-big out">⚠️ {{ eliminatedNames }} 被淘汰</div>
+              <div class="overlay-big out"><BBIcon name="warning" /> {{ eliminatedNames }} 被淘汰</div>
               <div class="overlay-small">本轮最低分 {{ lastRoundLow }} 分</div>
             </template>
             <template v-else>
@@ -69,11 +69,11 @@
             <div class="overlay-small">{{ nextPhaseHint }}</div>
           </div>
           <div v-else-if="phase === 'pick'" class="map-overlay soft">
-            <div class="overlay-big">{{ isPicker ? '🏆 请选择下一组 PK 选手' : `等待 ${pickerName} 选择下一组` }}</div>
+            <div class="overlay-big">{{ isPicker ? '请选择下一组 PK 选手' : `等待 ${pickerName} 选择下一组` }}</div>
             <div class="overlay-small">从场上剩余选手中选择 2 人</div>
           </div>
           <div v-else-if="!myAlive" class="map-overlay">
-            <div class="overlay-big">👀 你已被淘汰</div>
+            <div class="overlay-big">你已被淘汰</div>
             <div class="overlay-small">观战中，为剩下的选手加油</div>
           </div>
           <div v-else-if="mode === 'single' && !myTurn" class="map-overlay soft">
@@ -98,22 +98,22 @@
           <div class="ms-controls">
             <div class="turn-banner" :class="{ active: canLaunch, waiting: !canLaunch && phase !== 'pick' }">
               <template v-if="phase === 'pick'">
-                <template v-if="isPicker">🏆 你赢得了本场 PK，请选择下一组对决</template>
+                <template v-if="isPicker"><BBIcon name="trophy" /> 你赢得了本场 PK，请选择下一组对决</template>
                 <template v-else>等待 {{ pickerName }} 选择下一组对决…</template>
               </template>
               <template v-else-if="!myAlive">你已被淘汰，观战中</template>
               <template v-else-if="mode === 'pk'">
-                <template v-if="canLaunch">🎯 选择你的发射时机</template>
-                <template v-else-if="pkPair.includes(myId)">✅ 你已发射，等待对手</template>
+                <template v-if="canLaunch"><BBIcon name="target" /> 选择你的发射时机</template>
+                <template v-else-if="pkPair.includes(myId)">你已发射，等待对手</template>
                 <template v-else>等待 {{ currentTurnName }} 对决…</template>
               </template>
               <template v-else-if="mode === 'elimination' || mode === 'points-all'">
-                <template v-if="canLaunch">🎯 选择你的发射时机</template>
-                <template v-else-if="myThrownThisRound">✅ 你已发射，等待本轮结算</template>
+                <template v-if="canLaunch"><BBIcon name="target" /> 选择你的发射时机</template>
+                <template v-else-if="myThrownThisRound">你已发射，等待本轮结算</template>
                 <template v-else>等待本轮发射</template>
               </template>
               <template v-else>
-                <template v-if="myTurn">🎯 轮到你了</template>
+                <template v-if="myTurn"><BBIcon name="target" /> 轮到你了</template>
                 <template v-else>等待 {{ currentTurnName }} 发射…</template>
               </template>
             </div>
@@ -173,7 +173,7 @@
               </div>
 
               <button class="launch-btn" :class="{ ready: canLaunch }" :disabled="!canLaunch" @click="launch">
-                <template v-if="canLaunch">🚀 发射弹珠</template>
+                <template v-if="canLaunch"><BBIcon name="play" /> 发射弹珠</template>
                 <template v-else-if="!myAlive">观战中</template>
                 <template v-else-if="myThrownThisRound">已发射</template>
                 <template v-else-if="mode === 'pk'">等待对手</template>
@@ -562,30 +562,30 @@ onUnmounted(() => {
 
 .game-waiting, .game-finished { text-align: center; padding: 44px 20px; }
 .game-icon { font-size: 68px; margin-bottom: 14px; }
-h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
+h2 { color: #edf1f0; margin: 0 0 10px; font-size: 24px; }
 .waiting-desc { color: #b9c6e6; font-size: 15px; line-height: 1.7; max-width: 620px; margin: 10px auto; }
-.waiting-sub { color: #8f83b8; font-size: 13px; line-height: 1.6; max-width: 620px; margin: 0 auto; }
+.waiting-sub { color: #a0aeac; font-size: 13px; line-height: 1.6; max-width: 620px; margin: 0 auto; }
 .waiting-modes { margin-top: 12px; color: #7d6fa6; font-size: 12px; }
-.countdown-big { font-size: 76px; font-weight: 800; color: #b39bff; margin: 22px 0; animation: ms-pulse 0.6s infinite; }
+.countdown-big { font-size: 76px; font-weight: 800; color: #9bcac3; margin: 22px 0; animation: ms-pulse 0.6s infinite; }
 @keyframes ms-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 14px; }
-.winner-name { font-size: 30px; font-weight: 800; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 30px; font-weight: 800; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 .winner-note { font-size: 12px; color: #b3a6d6; margin-top: 8px; }
 .final-board { max-width: 420px; margin: 26px auto 0; display: flex; flex-direction: column; gap: 6px; }
 .final-row { display: flex; align-items: center; gap: 10px; background: #ffffff06; border: 1px solid #ffffff10; border-radius: 8px; padding: 8px 12px; }
-.final-row.win { border-color: #e6c98866; background: #e6c98812; }
+.final-row.win { border-color: #d8c59d66; background: #d8c59d12; }
 .fr-name { flex: 1; text-align: left; color: #e0d7ff; font-size: 14px; }
-.fr-score { color: #e6c988; font-weight: 700; font-size: 14px; }
-.fr-tag { font-size: 12px; color: #8f83b8; width: 42px; text-align: right; }
+.fr-score { color: #d8c59d; font-weight: 700; font-size: 14px; }
+.fr-tag { font-size: 12px; color: #a0aeac; width: 42px; text-align: right; }
 
 .ms-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.ms-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: #ece7fb; }
+.ms-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: #edf1f0; }
 .ms-icon { font-size: 22px; }
-.mode-badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; border: 1px solid #b39bff55; color: #c9a6ff; background: #b39bff14; }
-.mode-badge.single { border-color: #e6c98866; color: #e6c988; background: #e6c98814; }
+.mode-badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; border: 1px solid #9bcac355; color: #c9a6ff; background: #9bcac314; }
+.mode-badge.single { border-color: #d8c59d66; color: #d8c59d; background: #d8c59d14; }
 .ms-round { font-size: 13px; color: #b3a6d6; }
-.ms-timer { margin-left: auto; font-size: 14px; font-weight: 700; color: #b39bff; font-variant-numeric: tabular-nums; }
+.ms-timer { margin-left: auto; font-size: 14px; font-weight: 700; color: #9bcac3; font-variant-numeric: tabular-nums; }
 .ms-timer.warn { color: #ff6b6b; animation: ms-pulse 0.5s infinite; }
 
 .ms-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.85fr); gap: 16px; align-items: start; }
@@ -594,18 +594,18 @@ h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
   position: absolute; top: 8px; left: 8px; z-index: 2;
   font-size: 10.5px; color: #d9d2f2; background: rgba(10, 7, 22, 0.72);
   border: 1px solid #ffffff14; border-radius: 6px; padding: 3px 7px;
-  pointer-events: none; backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 .map-overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; padding: 20px; text-align: center; border-radius: 14px;
-  background: rgba(10, 7, 22, 0.55); backdrop-filter: blur(2px); pointer-events: none;
+  background: rgba(10, 7, 22, 0.55); pointer-events: none;
 }
 .map-overlay.soft { background: rgba(10, 7, 22, 0.42); }
 .map-overlay.result-overlay { background: rgba(10, 7, 22, 0.62); }
-.overlay-big { font-size: 19px; font-weight: 800; color: #ece7fb; text-shadow: 0 2px 12px #000; }
+.overlay-big { font-size: 19px; font-weight: 800; color: #edf1f0; }
 .overlay-big.out { color: #ff8a8a; }
-.overlay-small { font-size: 13px; color: #c9c0e6; text-shadow: 0 1px 8px #000; }
+.overlay-small { font-size: 13px; color: #c9c0e6; }
 .overlay-small.out { color: #ff8a8a; }
 
 .ms-side { display: flex; flex-direction: column; gap: 10px; }
@@ -614,33 +614,33 @@ h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
   padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600;
   border: 1px solid #ffffff12; background: #ffffff06; color: #b9c6e6; text-align: center;
 }
-.turn-banner.active { border-color: #ffd16688; background: #ffd16610; color: #ffd166; box-shadow: 0 0 22px #ffd16612; }
+.turn-banner.active { border-color: #ffd16688; background: #ffd16610; color: #ffd166; }
 .turn-banner.waiting { color: #a99bd0; }
 
 .specs { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 11px 12px; transition: opacity 0.2s; }
 .specs.dim { opacity: 0.55; }
 .spec-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #b3a6d6; }
-.spec-value { color: #ece7fb; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dir-track { position: relative; height: 30px; margin: 4px 0 10px; border-radius: 8px; background: linear-gradient(180deg, #ffffff06, #ffffff02); border: 1px solid #ffffff0c; overflow: hidden; }
+.spec-value { color: #edf1f0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dir-track { position: relative; height: 30px; margin: 4px 0 10px; border-radius: 8px; background: #ffffff06; border: 1px solid #ffffff0c; overflow: hidden; }
 .dir-center { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: #ffffff18; }
 .dir-needle {
   position: absolute; left: 50%; bottom: 4px; width: 3px; height: 22px; border-radius: 2px;
-  background: linear-gradient(180deg, #ffd166, #ff8a5b); transform-origin: bottom center;
-  transition: transform 0.05s linear; box-shadow: 0 0 8px #ffd16666;
+  background: #ffd166; transform-origin: bottom center;
+  transition: transform 0.05s linear;
 }
 .power-head { margin-top: 2px; }
 .power-track { position: relative; height: 16px; background: #1a1130; border: 1px solid #ffffff12; border-radius: 8px; overflow: hidden; margin-top: 5px; }
-.power-fill { height: 100%; background: linear-gradient(90deg, #4ecdc4, #b39bff 55%, #ffd166); transition: width 0.05s linear; }
+.power-fill { height: 100%; background: #4ecdc4; transition: width 0.05s linear; }
 .power-ticks { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
 .power-tick { width: 1px; height: 100%; background: #0b0718aa; }
 .power-hint { font-size: 11px; color: #7d6fa6; margin-top: 5px; }
 
 .launch-btn {
   width: 100%; padding: 13px 18px; font-size: 17px; font-weight: 800; border-radius: 11px;
-  border: 1px solid #b39bff44; background: #b39bff0e; color: #b39bff; cursor: not-allowed;
+  border: 1px solid #9bcac344; background: #9bcac30e; color: #9bcac3; cursor: not-allowed;
   transition: all 0.18s ease;
 }
-.launch-btn.ready { border-color: #ffd166; background: linear-gradient(180deg, #ffd16622, #ffd16610); color: #ffe2a0; cursor: pointer; box-shadow: 0 0 26px #ffd16622; }
+.launch-btn.ready { border-color: #ffd166; background: #ffd16622; color: #ffe2a0; cursor: pointer; box-shadow: 0 0 26px #ffd16622; }
 .launch-btn.ready:hover { transform: translateY(-1px); box-shadow: 0 0 34px #ffd16633; }
 .launch-btn.ready:active { transform: translateY(0) scale(0.99); }
 .launch-hint { font-size: 11px; color: #7d6fa6; text-align: center; margin: -2px 0 0; }
@@ -664,27 +664,26 @@ h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
 .players-sub { color: #7d6fa6; }
 .players-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; }
 .p-row { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 7px; font-size: 12.5px; color: #ddd; background: #ffffff04; border: 1px solid transparent; }
-.p-row.me { background: #b39bff10; }
+.p-row.me { background: #9bcac310; }
 .p-row.turn { border-color: #ffd16666; background: #ffd1660d; }
 .p-row.out { opacity: 0.45; }
 .p-row.thrown { border-color: #4ecdc444; }
 .p-seat { width: 15px; font-size: 10px; color: #7d6fa6; text-align: right; }
 .p-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .p-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.p-name i { font-style: normal; color: #b39bff; font-size: 11px; }
+.p-name i { font-style: normal; color: #9bcac3; font-size: 11px; }
 .p-score { font-size: 12px; color: #b9c6e6; font-variant-numeric: tabular-nums; }
-.p-score b { color: #e6c988; font-size: 13px; }
+.p-score b { color: #d8c59d; font-size: 13px; }
 .p-score em { font-style: normal; color: #7d6fa6; font-size: 11px; }
 .p-out { font-size: 10px; color: #ff6b6b; border: 1px solid #ff6b6b55; border-radius: 4px; padding: 0 4px; }
 .p-check { color: #4ecdc4; font-size: 11px; }
-.p-turn-dot { color: #ffd166; font-size: 10px; animation: ms-blink 1s infinite; }
-@keyframes ms-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.p-turn-dot { color: #ffd166; font-size: 10px; }
 
 .round-log { margin-top: 16px; }
-.round-log-title { font-size: 13px; color: #b39bff; font-weight: 700; margin-bottom: 8px; }
+.round-log-title { font-size: 13px; color: #9bcac3; font-weight: 700; margin-bottom: 8px; }
 .round-log-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
 .log-card { min-width: 200px; flex: 0 0 auto; background: #ffffff05; border: 1px solid #ffffff10; border-radius: 9px; padding: 9px 10px; }
-.log-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #ece7fb; font-weight: 700; margin-bottom: 6px; }
+.log-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #edf1f0; font-weight: 700; margin-bottom: 6px; }
 .log-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .log-win { color: #7ee0a0; font-weight: 500; }
 .log-out { color: #ff8a8a; font-weight: 500; }
@@ -694,7 +693,7 @@ h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
 .lr-seat { color: #7d6fa6; font-size: 10px; min-width: 16px; }
 .lr-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .lr-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lr-score { color: #e6c988; font-variant-numeric: tabular-nums; }
+.lr-score { color: #d8c59d; font-variant-numeric: tabular-nums; }
 .lr-out { font-size: 10px; }
 
 @media (max-width: 760px) {
@@ -713,10 +712,8 @@ h2 { color: #ece7fb; margin: 0 0 10px; font-size: 24px; }
     max-height: 72vh;
     overflow-y: auto;
     background: rgba(18, 13, 36, 0.95);
-    border: 1px solid #b39bff33;
+    border: 1px solid #9bcac333;
     border-radius: 14px;
-    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.62);
-    backdrop-filter: blur(10px);
   }
   .ms-controls .specs { background: transparent; border: none; padding: 0; }
   .pick-candidates { max-height: 34vh; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }

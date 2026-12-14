@@ -4,7 +4,7 @@
     <template v-else>
       <header class="page-head">
         <div>
-          <h1>📅 赛程事件</h1>
+          <h1>赛程事件</h1>
           <p>按周回顾 HOH、提名、否决权、淘汰投票与终局结果。</p>
         </div>
         <div class="legend">
@@ -32,15 +32,15 @@
           <template v-if="r.kind === 'final3'">
             <div class="event-grid">
               <div class="event-item">
-                <span class="event-label">👑 最终 HOH</span>
+                <span class="event-label"><BBIcon name="crown" /> 最终 HOH</span>
                 <b>{{ r.fhoh?.name || '—' }}</b>
               </div>
               <div class="event-item">
-                <span class="event-label">🏁 决赛二人</span>
+                <span class="event-label"><BBIcon name="flag" /> 决赛二人</span>
                 <b>{{ (r.finalTwo || []).map((p:any)=>p.playerName || p.name).join(' vs ') || '—' }}</b>
               </div>
               <div class="event-item">
-                <span class="event-label">🚪 最后陪审</span>
+                <span class="event-label"><BBIcon name="door" /> 最后陪审</span>
                 <b>{{ r.eliminated?.name || '—' }}</b>
               </div>
             </div>
@@ -56,11 +56,11 @@
           <template v-else-if="r.kind === 'champion'">
             <div class="champion-result">
               <div class="result-item winner">
-                <span class="event-label">🏆 冠军</span>
+                <span class="event-label"><BBIcon name="trophy" /> 冠军</span>
                 <b>{{ r.champion?.name || '—' }}</b>
               </div>
               <div class="result-item">
-                <span class="event-label">🥈 亚军</span>
+                <span class="event-label">亚军</span>
                 <b>{{ r.runnerUp?.name || '—' }}</b>
               </div>
             </div>
@@ -160,68 +160,68 @@ onMounted(load)
 
 <style scoped>
 .archive-events { display: flex; flex-direction: column; gap: 16px; }
-.empty { color: #8f83b8; text-align: center; padding: 30px; font-size: 14px; }
+.empty { color: #a0aeac; text-align: center; padding: 30px; font-size: 14px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
-.page-head h1 { margin: 0 0 6px; font-size: 22px; color: #f2ecff; }
-.page-head p { margin: 0; font-size: 13px; color: #8f83b8; }
-.legend { display: flex; gap: 14px; font-size: 12px; color: #b3a6d6; flex-wrap: wrap; }
+.page-head h1 { margin: 0 0 6px; font-size: 22px; color: #ecf7f8; }
+.page-head p { margin: 0; font-size: 13px; color: #a0aeac; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: #aeb9ba; flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 2px; }
-.dot.hoh { background: #e6c988; }
-.dot.nom { background: #b39bff; }
+.dot.hoh { background: #d8c59d; }
+.dot.nom { background: #9bcac3; }
 .dot.veto { background: #63c7ff; }
 .dot.out { background: #ff6b8a; }
 .round-list { display: flex; flex-direction: column; gap: 12px; }
 .round-card {
   padding: 16px 18px; border-radius: 12px;
-  background: rgba(30, 18, 54, 0.72); border: 1px solid rgba(179, 155, 255, 0.16);
+  background: rgba(27, 29, 30, 0.72); border: 1px solid rgba(155, 202, 195, 0.16);
 }
 .round-card.final3 { border-color: rgba(99, 199, 255, 0.35); }
-.round-card.champion { border-color: rgba(230, 201, 136, 0.45); }
+.round-card.champion { border-color: rgba(216, 197, 157, 0.45); }
 .round-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .round-title { display: flex; align-items: center; gap: 10px; }
-.round-number { font-size: 16px; font-weight: 700; color: #f2ecff; }
+.round-number { font-size: 16px; font-weight: 700; color: #ecf7f8; }
 .round-kind {
   font-size: 11px; padding: 2px 9px; border-radius: 999px;
   border: 1px solid rgba(99, 199, 255, 0.4); color: #9fd8ff; background: rgba(99, 199, 255, 0.1);
 }
-.round-kind.champion { border-color: rgba(230, 201, 136, 0.45); color: #e6c988; background: rgba(230, 201, 136, 0.1); }
+.round-kind.champion { border-color: rgba(216, 197, 157, 0.45); color: #d8c59d; background: rgba(216, 197, 157, 0.1); }
 .twist-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .twist-chip {
   font-size: 11px; padding: 2px 8px; border-radius: 999px;
-  background: rgba(179, 155, 255, 0.12); color: #c9b8ff; border: 1px solid rgba(179, 155, 255, 0.28);
+  background: rgba(155, 202, 195, 0.12); color: #bfcacb; border: 1px solid rgba(155, 202, 195, 0.28);
 }
 .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 .event-item {
   padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; gap: 4px;
 }
-.event-label { font-size: 11px; color: #8f83b8; display: flex; align-items: center; gap: 5px; }
-.event-item b { font-size: 14px; color: #ece7fb; font-weight: 600; word-break: break-word; }
-.event-item small { font-size: 11px; color: #9d90c4; }
+.event-label { font-size: 11px; color: #a0aeac; display: flex; align-items: center; gap: 5px; }
+.event-item b { font-size: 14px; color: #edf1f0; font-weight: 600; word-break: break-word; }
+.event-item small { font-size: 11px; color: #9aa5a6; }
 .vote-list { margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; }
-.vote-label { font-size: 11px; color: #8f83b8; flex-shrink: 0; padding-top: 2px; }
+.vote-label { font-size: 11px; color: #a0aeac; flex-shrink: 0; padding-top: 2px; }
 .vote-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .vote-chip {
   font-size: 11px; padding: 2px 8px; border-radius: 6px;
   background: rgba(99, 199, 255, 0.08); color: #a9d8f5; border: 1px solid rgba(99, 199, 255, 0.18);
 }
 .vote-empty { margin-top: 8px; }
-.muted { color: #7d6fa6; font-size: 12px; }
+.muted { color: #7c8788; font-size: 12px; }
 .f3-winners { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .f3-win { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 8px; background: rgba(99, 199, 255, 0.06); }
 .f3-badge { font-size: 11px; color: #9fd8ff; }
-.f3-win b { font-size: 13px; color: #ece7fb; }
+.f3-win b { font-size: 13px; color: #edf1f0; }
 .champion-result { display: flex; gap: 12px; flex-wrap: wrap; }
 .result-item { flex: 1; min-width: 160px; padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); display: flex; flex-direction: column; gap: 5px; }
-.result-item.winner { background: rgba(230, 201, 136, 0.1); border: 1px solid rgba(230, 201, 136, 0.4); }
-.result-item b { font-size: 17px; color: #ece7fb; }
+.result-item.winner { background: rgba(216, 197, 157, 0.1); border: 1px solid rgba(216, 197, 157, 0.4); }
+.result-item b { font-size: 17px; color: #edf1f0; }
 .result-item.winner b { color: #f4d98d; }
 .jury-votes { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
-.jury-title { font-size: 12px; color: #8f83b8; margin-bottom: 8px; }
+.jury-title { font-size: 12px; color: #a0aeac; margin-bottom: 8px; }
 .jury-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .jury-vote { display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.04); font-size: 12px; }
-.jury-voter { color: #b3a6d6; }
-.jury-arrow { color: #5c5182; }
-.jury-target { color: #e6c988; }
+.jury-voter { color: #aeb9ba; }
+.jury-arrow { color: #50595b; }
+.jury-target { color: #d8c59d; }
 </style>

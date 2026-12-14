@@ -24,7 +24,7 @@
       </div>
       <div class="status-item">
         <span class="label">赛季状态</span>
-        <span class="value">{{ status?.status === 'finished' ? '🏆 已结束' : '进行中' }}</span>
+        <span class="value">{{ status?.status === 'finished' ? '已结束' : '进行中' }}</span>
       </div>
     </div>
 
@@ -33,7 +33,7 @@
 
       <!-- F3 阶段 -->
       <div v-if="status && isFinal3Stage" class="section-card wb-panel">
-        <h3>🏁 F3 终局（3 人 → FHOH）</h3>
+        <h3>F3 终局（3 人 → FHOH）</h3>
         <p class="hint">规则：三轮小游戏。R1 三人 → 胜者进 R3；R2 另两人 → 胜者进 R3；R3 两人决出 FHOH。FHOH 再从其余两人中带走 1 人进 FTC。</p>
 
         <div v-if="!status.fhoh" class="f3-active finale-split">
@@ -49,14 +49,14 @@
                   <span class="step-badge">第 1 场</span>
                   <span class="step-desc">3 人挑战 → 胜者进第 3 场</span>
                 </div>
-                <div v-if="final3Winners['1']" class="step-done">✅ 胜者：{{ final3Winners['1'].name }}</div>
+                <div v-if="final3Winners['1']" class="step-done">胜者：{{ final3Winners['1'].name }}</div>
                 <div v-else class="candidate-btns">
                   <button v-for="p in status.activePlayers" :key="p.playerId"
                     class="cand-btn" @click="runFinal3Round(1, p)">
-                    🏆 {{ p.name }}
+                    <BBIcon name="trophy" /> {{ p.name }}
                   </button>
-                  <button class="cand-btn random" @click="runFinal3Round(1, null)">🎲 随机</button>
-                  <button class="cand-btn room" @click="openRoomPicker(1)">🎮 用小游戏</button>
+                  <button class="cand-btn random" @click="runFinal3Round(1, null)"><BBIcon name="game" /> 随机</button>
+                  <button class="cand-btn room" @click="openRoomPicker(1)"><BBIcon name="game" /> 用小游戏</button>
                 </div>
               </div>
               <div v-if="final3Winners['1']" class="round-step" :class="{ 'f3-round-complete': !!final3Winners['2'] }">
@@ -64,14 +64,14 @@
                   <span class="step-badge">第 2 场</span>
                   <span class="step-desc">R1 落败的两人挑战 → 胜者进第 3 场</span>
                 </div>
-                <div v-if="final3Winners['2']" class="step-done">✅ 胜者：{{ final3Winners['2'].name }}</div>
+                <div v-if="final3Winners['2']" class="step-done">胜者：{{ final3Winners['2'].name }}</div>
                 <div v-else class="candidate-btns">
                   <button v-for="p in losersOfRound1" :key="p.playerId"
                     class="cand-btn" @click="runFinal3Round(2, p)">
-                    🏆 {{ p.name }}
+                    <BBIcon name="trophy" /> {{ p.name }}
                   </button>
-                  <button class="cand-btn random" @click="runFinal3Round(2, null)">🎲 随机</button>
-                  <button class="cand-btn room" @click="openRoomPicker(2)">🎮 用小游戏</button>
+                  <button class="cand-btn random" @click="runFinal3Round(2, null)"><BBIcon name="game" /> 随机</button>
+                  <button class="cand-btn room" @click="openRoomPicker(2)"><BBIcon name="game" /> 用小游戏</button>
                 </div>
               </div>
               <div v-if="final3Winners['2']" class="round-step" :class="{ 'f3-round-complete': !!final3Winners['3'] }">
@@ -79,13 +79,13 @@
                   <span class="step-badge">第 3 场（终极 HOH）</span>
                   <span class="step-desc">R1 胜者 vs R2 胜者 → 胜者 = FHOH</span>
                 </div>
-                <div v-if="status.fhoh" class="step-done">👑 FHOH：{{ status.fhoh.name }}</div>
+                <div v-if="status.fhoh" class="step-done"><BBIcon name="crown" /> FHOH：{{ status.fhoh.name }}</div>
                 <div v-else class="candidate-btns">
                   <button v-for="p in final3Finalists" :key="p.playerId"
                     class="cand-btn" @click="runFinal3Round(3, p)">
-                    🏆 {{ p.name }}
+                    <BBIcon name="trophy" /> {{ p.name }}
                   </button>
-                  <button class="cand-btn room" @click="openRoomPicker(3)">🎮 用小游戏</button>
+                  <button class="cand-btn room" @click="openRoomPicker(3)"><BBIcon name="game" /> 用小游戏</button>
                 </div>
               </div>
           </section>
@@ -95,9 +95,9 @@
             <div v-if="activeRoom" class="room-status" :class="activeRoom.status">
               <span class="room-badge">第 {{ roomPickerRound }} 场房间</span>
               <span class="room-info">{{ activeRoom.minigameId }} · {{ activeRoom.participants.length }}人 · {{ statusText }}</span>
-              <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="▶ 开始比赛" @start="startRoom" />
+              <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="开始比赛" @start="startRoom" />
               <button v-if="roomWinner && !roomRoundRegistered" class="bb-btn bb-btn-primary"
-                @click="registerRoomWinner">✅ 登记胜者 {{ roomWinner.playerName }}</button>
+                @click="registerRoomWinner">登记胜者 {{ roomWinner.playerName }}</button>
             </div>
             <MinigameReadyPanel v-if="activeRoom && activeRoom.status === 'waiting'" :roomId="activeRoom.roomId"
               :gameTitle="activeRoom.minigameName" :rules="activeRoom.options?.rules || ''" :summoning="summoning" @summon="summonPlayers" />
@@ -106,18 +106,18 @@
 
         <!-- FHOH 选择 FTC -->
         <div v-if="status.fhoh && status.finalTwo.length < 2" class="fhoh-pick wb-panel">
-          <h4>👑 {{ status.fhoh.name }} 请选择带谁进 FTC</h4>
+          <h4><BBIcon name="crown" /> {{ status.fhoh.name }} 请选择带谁进 FTC</h4>
           <div class="candidate-btns">
             <button v-for="p in pickCandidates" :key="p.playerId"
               class="cand-btn pick" @click="fhohPick(p)">
-              ➕ {{ p.name }}（进决赛）
+              <BBIcon name="circle" /> {{ p.name }}（进决赛）
             </button>
           </div>
           <p class="hint-warn">未选择的 1 人将成为最后一位陪审团成员。</p>
         </div>
 
         <div v-if="status.finalTwo.length === 2" class="final-two">
-          <div class="ftc-title">🏆 决赛二人（FTC）</div>
+          <div class="ftc-title"><BBIcon name="trophy" /> 决赛二人（FTC）</div>
           <div class="players-inline">
             <span v-for="p in status.finalTwo" :key="p.playerId" class="player-chip final">
               {{ p.playerName }}
@@ -138,8 +138,8 @@
                 v-if="!status.championVotingOpen"
                 class="bb-btn bb-btn-primary"
                 @click="openChampionVoting"
-              >🔓 开启冠军投票</button>
-              <span v-else class="voting-open-tag">✅ 冠军投票已开启 · 选手端可投票</span>
+              ><BBIcon name="unlock" /> 开启冠军投票</button>
+              <span v-else class="voting-open-tag">冠军投票已开启 · 选手端可投票</span>
             </div>
             <div v-if="status.finalTwo.length === 2 && !status.champion && status.championVotingOpen" class="jury-vote-admin">
               <div class="board-title">逐陪审代投（点击该陪审投给谁）</div>
@@ -157,7 +157,7 @@
               </div>
             </div>
             <div v-if="status.finalTwo.length === 2 && !status.champion && status.championVotingOpen" class="action-row">
-              <button class="bb-btn bb-btn-primary" @click="resolveChampion">🏆 结算冠军</button>
+              <button class="bb-btn bb-btn-primary" @click="resolveChampion"><BBIcon name="trophy" /> 结算冠军</button>
             </div>
           <section v-if="status.finalTwo.length === 2" class="reveal-admin finale-reveal">
             <h4>冠军揭晓</h4>
@@ -168,7 +168,7 @@
             <template v-else>
               <div class="reveal-progress">已揭晓 {{ reveal.released }} / {{ reveal.segments.length }} 句</div>
               <div class="action-row">
-                <button v-if="reveal.released < reveal.segments.length" class="bb-btn bb-btn-primary" @click="nextReveal">▶ 揭晓下一句</button>
+                <button v-if="reveal.released < reveal.segments.length" class="bb-btn bb-btn-primary" @click="nextReveal"><BBIcon name="play" /> 揭晓下一句</button>
                 <button class="bb-btn bb-btn-warn" @click="resetReveal">清除揭晓</button>
               </div>
               <TransitionGroup name="reveal" tag="div" class="reveal-lines">
@@ -217,14 +217,14 @@
           </aside>
         </div>
         <div v-if="status.champion" class="champion-card">
-          <div class="champ-icon">🏆</div>
+          <div class="champ-icon"><BBIcon name="trophy" /></div>
           <div class="champ-info">
             <div class="champ-label">冠军</div>
             <div class="champ-name">{{ status.champion.name }}</div>
           </div>
           <div class="champion-actions">
             <button class="bb-btn" @click="toggleRevealAllChats">
-              {{ status.allChatsRevealed ? '🔒 取消公开聊天记录' : '📜 公开全部聊天记录' }}
+              {{ status.allChatsRevealed ? '取消公开聊天记录' : '公开全部聊天记录' }}
             </button>
             <button class="bb-btn bb-btn-primary" @click="goNext">结束赛季</button>
           </div>
@@ -539,68 +539,68 @@ onMounted(refresh)
 <style scoped>
 .bb-endgame { max-width: 900px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
 .header-actions { display: flex; gap: 10px; }
-.bb-btn-warn { border-color: #e6c988; color: #e6c988; }
-.bb-btn-warn:hover { background: #e6c98811; }
+.bb-btn-warn { border-color: #d8c59d; color: #d8c59d; }
+.bb-btn-warn:hover { background: #d8c59d11; }
 .bb-btn-warn:disabled { opacity: .4; cursor: not-allowed; }
 .status-banner {
-  display: flex; gap: 32px; background: #1b1130; border: 1px solid #b39bff22;
+  display: flex; gap: 32px; background: #1c2022; border: 1px solid #9bcac322;
   border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
 }
 .status-item { display: flex; flex-direction: column; gap: 4px; }
-.status-item .label { font-size: 11px; color: #8f83b8; text-transform: uppercase; }
+.status-item .label { font-size: 11px; color: #a0aeac; text-transform: uppercase; }
 .status-item .value { font-size: 20px; font-weight: 700; color: #fff; }
-.status-item .value.stage { color: #b39bff; font-size: 15px; }
+.status-item .value.stage { color: #9bcac3; font-size: 15px; }
 .section-card {
-  background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px;
+  background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px;
   padding: 20px; margin-bottom: 20px;
 }
-.section-card h3 { margin: 0 0 8px; font-size: 18px; color: #ece7fb; }
-.section-card.empty { border-style: dashed; color: #7d6fa6; }
-.hint { font-size: 13px; color: #8f83b8; margin: 0 0 16px; line-height: 1.6; }
-.hint-warn { font-size: 12px; color: #e6c988; }
+.section-card h3 { margin: 0 0 8px; font-size: 18px; color: #edf1f0; }
+.section-card.empty { border-style: dashed; color: #7c8788; }
+.hint { font-size: 13px; color: #a0aeac; margin: 0 0 16px; line-height: 1.6; }
+.hint-warn { font-size: 12px; color: #d8c59d; }
 .players-inline { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .player-chip {
-  padding: 6px 14px; border-radius: 8px; background: #2a1a4a;
-  border: 1px solid #b39bff44; color: #cfc4ea; font-size: 13px;
+  padding: 6px 14px; border-radius: 8px; background: #2c3234;
+  border: 1px solid #9bcac344; color: #cad5d6; font-size: 13px;
 }
-.player-chip.final { border-color: #e6c988; color: #e6c988; font-weight: 600; }
+.player-chip.final { border-color: #d8c59d; color: #d8c59d; font-weight: 600; }
 .player-chip.jury { border-color: #4488ff66; color: #4488ff; }
-.round-step { border-top: 1px solid #b39bff11; padding: 14px 0; }
+.round-step { border-top: 1px solid #9bcac311; padding: 14px 0; }
 .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .step-badge {
-  background: #b39bff22; color: #b39bff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  background: #9bcac322; color: #9bcac3; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
 }
-.step-desc { font-size: 13px; color: #a99bd0; }
-.step-done { font-size: 14px; color: #b39bff; font-weight: 600; }
+.step-desc { font-size: 13px; color: #a4afb0; }
+.step-done { font-size: 14px; color: #9bcac3; font-weight: 600; }
 .candidate-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .cand-btn {
-  background: #2a1a4a; border: 1px solid #b39bff44; color: #ece7fb;
+  background: #2c3234; border: 1px solid #9bcac344; color: #edf1f0;
   padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.cand-btn:hover { background: #b39bff22; }
-.cand-btn.random { border-style: dashed; color: #8f83b8; }
-.cand-btn.pick { border-color: #e6c988; color: #e6c988; }
-.fhoh-pick { border-top: 1px solid #b39bff11; padding: 16px 0; }
-.fhoh-pick h4 { color: #e6c988; margin: 0 0 12px; font-size: 16px; }
-.final-two { border-top: 1px solid #e6c98833; padding: 16px 0; }
-.ftc-title { font-size: 15px; color: #e6c988; font-weight: 700; margin-bottom: 8px; }
+.cand-btn:hover { background: #9bcac322; }
+.cand-btn.random { border-style: dashed; color: #a0aeac; }
+.cand-btn.pick { border-color: #d8c59d; color: #d8c59d; }
+.fhoh-pick { border-top: 1px solid #9bcac311; padding: 16px 0; }
+.fhoh-pick h4 { color: #d8c59d; margin: 0 0 12px; font-size: 16px; }
+.final-two { border-top: 1px solid #d8c59d33; padding: 16px 0; }
+.ftc-title { font-size: 15px; color: #d8c59d; font-weight: 700; margin-bottom: 8px; }
 .last-jury { font-size: 13px; color: #4488ff; margin: 10px 0; }
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .finalists-vote { display: flex; gap: 16px; margin-bottom: 16px; }
 .finalist-vote-card {
-  flex: 1; background: #2a1a4a; border: 1px solid #e6c98855; border-radius: 10px;
+  flex: 1; background: #2c3234; border: 1px solid #d8c59d55; border-radius: 10px;
   padding: 16px; text-align: center;
 }
-.finalist-name { font-size: 16px; color: #e6c988; font-weight: 600; margin-bottom: 8px; }
+.finalist-name { font-size: 16px; color: #d8c59d; font-weight: 600; margin-bottom: 8px; }
 .finalist-votes .votes-num { font-size: 32px; font-weight: 800; color: #fff; }
-.finalist-votes .votes-label { color: #8f83b8; font-size: 13px; margin-left: 4px; }
+.finalist-votes .votes-label { color: #a0aeac; font-size: 13px; margin-left: 4px; }
 .jury-board { margin-bottom: 16px; }
 .jury-vote-admin {
   margin: 12px 0 16px; padding: 12px; background: #ffffff05;
@@ -610,24 +610,24 @@ onMounted(refresh)
   display: flex; align-items: center; gap: 10px; padding: 6px 4px;
   border-bottom: 1px solid #ffffff11; flex-wrap: wrap;
 }
-.jury-vote-row.done { background: #b39bff08; }
-.jury-vote-name { min-width: 90px; font-size: 14px; color: #cfc4ea; }
+.jury-vote-row.done { background: #9bcac308; }
+.jury-vote-name { min-width: 90px; font-size: 14px; color: #cad5d6; }
 .jury-vote-btns { display: flex; gap: 8px; }
 .jury-vote-btns .cand-btn { padding: 4px 14px; font-size: 13px; }
-.jury-vote-btns .cand-btn.active { background: #b39bff22; border-color: #b39bff; color: #b39bff; }
-.jury-voted-tag { font-size: 12px; color: #b39bff; }
-.board-title { font-size: 13px; color: #8f83b8; margin-bottom: 8px; }
+.jury-vote-btns .cand-btn.active { background: #9bcac322; border-color: #9bcac3; color: #9bcac3; }
+.jury-voted-tag { font-size: 12px; color: #9bcac3; }
+.board-title { font-size: 13px; color: #a0aeac; margin-bottom: 8px; }
 .jury-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .action-row { margin: 12px 0; }
 .voting-gate-row { display: flex; align-items: center; gap: 12px; }
 .voting-open-tag { font-size: 13px; color: #4ade80; background: #4ade8015; border: 1px solid #4ade8044; padding: 4px 12px; border-radius: 8px; }
 .champion-card {
-  display: flex; align-items: center; gap: 16px; background: #e6c98810;
-  border: 1px solid #e6c988; border-radius: 12px; padding: 20px;
+  display: flex; align-items: center; gap: 16px; background: #d8c59d10;
+  border: 1px solid #d8c59d; border-radius: 12px; padding: 20px;
 }
 .champ-icon { font-size: 40px; }
-.champ-label { font-size: 12px; color: #e6c988; text-transform: uppercase; }
-.champ-name { font-size: 22px; font-weight: 700; color: #e6c988; }
+.champ-label { font-size: 12px; color: #d8c59d; text-transform: uppercase; }
+.champ-name { font-size: 22px; font-weight: 700; color: #d8c59d; }
 .champion-card .bb-btn { margin-left: auto; }
 .champion-actions { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
 .champion-actions .bb-btn { margin-left: 0; }
@@ -636,27 +636,27 @@ onMounted(refresh)
   margin-top: 14px; padding: 12px 16px; background: #ffffff05;
   border: 1px solid #4488ff44; border-radius: 8px; display: flex; align-items: center; gap: 12px;
 }
-.room-status.finished { border-color: #e6c988; }
+.room-status.finished { border-color: #d8c59d; }
 .room-badge { font-size: 12px; font-weight: 700; color: #4488ff; }
-.room-info { flex: 1; font-size: 13px; color: #a99bd0; }
-.reveal-admin { margin-top: 16px; padding: 14px; background: #ffffff05; border: 1px solid #e6c98844; border-radius: 10px; }
-.reveal-progress { font-size: 13px; color: #e6c988; margin-bottom: 10px; }
+.room-info { flex: 1; font-size: 13px; color: #a4afb0; }
+.reveal-admin { margin-top: 16px; padding: 14px; background: #ffffff05; border: 1px solid #d8c59d44; border-radius: 10px; }
+.reveal-progress { font-size: 13px; color: #d8c59d; margin-bottom: 10px; }
 .reveal-lines { display: flex; flex-direction: column; gap: 8px; }
-.reveal-line { font-size: 14px; color: #ddd; padding: 8px 12px; background: #211640; border-radius: 8px; border-left: 3px solid #e6c98866; }
-.reveal-line.champion { font-size: 17px; font-weight: 800; color: #e6c988; background: #e6c98810; border-left-color: #e6c988; }
-.reveal-line.dim { color: #5c5182; border-left-color: #3a2f5c; font-style: italic; }
+.reveal-line { font-size: 14px; color: #ddd; padding: 8px 12px; background: #1e2021; border-radius: 8px; border-left: 3px solid #d8c59d66; }
+.reveal-line.champion { font-size: 17px; font-weight: 800; color: #d8c59d; background: #d8c59d10; border-left-color: #d8c59d; }
+.reveal-line.dim { color: #50595b; border-left-color: #2e3031; font-style: italic; }
 .reveal-remaining { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .reveal-order { margin-top: 14px; padding-top: 12px; border-top: 1px solid #ffffff11; }
-.order-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; color: #cfc4ea; }
-.order-index { width: 20px; color: #8f83b8; }
+.order-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; color: #cad5d6; }
+.order-index { width: 20px; color: #a0aeac; }
 .order-name { flex: 1; }
-.mini-btn { background: #2a1a4a; border: 1px solid #4a3d6e; color: #cfc4ea; border-radius: 4px; cursor: pointer; padding: 2px 8px; }
+.mini-btn { background: #2c3234; border: 1px solid #4a5556; color: #cad5d6; border-radius: 4px; cursor: pointer; padding: 2px 8px; }
 .mini-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .reveal-enter-active { transition: all 0.5s ease; }
 .reveal-enter-from { opacity: 0; transform: translateY(-8px); }
-.bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; max-width: 90vw; width: 680px; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; max-width: 90vw; width: 680px; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 </style>

@@ -2,7 +2,7 @@
   <div class="bb-house-admin wb-page">
     <header class="page-header wb-header">
       <div class="wb-heading">
-        <h1>🏠 House 管理</h1>
+        <h1>House 管理</h1>
       </div>
     </header>
 
@@ -15,7 +15,7 @@
     <section v-show="houseAdminView === 'rooms'" class="house-admin-live" aria-label="房间与位置">
       <div class="control-card wb-panel">
         <div class="control-header">
-          <h3>🚪 后院门</h3>
+          <h3>后院门</h3>
           <div class="door-status" :class="{ open: backyardDoorOpen }">
             {{ backyardDoorOpen ? '已打开' : '已关闭' }}
           </div>
@@ -37,10 +37,10 @@
         <div class="locations-grid">
           <div v-for="(data, roomId) in locations" :key="roomId" class="location-card">
             <div class="location-header">
-              <span class="location-icon">{{ getRoomIcon(roomId as string) }}</span>
+              <span class="location-icon"><BBIcon :name="getRoomIcon(roomId as string)" /></span>
               <span class="location-name">{{ getRoomName(roomId as string) }}</span>
               <span class="location-count">{{ data.players?.length || 0 }} 人</span>
-              <button class="bb-btn bb-btn-xs room-chat-btn" @click="goRoomChat(roomId as string)">💬 聊天</button>
+              <button class="bb-btn bb-btn-xs room-chat-btn" @click="goRoomChat(roomId as string)"><BBIcon name="chat" /> 聊天</button>
             </div>
             <div class="location-players">
               <div v-for="p in (data.players || [])" :key="p.playerId" class="location-player">
@@ -50,7 +50,7 @@
                 <select :aria-label="'移动 ' + p.playerName" class="move-select" @change="handleForceMove(p.playerId, ($event.target as any).value); ($event.target as any).value = ''">
                   <option value="">移至...</option>
                   <option v-for="r in allRooms" :key="r.id" :value="r.id" :disabled="r.id === roomId">
-                    {{ r.icon }} {{ r.name }}
+                     {{ r.name }}
                   </option>
                 </select>
               </div>
@@ -104,7 +104,7 @@
         <h3 class="house-room-editor-title">逐个设置房间</h3>
         <div class="room-editor">
           <div v-for="r in allRooms" :key="r.id" class="room-edit-row">
-            <span class="re-name">{{ r.icon }} {{ r.name }}</span>
+            <span class="re-name"><BBIcon :name="r.icon" /> {{ r.name }}</span>
             <label class="re-field">人数
               <input type="number" min="0" v-model.number="ensureRoomEdit(r).capacity" class="bb-input re-input" />
             </label>
@@ -126,7 +126,7 @@
 
     <section v-show="houseAdminView === 'photos'" aria-label="餐厅照片墙">
       <div class="photo-wall-section wb-panel">
-        <h3>🖼️ 餐厅照片墙（可调整展示顺序）</h3>
+        <h3>餐厅照片墙（可调整展示顺序）</h3>
         <p class="pw-hint">已淘汰 / 陪审团成员显示为黑白，其余为彩色。</p>
         <PhotoWall :players="photoWall" editable show-names @move="movePhoto" />
         <div class="pw-actions">
@@ -388,11 +388,11 @@ async function handleForceMove(playerId: string, targetRoomId: string) {
 <style scoped>
 .bb-house-admin { max-width: 1200px; margin: 0 auto; }
 .page-header { margin-bottom: 20px; }
-.page-header h1 { font-size: 22px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 22px; font-weight: 600; color: #edf1f0; margin: 0; }
 
 .control-card {
-  background: #1b1130;
-  border: 1px solid #b39bff22;
+  background: #1c2022;
+  border: 1px solid #9bcac322;
   border-radius: 10px;
   padding: 16px 20px;
   margin-bottom: 20px;
@@ -403,70 +403,70 @@ async function handleForceMove(playerId: string, targetRoomId: string) {
   justify-content: space-between;
   margin-bottom: 12px;
 }
-.control-header h3 { margin: 0; font-size: 16px; color: #ece7fb; }
+.control-header h3 { margin: 0; font-size: 16px; color: #edf1f0; }
 .control-toggle { cursor: pointer; user-select: none; }
-.collapse-arrow { font-size: 12px; color: #b39bff; }
+.collapse-arrow { font-size: 12px; color: #9bcac3; }
 .door-status { font-size: 13px; font-weight: 600; color: #ff6b6b; }
-.door-status.open { color: #b39bff; }
+.door-status.open { color: #9bcac3; }
 .control-actions { display: flex; gap: 10px; }
 
 .bb-select, .bb-input {
   padding: 8px 12px;
-  background: #120a22;
-  border: 1px solid #b39bff33;
+  background: #121516;
+  border: 1px solid #9bcac333;
   border-radius: 6px;
-  color: #ece7fb;
+  color: #edf1f0;
   font-size: 13px;
   outline: none;
 }
 .bb-input { flex: 1; min-width: 180px; }
-.bb-select:focus, .bb-input:focus { border-color: #b39bff; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-select:focus, .bb-input:focus { border-color: #9bcac3; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 
 .house-rules {
   display: flex; flex-direction: column; gap: 10px;
-  background: #120a22; border: 1px solid #b39bff22; border-radius: 8px;
+  background: #121516; border: 1px solid #9bcac322; border-radius: 8px;
   padding: 12px 14px; margin-bottom: 8px;
 }
-.rule-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #a99bd0; }
-.rule-row > label { color: #8f83b8; min-width: 108px; }
+.rule-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #a4afb0; }
+.rule-row > label { color: #a0aeac; min-width: 108px; }
 .rule-input { max-width: 90px; flex: none; }
 .rule-time { max-width: 120px; flex: none; }
-.rule-hint { color: #6b5f92; font-size: 12px; }
+.rule-hint { color: #6d7879; font-size: 12px; }
 .move-rules {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  background: #120a22; border: 1px solid #b39bff22; border-radius: 8px;
-  padding: 10px 14px; margin-top: 8px; font-size: 13px; color: #a99bd0;
+  background: #121516; border: 1px solid #9bcac322; border-radius: 8px;
+  padding: 10px 14px; margin-top: 8px; font-size: 13px; color: #a4afb0;
 }
-.move-rules > label { color: #8f83b8; }
+.move-rules > label { color: #a0aeac; }
 .room-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .room-edit-row {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  font-size: 13px; color: #cfc4ea; padding: 6px 0; border-bottom: 1px solid #ffffff08;
+  font-size: 13px; color: #cad5d6; padding: 6px 0; border-bottom: 1px solid #ffffff08;
 }
 .re-name { min-width: 110px; }
-.re-field { display: flex; align-items: center; gap: 4px; color: #8f83b8; font-size: 12px; }
+.re-field { display: flex; align-items: center; gap: 4px; color: #a0aeac; font-size: 12px; }
 .re-input { width: 70px; }
 .re-check { gap: 4px; }
 
 .bb-btn {
   background: transparent;
-  border: 1px solid #b39bff44;
-  color: #b39bff;
+  border: 1px solid #9bcac344;
+  color: #9bcac3;
   padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
   transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn.btn-active { background: #b39bff22; border-color: #b39bff; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn.btn-active { background: #9bcac322; border-color: #9bcac3; }
 .bb-btn-danger { border-color: #ff444466; color: #ff6b6b; }
 .bb-btn-danger:hover { background: #ff444422; }
 
 .locations-section h3 {
   font-size: 16px;
-  color: #ece7fb;
+  color: #edf1f0;
   margin: 0 0 14px;
 }
 .locations-grid {
@@ -475,7 +475,7 @@ async function handleForceMove(playerId: string, targetRoomId: string) {
   gap: 12px;
 }
 .location-card {
-  background: #1b1130;
+  background: #1c2022;
   border: 1px solid #ffffff10;
   border-radius: 10px;
   overflow: hidden;
@@ -485,12 +485,12 @@ async function handleForceMove(playerId: string, targetRoomId: string) {
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  background: #1e1436;
+  background: #1c1e1f;
   border-bottom: 1px solid #ffffff08;
 }
 .location-icon { font-size: 16px; }
-.location-name { flex: 1; font-size: 13px; font-weight: 600; color: #ece7fb; }
-.location-count { font-size: 11px; color: #b39bff; background: #b39bff15; padding: 2px 8px; border-radius: 8px; }
+.location-name { flex: 1; font-size: 13px; font-weight: 600; color: #edf1f0; }
+.location-count { font-size: 11px; color: #9bcac3; background: #9bcac315; padding: 2px 8px; border-radius: 8px; }
 .room-chat-btn { margin-left: auto; }
 
 .location-players { padding: 8px 14px; }
@@ -501,38 +501,38 @@ async function handleForceMove(playerId: string, targetRoomId: string) {
   padding: 4px 0;
   font-size: 12px;
 }
-.player-name { color: #cfc4ea; min-width: 60px; }
-.player-time { color: #6b5f92; font-size: 11px; }
+.player-name { color: #cad5d6; min-width: 60px; }
+.player-time { color: #6d7879; font-size: 11px; }
 .move-select {
   margin-left: auto;
   padding: 2px 4px;
-  background: #2a1a4a;
+  background: #2c3234;
   border: 1px solid #ffffff15;
   border-radius: 4px;
-  color: #a99bd0;
+  color: #a4afb0;
   font-size: 11px;
   cursor: pointer;
 }
-.move-select option { background: #1b1130; color: #fff; }
-.no-players { color: #5c5182; font-size: 12px; padding: 4px 0; }
+.move-select option { background: #1c2022; color: #fff; }
+.no-players { color: #50595b; font-size: 12px; padding: 4px 0; }
 
 .chat-logs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .chat-logs-header h3 { margin: 0; }
 .chat-logs { display: flex; flex-direction: column; gap: 8px; }
-.chat-log-item { background: #1b1130; border: 1px solid #ffffff10; border-radius: 8px; padding: 10px 12px; }
+.chat-log-item { background: #1c2022; border: 1px solid #ffffff10; border-radius: 8px; padding: 10px 12px; }
 .cl-head { display: flex; align-items: center; gap: 10px; font-size: 12px; }
 .cl-room { color: #7fb0ff; }
-.cl-sender { color: #b39bff; font-weight: 600; }
-.cl-time { color: #6b5f92; margin-left: auto; }
+.cl-sender { color: #9bcac3; font-weight: 600; }
+.cl-time { color: #6d7879; margin-left: auto; }
 .cl-content { color: #ddd; font-size: 13px; margin-top: 6px; }
-.cl-detail { margin-top: 8px; font-size: 12px; color: #e6c988; background: #e6c98810; border-radius: 6px; padding: 6px 10px; }
+.cl-detail { margin-top: 8px; font-size: 12px; color: #d8c59d; background: #d8c59d10; border-radius: 6px; padding: 6px 10px; }
 .photo-wall-section { margin: 24px 0; }
-.photo-wall-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 6px; }
-.pw-hint { font-size: 12px; color: #b3a6d6; margin: 0 0 12px; }
+.photo-wall-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 6px; }
+.pw-hint { font-size: 12px; color: #aeb9ba; margin: 0 0 12px; }
 .pw-actions { margin-top: 12px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn-primary { border-color: #b39bff; background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn-primary { border-color: #9bcac3; background: #9bcac322; }
 
 @media (max-width: 900px) {
   .control-card { padding: 14px; }

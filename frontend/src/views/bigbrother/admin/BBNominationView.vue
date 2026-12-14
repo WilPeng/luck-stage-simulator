@@ -9,13 +9,13 @@
       <div class="nomination-header">
         <span class="hoh-info">HOH: {{ nomination.hohName }}</span>
         <div class="header-badges">
-          <span v-if="nomination.isSecretKeeper" class="twist-badge secret">🎭 匿名房主</span>
-          <span v-if="nomination.isDirectDemocracy" class="twist-badge democracy">🗳️ 直接民主</span>
+          <span v-if="nomination.isSecretKeeper" class="twist-badge secret"><BBIcon name="user" /> 匿名房主</span>
+          <span v-if="nomination.isDirectDemocracy" class="twist-badge democracy"><BBIcon name="vote" /> 直接民主</span>
         </div>
       </div>
       <div class="nominees">
         <div class="nominee-item" v-for="(name, i) in (nomination.nomineeNames || [])" :key="i">
-          <span class="nominee-icon">📋</span>
+          <span class="nominee-icon"><BBIcon name="list" /></span>
           <span class="nominee-name">{{ name }}</span>
           <span class="nominee-order">被提名人 {{ i + 1 }}</span>
         </div>
@@ -28,8 +28,8 @@
     <div v-else class="nomination-card empty">
       <p>暂无提名记录</p>
       <div v-if="twistInfo" class="twist-info-bar">
-        <span v-if="twistInfo.isDirectDemocracy" class="twist-info-item">🗳️ 本轮为"直接民主"模式，提名由全员投票决定</span>
-        <span v-if="twistInfo.isSecretKeeper" class="twist-info-item">🎭 本轮为"匿名房主"模式</span>
+        <span v-if="twistInfo.isDirectDemocracy" class="twist-info-item"><BBIcon name="vote" /> 本轮为"直接民主"模式，提名由全员投票决定</span>
+        <span v-if="twistInfo.isSecretKeeper" class="twist-info-item"><BBIcon name="user" /> 本轮为"匿名房主"模式</span>
       </div>
     </div>
 
@@ -37,7 +37,7 @@
       <h3>操作</h3>
       <template v-if="isDirectDemocracy">
         <div class="twist-action-hint">
-          🗳️ 当前为"直接民主"模式，提名由全员投票决定。请在下方为每位房客选择投票对象，系统自动统计票数（HOH票数双倍）。
+          <BBIcon name="vote" /> 当前为"直接民主"模式，提名由全员投票决定。请在下方为每位房客选择投票对象，系统自动统计票数（HOH票数双倍）。
         </div>
         <div v-if="activeList.length > 0" class="democracy-vote-section">
           <h4>全员投票（直接民主）</h4>
@@ -58,8 +58,8 @@
         <div v-else class="empty-hint">暂无活跃房客可供投票</div>
       </template>
       <div v-else class="action-buttons">
-        <button class="bb-btn" @click="showSetModal = true">✏️ 设置提名</button>
-        <button class="bb-btn" @click="showReplaceModal = true" :disabled="!nomination">🔄 替换提名</button>
+        <button class="bb-btn" @click="showSetModal = true"><BBIcon name="edit" /> 设置提名</button>
+        <button class="bb-btn" @click="showReplaceModal = true" :disabled="!nomination"><BBIcon name="refresh" /> 替换提名</button>
       </div>
     </div>
 
@@ -270,58 +270,58 @@ onMounted(fetchData)
 <style scoped>
 .bb-nomination-admin { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.nomination-card { background: linear-gradient(135deg, #1b1130, #2a1a4a); border: 1px solid #b39bff; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-.nomination-card.empty { border-color: #4a3d6e; }
-.nomination-card.empty p { text-align: center; color: #6b5f92; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.nomination-card { background: #1c2022; border: 1px solid #9bcac3; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.nomination-card.empty { border-color: #4a5556; }
+.nomination-card.empty p { text-align: center; color: #6d7879; }
 .nomination-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.hoh-info { color: #a99bd0; font-size: 14px; }
+.hoh-info { color: #a4afb0; font-size: 14px; }
 .header-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .twist-badge { padding: 2px 8px; border-radius: 8px; font-size: 11px; }
-.twist-badge.secret { background: #9b59b622; color: #9b59b6; border: 1px solid #9b59b644; }
+.twist-badge.secret { background: #57606222; color: #576062; border: 1px solid #57606244; }
 .twist-badge.democracy { background: #3498db22; color: #3498db; border: 1px solid #3498db44; }
 .twist-badge.triple { background: #e74c3c22; color: #e74c3c; border: 1px solid #e74c3c44; }
-.veto-badge { background: #e6c98822; color: #e6c988; padding: 2px 10px; border-radius: 10px; font-size: 12px; }
-.twist-info-bar { margin-top: 12px; padding: 10px; background: #2a1a4a; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
-.twist-info-item { font-size: 13px; color: #a99bd0; }
+.veto-badge { background: #d8c59d22; color: #d8c59d; padding: 2px 10px; border-radius: 10px; font-size: 12px; }
+.twist-info-bar { margin-top: 12px; padding: 10px; background: #2c3234; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
+.twist-info-item { font-size: 13px; color: #a4afb0; }
 .democracy-vote-section { margin-top: 12px; }
 .democracy-vote-section h4 { font-size: 14px; color: #3498db; margin: 0 0 12px; }
 .democracy-grid { display: flex; flex-direction: column; gap: 8px; }
-.democracy-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #2a1a4a; border-radius: 6px; }
-.democracy-voter { flex: 1; font-size: 14px; color: #cfc4ea; }
-.bb-select-sm { padding: 6px 10px; background: #1b1130; border: 1px solid #4a3d6e; border-radius: 6px; color: #fff; font-size: 12px; width: 180px; }
+.democracy-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #2c3234; border-radius: 6px; }
+.democracy-voter { flex: 1; font-size: 14px; color: #cad5d6; }
+.bb-select-sm { padding: 6px 10px; background: #1c2022; border: 1px solid #4a5556; border-radius: 6px; color: #fff; font-size: 12px; width: 180px; }
 .bb-select-sm:focus { border-color: #3498db; outline: none; }
-.bb-select-sm option { background: #1b1130; color: #fff; }
+.bb-select-sm option { background: #1c2022; color: #fff; }
 .twist-action-hint { padding: 12px; background: #3498db11; border: 1px solid #3498db33; border-radius: 8px; font-size: 13px; color: #3498db; margin-bottom: 12px; }
-.empty-hint { text-align: center; color: #6b5f92; font-size: 14px; padding: 20px; }
+.empty-hint { text-align: center; color: #6d7879; font-size: 14px; padding: 20px; }
 .nominees { display: flex; gap: 16px; }
-.nominee-item { flex: 1; background: #b39bff08; border: 1px solid #b39bff22; border-radius: 8px; padding: 16px; text-align: center; }
+.nominee-item { flex: 1; background: #9bcac308; border: 1px solid #9bcac322; border-radius: 8px; padding: 16px; text-align: center; }
 .nominee-icon { display: block; font-size: 24px; margin-bottom: 8px; }
 .nominee-name { display: block; font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 4px; }
-.nominee-order { font-size: 12px; color: #8f83b8; }
-.replacement { margin-top: 16px; padding: 12px; background: #e6c98808; border-radius: 8px; font-size: 14px; color: #a99bd0; }
-.highlight { color: #e6c988; }
-.action-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.nominee-order { font-size: 12px; color: #a0aeac; }
+.replacement { margin-top: 16px; padding: 12px; background: #d8c59d08; border-radius: 8px; font-size: 14px; color: #a4afb0; }
+.highlight { color: #d8c59d; }
+.action-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .action-buttons { display: flex; gap: 12px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
-.history-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 12px; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
+.history-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 12px; }
 .bb-table { width: 100%; border-collapse: collapse; }
-.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #b39bff11; font-size: 14px; color: #cfc4ea; }
-.bb-table th { color: #8f83b8; font-size: 12px; text-transform: uppercase; }
-.empty-cell { text-align: center; color: #6b5f92; padding: 32px; }
+.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #9bcac311; font-size: 14px; color: #cad5d6; }
+.bb-table th { color: #a0aeac; font-size: 12px; text-transform: uppercase; }
+.empty-cell { text-align: center; color: #6d7879; padding: 32px; }
 .bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; width: 400px; max-width: 90vw; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; width: 400px; max-width: 90vw; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 .form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; color: #a99bd0; margin-bottom: 6px; }
-.bb-select { background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer; width: 100%; }
+.form-group label { display: block; font-size: 13px; color: #a4afb0; margin-bottom: 6px; }
+.bb-select { background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer; width: 100%; }
 .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
 </style>

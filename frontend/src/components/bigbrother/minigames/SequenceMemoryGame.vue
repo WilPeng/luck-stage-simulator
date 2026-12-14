@@ -1,7 +1,7 @@
 <template>
   <div class="minigame sequence-memory">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winnerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🧠</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>顺序记忆</h2>
       <p>记住emoji闪动顺序，回答第N个是什么，答错或超时出局！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -20,7 +20,7 @@
     <div v-else class="game-playing">
       <div class="game-header">
         <span>第 {{ round }} 轮</span>
-        <span v-if="phase === 'question'" class="timer" :class="{ urgent: timeLeft <= 5 }">⏱ {{ timeLeft }}s</span>
+        <span v-if="phase === 'question'" class="timer" :class="{ urgent: timeLeft <= 5 }"><BBIcon name="clock" /> {{ timeLeft }}s</span>
         <span>存活 {{ alivePlayerIds.length }} 人</span>
       </div>
 
@@ -154,9 +154,9 @@ onUnmounted(() => {
 .sequence-memory { max-width: 560px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 14px; margin-bottom: 18px; }
@@ -173,17 +173,17 @@ p { color: #8f83b8; font-size: 14px; }
 .question { font-size: 20px; color: #e8e8ff; margin: 20px 0; font-weight: 600; }
 .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .opt-btn { padding: 20px; font-size: 36px; background: #2e1e52; border: 2px solid #ffffff1c; border-radius: 12px; cursor: pointer; transition: all 0.15s; }
-.opt-btn:hover:not(:disabled) { border-color: #b39bff; }
-.opt-btn.selected { border-color: #b39bff; background: #b39bff22; }
+.opt-btn:hover:not(:disabled) { border-color: #9bcac3; }
+.opt-btn.selected { border-color: #9bcac3; background: #9bcac322; }
 .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.chosen { color: #b39bff; margin-top: 14px; }
+.chosen { color: #9bcac3; margin-top: 14px; }
 .resolved-area { color: #b3a6d6; padding: 30px 0; }
 .alive-list { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
 .alive-chip { background: #2e1e52; color: #e2d9ff; border-radius: 20px; padding: 4px 12px; font-size: 13px; }
-.alive-chip.me { background: #b39bff22; color: #b39bff; }
+.alive-chip.me { background: #9bcac322; color: #9bcac3; }
 .eliminated { color: #ff6b6b; margin-top: 14px; font-size: 14px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .sequence-memory { padding: 12px; }
   .countdown-big { font-size: 52px; }

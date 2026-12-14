@@ -2,7 +2,7 @@
   <div class="minigame hide-and-go-veto">
     <!-- 结算 -->
     <div v-if="isFinished" class="hgv-finished">
-      <div class="hgv-finish-icon">🃏</div>
+      <div class="hgv-finish-icon"><BBIcon name="cards" /></div>
       <h2>藏牌寻宝结束！</h2>
       <div v-if="winnerName" class="hgv-winner">
         {{ winnerName }} 赢得否决权！
@@ -11,9 +11,9 @@
       <div v-if="finishReason" class="hgv-finish-reason">{{ finishReasonText }}</div>
 
       <div class="hgv-final-stats">
-        <span>🃏 翻找 {{ state.totalSearches || 0 }} 处</span>
-        <span>🏚️ 房屋破坏度 {{ state.destruction || 0 }}%</span>
-        <span>💥 {{ destructionLabel }}</span>
+        <span><BBIcon name="cards" /> 翻找 {{ state.totalSearches || 0 }} 处</span>
+        <span><BBIcon name="home" /> 房屋破坏度 {{ state.destruction || 0 }}%</span>
+        <span><BBIcon name="circle" /> {{ destructionLabel }}</span>
       </div>
 
       <div class="hgv-final-table">
@@ -46,7 +46,7 @@
       <div class="hgv-final-house">
         <div class="hgv-section-title">全屋最终藏点公开</div>
         <div v-for="room in rooms" :key="room.id" class="hgv-final-room">
-          <div class="hgv-room-head">{{ room.icon }} {{ room.name }}</div>
+          <div class="hgv-room-head"><BBIcon :name="room.icon" /> {{ room.name }}</div>
           <div class="hgv-final-spots">
             <span
               v-for="spot in room.spots"
@@ -54,8 +54,8 @@
               class="hgv-final-spot"
               :class="{ found: spot.searched && spot.found.length, empty: spot.searched && !spot.found.length }"
             >
-              <b>{{ spot.icon }} {{ spot.name }}</b>
-              <em v-if="finalSpotNames(spot).length">🃏 {{ finalSpotNames(spot).join('、') }}</em>
+              <b><BBIcon :name="spot.icon" /> {{ spot.name }}</b>
+              <em v-if="finalSpotNames(spot).length"><BBIcon name="cards" /> {{ finalSpotNames(spot).join('、') }}</em>
               <em v-else-if="spot.searched" class="dim">空的</em>
               <em v-else class="dim">未翻</em>
             </span>
@@ -66,7 +66,7 @@
 
     <!-- 等待开始 -->
     <div v-else-if="!started" class="hgv-waiting">
-      <div class="hgv-finish-icon">🃏</div>
+      <div class="hgv-finish-icon"><BBIcon name="cards" /></div>
       <h2>{{ gameTitle || '藏否决权牌寻宝赛' }}</h2>
       <p>每位选手秘密选择一个藏点，藏好写有自己名字的否决权卡。随后按随机顺序轮流进屋限时翻找，翻出谁的卡，谁立即淘汰。</p>
       <p class="hgv-rule-note">同一藏点可以藏多张卡，一次全部翻出。允许翻自己的藏点：翻开后自己一定淘汰，但如果这一翻带走所有剩余选手，翻找者获胜。</p>
@@ -98,7 +98,7 @@
           {{ selectedSpot ? `已选中：${selectedRoomName} · ${selectedSpot.name}` : '请选择一个藏点藏好你的否决权卡' }}
         </template>
         <template v-else-if="myHideSpot">
-          🃏 你的卡已藏在 <strong>{{ myHideSpotName }}</strong>，只有你知道
+          <BBIcon name="cards" /> 你的卡已藏在 <strong>{{ myHideSpotName }}</strong>，只有你知道
         </template>
         <template v-else>等待其他选手藏牌...</template>
         <span class="hgv-progress-badge">已藏好 {{ hideSubmittedCount }} / {{ playerCount }}</span>
@@ -106,7 +106,7 @@
 
       <div v-else-if="phase === 'searching'" class="hgv-banner" :class="{ mine: isMyTurn }">
         <template v-if="isMyTurn">
-          🔦 轮到你进屋！翻找一处藏点
+           轮到你进屋！翻找一处藏点
           <span class="hgv-actions-badge">本轮剩余 {{ actionsLeft }} 次</span>
         </template>
         <template v-else-if="myAlive">
@@ -115,13 +115,13 @@
         <template v-else>
           {{ currentTurnName || '其他选手' }} 正在屋里翻找...
         </template>
-        <span v-if="myHideSpot" class="hgv-progress-badge">🃏 你的卡：{{ myHideSpotName }}</span>
+        <span v-if="myHideSpot" class="hgv-progress-badge"><BBIcon name="cards" /> 你的卡：{{ myHideSpotName }}</span>
       </div>
 
       <div class="hgv-house">
         <section v-for="room in rooms" :key="room.id" class="hgv-room">
           <div class="hgv-room-head">
-            <span>{{ room.icon }} {{ room.name }}</span>
+            <span><BBIcon :name="room.icon" /> {{ room.name }}</span>
           </div>
           <div class="hgv-spots">
             <button
@@ -134,15 +134,15 @@
               @click="onSpotClick(spot)"
             >
               <span class="hgv-spot-top">
-                <span class="hgv-spot-icon">{{ spot.icon }}</span>
+                <span class="hgv-spot-icon"><BBIcon :name="spot.icon" /></span>
                 <span v-if="spot.id === myHideSpot" class="hgv-mine-tag">我的</span>
               </span>
               <span class="hgv-spot-name">{{ spot.name }}</span>
               <span v-if="spot.searched" class="hgv-spot-note" :class="{ found: spot.found.length }">
-                <template v-if="spot.found.length">🃏 {{ spot.found.map((f: any) => f.playerName).join('、') }}</template>
-                <template v-else>💨 空的</template>
+                <template v-if="spot.found.length"><BBIcon name="cards" /> {{ spot.found.map((f: any) => f.playerName).join('、') }}</template>
+                <template v-else>空的</template>
               </span>
-              <span v-else-if="spot.id === myHideSpot" class="hgv-spot-note mine">🃏 你的卡</span>
+              <span v-else-if="spot.id === myHideSpot" class="hgv-spot-note mine"><BBIcon name="cards" /> 你的卡</span>
               <span v-else class="hgv-spot-note dim">? 未翻</span>
             </button>
           </div>
@@ -177,7 +177,7 @@
             >
               <span class="hgv-player-name">{{ p.playerName }}</span>
               <span v-if="p.playerId === myId" class="hgv-me-tag">我</span>
-              <span v-if="p.playerId === winnerId" class="hgv-player-state win">🏆 获胜</span>
+              <span v-if="p.playerId === winnerId" class="hgv-player-state win"><BBIcon name="trophy" /> 获胜</span>
               <span v-else-if="p.eliminated" class="hgv-player-state out">被 {{ p.foundByName || '?' }} 找到</span>
               <span v-else class="hgv-player-state">存活</span>
             </div>
@@ -208,7 +208,7 @@
 
       <div class="hgv-destruction">
         <div class="hgv-destruction-head">
-          <span>🏚️ 房屋破坏度</span>
+          <span><BBIcon name="home" /> 房屋破坏度</span>
           <span>{{ state.destruction || 0 }}% · {{ destructionLabel }}</span>
         </div>
         <div class="hgv-destruction-bar">
@@ -382,98 +382,98 @@ onUnmounted(() => { disconnect() })
 .hide-and-go-veto { max-width: 1080px; margin: 0 auto; padding: 20px; text-align: center; }
 .hgv-waiting, .hgv-finished { padding: 32px 16px; }
 .hgv-finish-icon { font-size: 64px; margin-bottom: 12px; }
-h2 { color: #ece7fb; margin: 0 0 10px; }
-.hgv-waiting p { color: #8f83b8; font-size: 14px; line-height: 1.7; max-width: 680px; margin: 0 auto 8px; }
-.hgv-rule-note { color: #e6c988 !important; font-size: 13px !important; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: hgv-pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 10px; }
+.hgv-waiting p { color: #a0aeac; font-size: 14px; line-height: 1.7; max-width: 680px; margin: 0 auto 8px; }
+.hgv-rule-note { color: #d8c59d !important; font-size: 13px !important; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: hgv-pulse 0.5s infinite; }
 .hgv-waiting-text { color: #6b5f92; margin-top: 12px; }
 @keyframes hgv-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-.hgv-winner { font-size: 26px; font-weight: 700; color: #e6c988; margin-bottom: 8px; }
-.hgv-winner.none { color: #8f83b8; }
+.hgv-winner { font-size: 26px; font-weight: 700; color: #d8c59d; margin-bottom: 8px; }
+.hgv-winner.none { color: #a0aeac; }
 .hgv-finish-reason { color: #b9c6e6; font-size: 14px; margin-bottom: 16px; }
 .hgv-final-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; color: #cfc4ea; font-size: 13px; }
 .hgv-final-table { max-width: 860px; margin: 0 auto 18px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
 .hgv-final-head, .hgv-final-row { display: grid; grid-template-columns: 1.1fr 1.5fr 1.7fr 70px 70px; gap: 8px; align-items: center; padding: 7px 10px; font-size: 12.5px; }
-.hgv-final-head { color: #8f83b8; border-bottom: 1px solid #ffffff12; font-size: 12px; }
+.hgv-final-head { color: #a0aeac; border-bottom: 1px solid #ffffff12; font-size: 12px; }
 .hgv-final-row { background: #17112a; border: 1px solid #ffffff0d; border-radius: 8px; color: #d6d0ea; }
-.hgv-final-row.me { border-color: #b39bff55; }
-.hgv-final-row.winner { border-color: #e6c988; background: #e6c98810; }
+.hgv-final-row.me { border-color: #9bcac355; }
+.hgv-final-row.winner { border-color: #d8c59d; background: #d8c59d10; }
 .hgv-final-row.out { opacity: 0.65; }
-.hf-name { color: #ece7fb; font-weight: 600; }
+.hf-name { color: #edf1f0; font-weight: 600; }
 .hf-spot { color: #b9c6e6; }
-.hf-state { color: #b39bff; }
-.hf-state.win { color: #e6c988; font-weight: 700; }
+.hf-state { color: #9bcac3; }
+.hf-state.win { color: #d8c59d; font-weight: 700; }
 .hf-state.out { color: #ff8080; }
-.hgv-me { font-size: 10px; color: #b39bff; background: #b39bff18; border-radius: 4px; padding: 0 5px; font-style: normal; margin-left: 4px; }
+.hgv-me { font-size: 10px; color: #9bcac3; background: #9bcac318; border-radius: 4px; padding: 0 5px; font-style: normal; margin-left: 4px; }
 .hgv-final-house { max-width: 980px; margin: 0 auto; text-align: left; }
 .hgv-final-room { margin-bottom: 10px; }
 .hgv-final-spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 .hgv-final-spot { display: flex; flex-direction: column; gap: 2px; padding: 7px 8px; border-radius: 8px; background: #17112a; border: 1px solid #ffffff0d; font-size: 12px; color: #b9c6e6; }
 .hgv-final-spot b { color: #e0d7ff; font-weight: 600; }
-.hgv-final-spot em { font-style: normal; color: #e6c988; font-size: 11px; word-break: break-word; }
+.hgv-final-spot em { font-style: normal; color: #d8c59d; font-size: 11px; word-break: break-word; }
 .hgv-final-spot em.dim { color: #4b416b; }
 .hgv-final-spot.found { border-color: #ff6b6b44; background: #2a1118; }
 .hgv-final-spot.empty { opacity: 0.7; }
 .hgv-header { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; color: #a99bd0; font-size: 13.5px; font-weight: 600; }
-.hgv-phase { color: #b39bff; }
-.hgv-timer { padding: 2px 10px; border-radius: 999px; background: #b39bff22; color: #b39bff; font-variant-numeric: tabular-nums; }
+.hgv-phase { color: #9bcac3; }
+.hgv-timer { padding: 2px 10px; border-radius: 999px; background: #9bcac322; color: #9bcac3; font-variant-numeric: tabular-nums; }
 .hgv-timer.urgent { background: #ff444422; color: #ff8080; animation: hgv-pulse 0.8s infinite; }
 .hgv-spectator { margin-bottom: 12px; padding: 10px 14px; background: #ff444415; border: 1px solid #ff444455; border-radius: 8px; color: #ff9a9a; font-size: 14px; }
-.hgv-banner { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: #17112a; border: 1px solid #b39bff33; border-radius: 10px; padding: 11px 16px; margin-bottom: 14px; color: #d6e4ff; font-size: 14.5px; }
-.hgv-banner.mine { border-color: #b39bff; background: #b39bff14; box-shadow: 0 0 24px rgba(179, 155, 255, 0.14); }
-.hgv-banner strong { color: #b39bff; }
-.hgv-progress-badge, .hgv-actions-badge { font-size: 11.5px; color: #e6c988; background: #e6c98812; border: 1px solid #e6c98833; border-radius: 999px; padding: 2px 9px; }
+.hgv-banner { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: #17112a; border: 1px solid #9bcac333; border-radius: 10px; padding: 11px 16px; margin-bottom: 14px; color: #d6e4ff; font-size: 14.5px; }
+.hgv-banner.mine { border-color: #9bcac3; background: #9bcac314; }
+.hgv-banner strong { color: #9bcac3; }
+.hgv-progress-badge, .hgv-actions-badge { font-size: 11.5px; color: #d8c59d; background: #d8c59d12; border: 1px solid #d8c59d33; border-radius: 999px; padding: 2px 9px; }
 .hgv-house { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; text-align: left; }
 .hgv-room { background: #150f28; border: 1px solid #ffffff10; border-radius: 10px; padding: 8px; }
 .hgv-room-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: #cfc4ea; padding: 2px 4px 8px; }
 .hgv-spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
-.hgv-spot { display: flex; flex-direction: column; gap: 2px; min-height: 68px; padding: 7px 8px; border-radius: 8px; border: 1px solid #ffffff12; background: #1b1433; color: #ece7fb; text-align: left; cursor: default; transition: all 0.15s ease; }
-.hgv-spot.clickable { cursor: pointer; border-color: #b39bff44; }
-.hgv-spot.clickable:hover { border-color: #b39bff; background: #251b46; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(179, 155, 255, 0.14); }
-.hgv-spot.selected { border-color: #e6c988; background: #2a2415; box-shadow: 0 0 18px rgba(230, 201, 136, 0.18); }
-.hgv-spot.mine { border-color: #e6c98866; }
+.hgv-spot { display: flex; flex-direction: column; gap: 2px; min-height: 68px; padding: 7px 8px; border-radius: 8px; border: 1px solid #ffffff12; background: #1b1433; color: #edf1f0; text-align: left; cursor: default; transition: all 0.15s ease; }
+.hgv-spot.clickable { cursor: pointer; border-color: #9bcac344; }
+.hgv-spot.clickable:hover { border-color: #9bcac3; background: #251b46; transform: translateY(-1px); }
+.hgv-spot.selected { border-color: #d8c59d; background: #2a2415; box-shadow: 0 0 18px rgba(216, 197, 157, 0.18); }
+.hgv-spot.mine { border-color: #d8c59d66; }
 .hgv-spot.searched { background: #100c1d; border-color: #ffffff0a; }
 .hgv-spot.found { background: #2a1118; border-color: #ff6b6b44; }
 .hgv-spot.empty { opacity: 0.75; }
 .hgv-spot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .hgv-spot-icon { font-size: 17px; line-height: 1; }
-.hgv-mine-tag { font-size: 9.5px; color: #e6c988; background: #e6c98818; border-radius: 4px; padding: 0 4px; }
+.hgv-mine-tag { font-size: 9.5px; color: #d8c59d; background: #d8c59d18; border-radius: 4px; padding: 0 4px; }
 .hgv-spot-name { font-size: 12px; font-weight: 600; color: #e0d7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hgv-spot-note { font-size: 10.5px; color: #ff9a9a; min-height: 13px; word-break: break-word; }
-.hgv-spot-note.mine { color: #e6c988; }
+.hgv-spot-note.mine { color: #d8c59d; }
 .hgv-spot-note.dim { color: #4b416b; }
 .hgv-spot-note.found { color: #ff9a9a; font-weight: 600; }
 .hgv-hide-bar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.hgv-confirm { padding: 9px 22px; border-radius: 8px; border: 1px solid #b39bff; background: #b39bff22; color: #ece7fb; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hgv-confirm { padding: 9px 22px; border-radius: 8px; border: 1px solid #9bcac3; background: #9bcac322; color: #edf1f0; font-size: 14px; font-weight: 600; cursor: pointer; }
 .hgv-confirm:disabled { opacity: 0.45; cursor: not-allowed; }
-.hgv-confirm:not(:disabled):hover { background: #b39bff33; }
+.hgv-confirm:not(:disabled):hover { background: #9bcac333; }
 .hgv-hide-hint { font-size: 11.5px; color: #6b5f92; }
 .hgv-last { max-width: 760px; margin: 0 auto 14px; padding: 9px 14px; border-radius: 8px; font-size: 13.5px; }
 .hgv-last.found { background: #ff444414; border: 1px solid #ff444444; color: #ffb0b0; }
 .hgv-last.empty { background: #4488ff10; border: 1px solid #4488ff33; color: #a8c8ff; }
 .hgv-lower { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr); gap: 12px; text-align: left; }
 .hgv-panel { background: #150f28; border: 1px solid #ffffff0d; border-radius: 10px; padding: 10px 12px; }
-.hgv-section-title { font-size: 12.5px; font-weight: 600; color: #b39bff; margin-bottom: 8px; }
+.hgv-section-title { font-size: 12.5px; font-weight: 600; color: #9bcac3; margin-bottom: 8px; }
 .hgv-player-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .hgv-player { display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: #1b1433; border: 1px solid #ffffff10; font-size: 12px; color: #d6d0ea; }
-.hgv-player.me { border-color: #b39bff66; }
+.hgv-player.me { border-color: #9bcac366; }
 .hgv-player.out { opacity: 0.55; }
-.hgv-me-tag { font-size: 9.5px; padding: 0 4px; border-radius: 4px; background: #b39bff22; color: #b39bff; }
-.hgv-player-state { color: #8f83b8; font-size: 11px; }
+.hgv-me-tag { font-size: 9.5px; padding: 0 4px; border-radius: 4px; background: #9bcac322; color: #9bcac3; }
+.hgv-player-state { color: #a0aeac; font-size: 11px; }
 .hgv-player-state.out { color: #ff8080; }
-.hgv-player-state.win { color: #e6c988; }
+.hgv-player-state.win { color: #d8c59d; }
 .hgv-log-list { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .hgv-log-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; background: #ffffff05; font-size: 12px; color: #b9c6e6; }
 .hgv-log-row.found { background: #ff444410; }
 .hgv-log-place { min-width: 110px; color: #e0d7ff; }
-.hgv-log-by { min-width: 54px; color: #8f83b8; }
+.hgv-log-by { min-width: 54px; color: #a0aeac; }
 .hgv-log-result { flex: 1; word-break: break-word; }
-.hgv-auto { font-style: normal; color: #e6c988; font-size: 10px; margin-left: 6px; }
+.hgv-auto { font-style: normal; color: #d8c59d; font-size: 10px; margin-left: 6px; }
 .hgv-empty { color: #4b416b; font-size: 12px; text-align: center; padding: 12px; }
 .hgv-destruction { margin-top: 12px; text-align: left; }
 .hgv-destruction-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #b9c6e6; margin-bottom: 5px; }
 .hgv-destruction-bar { height: 8px; background: #ffffff12; border-radius: 4px; overflow: hidden; }
-.hgv-destruction-fill { height: 100%; background: linear-gradient(90deg, #b39bff, #ff6b6b); transition: width 0.3s ease; }
+.hgv-destruction-fill { height: 100%; background: #9bcac3; transition: width 0.3s ease; }
 @media (max-width: 760px) {
   .hide-and-go-veto { padding: 10px; }
   .hgv-house { grid-template-columns: 1fr; }

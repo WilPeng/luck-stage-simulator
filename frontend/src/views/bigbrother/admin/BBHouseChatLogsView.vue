@@ -2,12 +2,12 @@
   <div class="bb-chat-logs wb-page">
     <header class="page-header wb-header">
       <div class="wb-heading">
-        <h1>💬 房间聊天记录</h1>
+        <h1>房间聊天记录</h1>
       </div>
       <div class="wb-page-tools">
-        <button class="bb-btn" @click="openExport">📤 导出TXT</button>
+        <button class="bb-btn" @click="openExport"><BBIcon name="upload" /> 导出TXT</button>
         <button class="bb-btn bb-btn-primary" :aria-expanded="composerVisible" :class="{ active: composerVisible }" @click="toggleComposer">
-          💬 房间发言{{ composerVisible ? ' ▲' : ' ▼' }}
+          <BBIcon name="chat" /> 房间发言{{ composerVisible ? ' ▲' : ' ▼' }}
         </button>
       </div>
     </header>
@@ -16,7 +16,7 @@
       <input v-model="keyword" class="bb-input" aria-label="搜索内容或发送者" placeholder="搜索内容 / 发送者…" />
       <select v-model="roomFilter" class="bb-select" aria-label="筛选房间" @change="onRoomFilterChange">
         <option value="">全部房间</option>
-        <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
+        <option v-for="r in rooms" :key="r.id" :value="r.id"> {{ r.name }}</option>
       </select>
       <button class="bb-btn" @click="loadLogs(true)">刷新</button>
     </div>
@@ -25,13 +25,13 @@
       <aside class="room-list wb-index wb-panel" aria-label="房间列表">
         <h2 class="wb-index-title">房间</h2>
         <button type="button" class="rl-item" :aria-pressed="roomFilter === ''" :class="{ active: roomFilter === '' }" @click="selectRoom('')">
-          🏠 全部房间
-          <span class="rl-online" title="当前在房间人数">👥 {{ totalOccupancy }}</span>
+          <BBIcon name="home" /> 全部房间
+          <span class="rl-online" title="当前在房间人数"><BBIcon name="users" /> {{ totalOccupancy }}</span>
         </button>
         <button type="button" v-for="r in rooms" :key="r.id" class="rl-item" :aria-pressed="roomFilter === r.id" :class="{ active: roomFilter === r.id }" @click="selectRoom(r.id)">
-          {{ r.icon }} {{ r.name }}
-          <span class="rl-online" title="当前在房间人数">👥 {{ occupancy[r.id] || 0 }}</span>
-          <span class="rl-count" title="已加载消息数">💬 {{ countByRoom(r.id) }}</span>
+          <BBIcon :name="r.icon" /> {{ r.name }}
+          <span class="rl-online" title="当前在房间人数"><BBIcon name="users" /> {{ occupancy[r.id] || 0 }}</span>
+          <span class="rl-count" title="已加载消息数"><BBIcon name="chat" /> {{ countByRoom(r.id) }}</span>
         </button>
       </aside>
 
@@ -53,7 +53,7 @@
                 </div>
                 <div class="bubble">{{ m.content }}</div>
                 <button type="button" class="seen" :aria-expanded="expanded.has(m.id)" @click="toggleDetail(m.id)">
-                  👁 {{ (m.seenBy || []).length }} 人看到 {{ expanded.has(m.id) ? '▲' : '▼' }}
+                  <BBIcon name="eye" /> {{ (m.seenBy || []).length }} 人看到 {{ expanded.has(m.id) ? '▲' : '▼' }}
                 </button>
                 <div v-if="expanded.has(m.id)" class="seen-detail">
                   <div v-if="(m.seenBy || []).length" class="seen-avatars">
@@ -72,7 +72,7 @@
         <!-- 管理员上帝视角发言 -->
         <div v-if="composerVisible" class="composer">
           <select v-model="composerRoom" class="bb-select composer-room" aria-label="发言房间">
-            <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
+            <option v-for="r in rooms" :key="r.id" :value="r.id"> {{ r.name }}</option>
           </select>
           <input
             v-model="composerText"
@@ -93,7 +93,7 @@
     <div v-if="exportVisible" class="export-mask" @click.self="exportVisible = false">
       <div class="export-dialog">
         <div class="export-head">
-          <h3>📤 导出聊天记录</h3>
+          <h3>导出聊天记录</h3>
           <button class="export-close" @click="exportVisible = false">✕</button>
         </div>
         <div class="export-body">
@@ -125,7 +125,7 @@
             <span>房间</span>
             <select v-model="exportRoom" class="bb-select">
               <option value="">全部房间</option>
-              <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
+              <option v-for="r in rooms" :key="r.id" :value="r.id"> {{ r.name }}</option>
             </select>
           </label>
           <label class="export-field">
@@ -408,40 +408,40 @@ onUnmounted(() => {
 <style scoped>
 .bb-chat-logs { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
-.page-header h1 { font-size: 22px; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 22px; color: #edf1f0; margin: 0; }
 .filters { display: flex; gap: 8px; align-items: center; }
-.bb-input, .bb-select { padding: 8px 12px; background: #120a22; border: 1px solid #b39bff33; border-radius: 6px; color: #ece7fb; font-size: 13px; outline: none; }
+.bb-input, .bb-select { padding: 8px 12px; background: #121516; border: 1px solid #9bcac333; border-radius: 6px; color: #edf1f0; font-size: 13px; outline: none; }
 .bb-input { width: 200px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 .chat-layout { display: grid; grid-template-columns: 220px 1fr; gap: 14px; }
-.room-list { background: #1b1130; border: 1px solid #ffffff12; border-radius: 10px; padding: 10px; height: 72vh; overflow-y: auto; }
-.rl-item { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #cfc4ea; cursor: pointer; margin-bottom: 4px; }
+.room-list { background: #1c2022; border: 1px solid #ffffff12; border-radius: 10px; padding: 10px; height: 72vh; overflow-y: auto; }
+.rl-item { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #cad5d6; cursor: pointer; margin-bottom: 4px; }
 .rl-item:hover { background: #ffffff08; }
-.rl-item.active { background: #b39bff22; color: #b39bff; }
-.rl-count { margin-left: auto; font-size: 11px; color: #b3a6d6; }
+.rl-item.active { background: #9bcac322; color: #9bcac3; }
+.rl-count { margin-left: auto; font-size: 11px; color: #aeb9ba; }
 .rl-online { font-size: 11px; color: #7fd8ff; margin-left: 8px; }
-.chat-panel { background: #0b0b1c; border: 1px solid #ffffff12; border-radius: 10px; overflow: hidden; }
+.chat-panel { background: #131516; border: 1px solid #ffffff12; border-radius: 10px; overflow: hidden; }
 .chat-scroll { height: 72vh; overflow-y: auto; padding: 18px; }
-.load-more { text-align: center; color: #b39bff; font-size: 12px; cursor: pointer; padding: 6px 0 12px; user-select: none; }
+.load-more { text-align: center; color: #9bcac3; font-size: 12px; cursor: pointer; padding: 6px 0 12px; user-select: none; }
 .load-more:hover { text-decoration: underline; }
 .day-sep { text-align: center; margin: 14px 0; }
-.day-sep span { background: #ffffff10; color: #b3a6d6; font-size: 12px; padding: 3px 12px; border-radius: 10px; }
+.day-sep span { background: #ffffff10; color: #aeb9ba; font-size: 12px; padding: 3px 12px; border-radius: 10px; }
 .msg { display: flex; gap: 10px; margin-bottom: 14px; }
 .bubble-wrap { flex: 1; min-width: 0; }
 .msg-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 4px; }
-.sender { color: #b39bff; font-weight: 600; }
+.sender { color: #9bcac3; font-weight: 600; }
 .room-tag { color: #7fb0ff; background: #7fb0ff14; border-radius: 4px; padding: 0 6px; font-size: 11px; }
-.time { color: #6b5f92; margin-left: auto; }
-.bubble { display: inline-block; max-width: 80%; background: #211640; border: 1px solid #ffffff12; border-radius: 4px 12px 12px 12px; padding: 9px 14px; color: #f0ebff; font-size: 14px; line-height: 1.5; word-break: break-word; }
-.seen { font-size: 11px; color: #6b5f92; margin-top: 4px; cursor: pointer; }
-.seen:hover { color: #e6c988; }
-.seen-detail { margin-top: 4px; font-size: 12px; color: #e6c988; background: #e6c98812; border-radius: 6px; padding: 6px 10px; display: inline-block; }
+.time { color: #6d7879; margin-left: auto; }
+.bubble { display: inline-block; max-width: 80%; background: #1e2021; border: 1px solid #ffffff12; border-radius: 4px 12px 12px 12px; padding: 9px 14px; color: #ecf7f8; font-size: 14px; line-height: 1.5; word-break: break-word; }
+.seen { font-size: 11px; color: #6d7879; margin-top: 4px; cursor: pointer; }
+.seen:hover { color: #d8c59d; }
+.seen-detail { margin-top: 4px; font-size: 12px; color: #d8c59d; background: #d8c59d12; border-radius: 6px; padding: 6px 10px; display: inline-block; }
 .seen-avatars { display: flex; flex-wrap: wrap; gap: 6px; }
 .seen-avatar { display: inline-flex; }
-.seen-empty { color: #b3a6d6; }
-.empty { color: #6b5f92; padding: 40px; text-align: center; }
-.bb-btn.active { border-color: #e6c988; color: #e6c988; background: #e6c98818; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.seen-empty { color: #aeb9ba; }
+.empty { color: #6d7879; padding: 40px; text-align: center; }
+.bb-btn.active { border-color: #d8c59d; color: #d8c59d; background: #d8c59d18; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .bb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .composer {
   display: flex;
@@ -449,21 +449,21 @@ onUnmounted(() => {
   gap: 10px;
   padding: 10px 14px;
   border-top: 1px solid #ffffff12;
-  background: #150e28;
+  background: #151718;
 }
 .composer-room { width: 160px; flex: none; }
 .composer-input {
   flex: 1;
   min-width: 0;
   padding: 9px 12px;
-  background: #120a22;
-  border: 1px solid #b39bff33;
+  background: #121516;
+  border: 1px solid #9bcac333;
   border-radius: 8px;
-  color: #ece7fb;
+  color: #edf1f0;
   font-size: 14px;
   outline: none;
 }
-.composer-input:focus { border-color: #b39bff; }
+.composer-input:focus { border-color: #9bcac3; }
 .export-mask {
   position: fixed;
   inset: 0;
@@ -479,20 +479,19 @@ onUnmounted(() => {
   max-width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  background: #1b1130;
-  border: 1px solid #b39bff44;
+  background: #1c2022;
+  border: 1px solid #9bcac344;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 20px 60px #00000066;
 }
 .export-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.export-head h3 { margin: 0; font-size: 17px; color: #ece7fb; }
-.export-close { background: transparent; border: none; color: #b3a6d6; font-size: 16px; cursor: pointer; }
-.export-close:hover { color: #ece7fb; }
+.export-head h3 { margin: 0; font-size: 17px; color: #edf1f0; }
+.export-close { background: transparent; border: none; color: #aeb9ba; font-size: 16px; cursor: pointer; }
+.export-close:hover { color: #edf1f0; }
 .export-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.export-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #b3a6d6; }
+.export-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #aeb9ba; }
 .export-field .bb-input, .export-field .bb-select { width: 100%; box-sizing: border-box; }
-.export-tip { margin-top: 14px; font-size: 12px; line-height: 1.6; color: #8c7fb3; }
+.export-tip { margin-top: 14px; font-size: 12px; line-height: 1.6; color: #8a9596; }
 .export-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 @media (max-width: 640px) {
   .export-body { grid-template-columns: 1fr; }

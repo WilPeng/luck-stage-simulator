@@ -1,7 +1,7 @@
 <template>
   <div class="minigame number-divination">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🔮</div>
+      <div class="game-icon"><BBIcon name="target" /></div>
       <h2>占卜结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || winnerNameFallback || '无胜者' }}</span>
@@ -22,7 +22,7 @@
     </div>
 
     <div v-else-if="!started" class="game-waiting">
-      <div class="game-icon">🔮</div>
+      <div class="game-icon"><BBIcon name="target" /></div>
       <h2>数字占卜术</h2>
       <p>每位玩家持有数字 <strong>1–10</strong>，每轮同时打出 1 个数字，已打出的数字不可再次使用。</p>
       <p>未与其他玩家重复的数字获得对应分数；其中<strong>最大的数字获得双倍分数</strong>。</p>
@@ -35,7 +35,7 @@
     <div v-else class="game-playing">
       <div class="game-header">
         <span>第 {{ round }} / {{ totalRounds }} 轮</span>
-        <span class="timer" :class="{ urgent: secondsLeft <= 5 }">⏱ {{ secondsLeft }}s</span>
+        <span class="timer" :class="{ urgent: secondsLeft <= 5 }"><BBIcon name="clock" /> {{ secondsLeft }}s</span>
         <span class="my-score" :class="{ neg: myScore < 0 }">我的得分：{{ myScore }}</span>
       </div>
 
@@ -206,56 +206,54 @@ onUnmounted(() => { disconnect() })
 .number-divination { max-width: 640px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; line-height: 1.6; }
-p strong { color: #b39bff; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; line-height: 1.6; }
+p strong { color: #9bcac3; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; justify-content: space-between; align-items: center; color: #a99bd0; font-size: 14px; margin-bottom: 12px; }
 .timer.urgent { color: #ff4444; font-weight: 700; }
-.my-score { color: #b39bff; font-weight: 700; }
+.my-score { color: #9bcac3; font-weight: 700; }
 .my-score.neg { color: #ff6b6b; }
 .scoreboard { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
-.score-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: #14213a; border: 1px solid #b39bff33; border-radius: 999px; color: #e0d7ff; font-size: 13px; }
-.score-chip b { color: #b39bff; font-size: 14px; }
-.score-chip.me { border-color: #b39bff; background: #b39bff1a; }
+.score-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: #14213a; border: 1px solid #9bcac333; border-radius: 999px; color: #e0d7ff; font-size: 13px; }
+.score-chip b { color: #9bcac3; font-size: 14px; }
+.score-chip.me { border-color: #9bcac3; background: #9bcac31a; }
 .score-chip.neg b { color: #ff6b6b; }
 .pick-area { display: flex; flex-direction: column; gap: 14px; }
-.hint { color: #8f83b8; font-size: 13px; margin: 0; }
+.hint { color: #a0aeac; font-size: 13px; margin: 0; }
 .used-hint { color: #6b5f92; font-size: 12px; margin: 0; }
 .number-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.num-btn { padding: 18px 0; font-size: 22px; font-weight: 700; color: #e2d9ff; background: linear-gradient(160deg, #2e1e52, #1a1233); border: 2px solid #ffffff1c; border-radius: 12px; cursor: pointer; transition: all 0.15s; }
-.num-btn:hover:not(:disabled) { border-color: #b39bff; color: #b39bff; transform: translateY(-2px); }
-.num-btn.chosen { border-color: #b39bff; background: #b39bff22; color: #b39bff; }
+.num-btn { padding: 18px 0; font-size: 22px; font-weight: 700; color: #e2d9ff; background: #2e1e52; border: 2px solid #ffffff1c; border-radius: 12px; cursor: pointer; transition: all 0.15s; }
+.num-btn:hover:not(:disabled) { border-color: #9bcac3; color: #9bcac3; transform: translateY(-2px); }
+.num-btn.chosen { border-color: #9bcac3; background: #9bcac322; color: #9bcac3; }
 .num-btn.used { opacity: 0.28; cursor: not-allowed; text-decoration: line-through; }
 .num-btn:disabled { cursor: not-allowed; }
-.chosen { color: #b39bff; margin: 0; font-size: 14px; }
+.chosen { color: #9bcac3; margin: 0; font-size: 14px; }
 .reveal-area { display: flex; flex-direction: column; gap: 12px; }
 .reveal-title { font-size: 18px; font-weight: 800; color: #e0d7ff; }
 .reveal-list { display: flex; flex-direction: column; gap: 8px; }
 .reveal-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #ffffff08; border: 1px solid #ffffff12; }
-.reveal-row.me { border-color: #b39bff66; background: #b39bff12; }
-.reveal-row.doubled { box-shadow: inset 0 0 0 1px #e6c98866; }
-.reveal-row.penalized { box-shadow: inset 0 0 0 1px #ff6b6b66; }
+.reveal-row.me { border-color: #9bcac366; background: #9bcac312; }
 .rr-name { flex: 1; text-align: left; color: #e0d7ff; font-size: 14px; }
-.rr-num { width: 40px; font-size: 20px; font-weight: 800; color: #b39bff; }
-.rr-delta { width: 52px; font-size: 16px; font-weight: 700; color: #8f83b8; }
+.rr-num { width: 40px; font-size: 20px; font-weight: 800; color: #9bcac3; }
+.rr-delta { width: 52px; font-size: 16px; font-weight: 700; color: #a0aeac; }
 .rr-delta.plus { color: #7ee0a0; }
 .rr-delta.minus { color: #ff8f8f; }
 .rr-tag { font-size: 10px; padding: 2px 6px; border-radius: 8px; }
-.rr-tag.double { color: #e6c988; background: #e6c9881a; border: 1px solid #e6c98844; }
+.rr-tag.double { color: #d8c59d; background: #d8c59d1a; border: 1px solid #d8c59d44; }
 .rr-tag.penalty { color: #ff8f8f; background: #ff6b6b1a; border: 1px solid #ff6b6b44; }
 .auto-hint { color: #c9a35b; font-size: 12px; margin: 0; }
 .next-hint { color: #6b5f92; font-size: 12px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 .final-board { max-width: 380px; margin: 24px auto 0; display: flex; flex-direction: column; gap: 6px; }
 .final-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: #ffffff08; border: 1px solid #ffffff10; color: #cfc4ea; font-size: 14px; }
-.final-row.me { border-color: #b39bff55; }
-.final-row.top { border-color: #e6c98866; background: #e6c98810; color: #e6c988; }
+.final-row.me { border-color: #9bcac355; }
+.final-row.top { border-color: #d8c59d66; background: #d8c59d10; color: #d8c59d; }
 .rank-no { width: 20px; color: #7d6fa6; }
-.final-row.top .rank-no { color: #e6c988; }
+.final-row.top .rank-no { color: #d8c59d; }
 .rank-name { flex: 1; text-align: left; }
 .rank-score { font-weight: 700; }
 @media (max-width: 480px) {

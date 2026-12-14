@@ -63,10 +63,10 @@ function onChange(leftIndex: number, event: Event) {
 <style scoped>
 .match-answer { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .match-row { display: flex; align-items: center; gap: 10px; }
-.match-left { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #b39bff22; border-radius: 8px; color: #ece7fb; font-size: 14px; word-break: break-word; }
-.match-arrow { color: #b39bff; font-size: 16px; flex-shrink: 0; }
-.match-select { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #b39bff33; border-radius: 8px; color: #ece7fb; font-size: 14px; outline: none; cursor: pointer; }
-.match-select:focus { border-color: #b39bff; }
+.match-left { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #9bcac322; border-radius: 8px; color: #edf1f0; font-size: 14px; word-break: break-word; }
+.match-arrow { color: #9bcac3; font-size: 16px; flex-shrink: 0; }
+.match-select { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #9bcac333; border-radius: 8px; color: #edf1f0; font-size: 14px; outline: none; cursor: pointer; }
+.match-select:focus { border-color: #9bcac3; }
 .match-select:disabled { opacity: 0.4; cursor: not-allowed; }
 .match-answer.disabled { opacity: 0.6; }
 @media (max-width: 480px) {

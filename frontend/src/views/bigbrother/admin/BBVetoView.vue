@@ -7,16 +7,16 @@
 
     <!-- Twist 提示 -->
     <div v-if="twistInfo && (twistInfo.isBoomerangPendant || twistInfo.isNoPendantChallenge)" class="twist-info-bar">
-      <span v-if="twistInfo.isBoomerangPendant" class="twist-item boomerang">🪃 回旋镖护符：使用否决权时将拯救所有被提名者，HOH 需重新提名全部人</span>
-      <span v-if="twistInfo.isNoPendantChallenge" class="twist-item no-pendant">🚫 无护符挑战：本轮跳过否决权竞争，无人持有否决权</span>
+      <span v-if="twistInfo.isBoomerangPendant" class="twist-item boomerang">回旋镖护符：使用否决权时将拯救所有被提名者，HOH 需重新提名全部人</span>
+      <span v-if="twistInfo.isNoPendantChallenge" class="twist-item no-pendant"><BBIcon name="warning" /> 无护符挑战：本轮跳过否决权竞争，无人持有否决权</span>
     </div>
 
     <div v-if="veto" class="veto-card">
-      <div class="veto-icon">🛡️</div>
+      <div class="veto-icon"><BBIcon name="shield" /></div>
       <div class="veto-info">
         <div class="veto-label">否决权</div>
         <div class="veto-winner">{{ veto.winnerName || '暂无获胜者' }}</div>
-        <div class="veto-status">{{ veto.used ? '✅ 已使用' : '⏳ 未使用' }}</div>
+        <div class="veto-status">{{ veto.used ? '已使用' : '未使用' }}</div>
         <div v-if="veto.used && (veto.usedOnPlayerName || veto.targetPlayerName)" class="veto-saved">
           拯救: <strong class="highlight">{{ veto.usedOnPlayerName || veto.targetPlayerName }}</strong>
           <span v-if="twistInfo?.isBoomerangPendant && veto.used" class="veto-boomerang">（回旋镖护符：全部被提名者已获救）</span>
@@ -28,7 +28,7 @@
             <span v-for="p in veto.participants" :key="p.playerId" class="participant-tag"
               :class="{ winner: p.playerId === veto.winnerId }">
               {{ p.playerName }}
-              <span v-if="p.playerId === veto.winnerId" class="winner-badge">🏆</span>
+              <span v-if="p.playerId === veto.winnerId" class="winner-badge"><BBIcon name="trophy" /></span>
             </span>
           </div>
         </div>
@@ -36,20 +36,20 @@
     </div>
     <!-- 否决权已使用，提示需要替换提名 -->
     <div v-if="veto?.used && nomination && nomination.nomineeIds.length < 2" class="replacement-hint">
-      <span v-if="twistInfo?.isBoomerangPendant">🪃 回旋镖护符已触发！提名名单已清空，请前往<a href="javascript:void(0)" @click="$router.push('/games/bigbrother/admin/nomination')" class="link">提名管理</a>重新提名全部人</span>
-      <span v-else>⚠️ 否决权已使用，请前往<a href="javascript:void(0)" @click="$router.push('/games/bigbrother/admin/nomination')" class="link">提名管理</a>替换提名</span>
+      <span v-if="twistInfo?.isBoomerangPendant">回旋镖护符已触发！提名名单已清空，请前往<a href="javascript:void(0)" @click="$router.push('/games/bigbrother/admin/nomination')" class="link">提名管理</a>重新提名全部人</span>
+      <span v-else><BBIcon name="warning" /> 否决权已使用，请前往<a href="javascript:void(0)" @click="$router.push('/games/bigbrother/admin/nomination')" class="link">提名管理</a>替换提名</span>
     </div>
     <div v-else-if="!veto" class="veto-card empty">
-      <p v-if="twistInfo?.isNoPendantChallenge">🚫 本轮为"无护符挑战"模式，已跳过否决权竞争</p>
+      <p v-if="twistInfo?.isNoPendantChallenge"><BBIcon name="warning" /> 本轮为"无护符挑战"模式，已跳过否决权竞争</p>
       <p v-else>暂无否决权记录</p>
     </div>
 
     <div class="action-section">
       <h3>操作</h3>
       <div class="action-buttons">
-        <button class="bb-btn" @click="runCompetition">🎲 模拟否决权竞争</button>
-        <button class="bb-btn" :disabled="!veto || veto.used" @click="showUseModal = true">✅ 使用否决权</button>
-        <button class="bb-btn" :disabled="!veto" @click="skipVeto">⏭️ 不使用否决权</button>
+        <button class="bb-btn" @click="runCompetition"><BBIcon name="game" /> 模拟否决权竞争</button>
+        <button class="bb-btn" :disabled="!veto || veto.used" @click="showUseModal = true">使用否决权</button>
+        <button class="bb-btn" :disabled="!veto" @click="skipVeto"><BBIcon name="skip" /> 不使用否决权</button>
       </div>
     </div>
 
@@ -62,7 +62,7 @@
             <tr v-for="r in history" :key="r.id">
               <td>{{ formatTime(r.createdAt) }}</td>
               <td class="highlight">{{ r.winnerName }}</td>
-              <td>{{ r.used ? '✅ 已使用' : '❌ 未使用' }}</td>
+              <td>{{ r.used ? '已使用' : '未使用' }}</td>
               <td>{{ r.usedOnPlayerName || '-' }}</td>
             </tr>
             <tr v-if="history.length === 0"><td colspan="4" class="empty-cell">暂无记录</td></tr>
@@ -161,51 +161,51 @@ onMounted(fetchData)
 <style scoped>
 .bb-veto-admin { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.veto-card { background: linear-gradient(135deg, #1b1130, #2a1a4a); border: 1px solid #e6c988; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
-.veto-card.empty { border-color: #4a3d6e; }
-.veto-card.empty p { text-align: center; color: #6b5f92; width: 100%; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.veto-card { background: #1c2022; border: 1px solid #d8c59d; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.veto-card.empty { border-color: #4a5556; }
+.veto-card.empty p { text-align: center; color: #6d7879; width: 100%; }
 .veto-icon { font-size: 48px; }
-.veto-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; }
-.veto-winner { font-size: 20px; font-weight: 700; color: #e6c988; }
-.veto-status { font-size: 13px; color: #a99bd0; margin-top: 4px; }
-.veto-saved { margin-top: 8px; font-size: 14px; color: #a99bd0; }
-.highlight { color: #b39bff; }
-.veto-removed { display: block; font-size: 12px; color: #e6c988; margin-top: 4px; }
-.veto-boomerang { display: block; font-size: 12px; color: #b39bff; margin-top: 4px; font-weight: 600; }
-.twist-info-bar { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
-.twist-item { font-size: 13px; color: #a99bd0; }
-.twist-item.boomerang { color: #b39bff; }
-.twist-item.no-pendant { color: #e6c988; }
-.veto-participants { margin-top: 16px; padding-top: 16px; border-top: 1px solid #b39bff11; }
-.veto-subtitle { font-size: 12px; color: #8f83b8; margin-bottom: 8px; }
+.veto-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
+.veto-winner { font-size: 20px; font-weight: 700; color: #d8c59d; }
+.veto-status { font-size: 13px; color: #a4afb0; margin-top: 4px; }
+.veto-saved { margin-top: 8px; font-size: 14px; color: #a4afb0; }
+.highlight { color: #9bcac3; }
+.veto-removed { display: block; font-size: 12px; color: #d8c59d; margin-top: 4px; }
+.veto-boomerang { display: block; font-size: 12px; color: #9bcac3; margin-top: 4px; font-weight: 600; }
+.twist-info-bar { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.twist-item { font-size: 13px; color: #a4afb0; }
+.twist-item.boomerang { color: #9bcac3; }
+.twist-item.no-pendant { color: #d8c59d; }
+.veto-participants { margin-top: 16px; padding-top: 16px; border-top: 1px solid #9bcac311; }
+.veto-subtitle { font-size: 12px; color: #a0aeac; margin-bottom: 8px; }
 .participant-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.participant-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #1b1130; border: 1px solid #b39bff22; border-radius: 6px; font-size: 12px; color: #cfc4ea; }
-.participant-tag.winner { border-color: #e6c988; background: #e6c98808; color: #e6c988; font-weight: 600; }
+.participant-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #1c2022; border: 1px solid #9bcac322; border-radius: 6px; font-size: 12px; color: #cad5d6; }
+.participant-tag.winner { border-color: #d8c59d; background: #d8c59d08; color: #d8c59d; font-weight: 600; }
 .winner-badge { font-size: 12px; }
-.replacement-hint { background: #e6c98822; border: 1px solid #e6c988; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #e6c988; margin-bottom: 20px; }
-.replacement-hint .link { color: #e6c988; text-decoration: underline; }
-.action-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.replacement-hint { background: #d8c59d22; border: 1px solid #d8c59d; border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #d8c59d; margin-bottom: 20px; }
+.replacement-hint .link { color: #d8c59d; text-decoration: underline; }
+.action-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
-.history-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 12px; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
+.history-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 12px; }
 .bb-table { width: 100%; border-collapse: collapse; }
-.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #b39bff11; font-size: 14px; color: #cfc4ea; }
-.bb-table th { color: #8f83b8; font-size: 12px; text-transform: uppercase; }
-.empty-cell { text-align: center; color: #6b5f92; padding: 32px; }
+.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #9bcac311; font-size: 14px; color: #cad5d6; }
+.bb-table th { color: #a0aeac; font-size: 12px; text-transform: uppercase; }
+.empty-cell { text-align: center; color: #6d7879; padding: 32px; }
 .bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; width: 400px; max-width: 90vw; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; width: 400px; max-width: 90vw; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 .form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; color: #a99bd0; margin-bottom: 6px; }
-.bb-select { background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer; width: 100%; }
+.form-group label { display: block; font-size: 13px; color: #a4afb0; margin-bottom: 6px; }
+.bb-select { background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer; width: 100%; }
 .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
 </style>

@@ -1,7 +1,7 @@
 <template>
   <div class="minigame klotski">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🧩</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>华容道 4×4</h2>
       <p>将所有数字按 1~15 顺序复原，空格留在右下角，用时最短者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -20,11 +20,11 @@
     <div v-else class="game-playing">
       <div class="game-header">
         <span>步数: <strong>{{ moves }}</strong></span>
-        <span>⏱ {{ formatTime(elapsed) }}</span>
+        <span><BBIcon name="clock" /> {{ formatTime(elapsed) }}</span>
       </div>
 
       <div v-if="solved" class="completed">
-        <span class="done-msg">✅ 已完成！等待其他玩家...</span>
+        <span class="done-msg">已完成！等待其他玩家...</span>
       </div>
 
       <div v-else class="board">
@@ -118,27 +118,27 @@ onUnmounted(() => {
 .klotski { max-width: 460px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 14px; margin-bottom: 16px; }
-.game-header strong { color: #b39bff; }
+.game-header strong { color: #9bcac3; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 auto; max-width: 360px; }
 .cell {
   aspect-ratio: 1 / 1; border-radius: 10px; font-size: 24px; font-weight: 700;
-  background: linear-gradient(160deg, #2e1e52, #12122e); color: #e0e0ff;
-  border: 1px solid #b39bff33; cursor: default; transition: all 0.15s;
+  background: #2e1e52; color: #e0e0ff;
+  border: 1px solid #9bcac333; cursor: default; transition: all 0.15s;
 }
-.cell.movable { cursor: pointer; border-color: #b39bff66; }
-.cell.movable:hover { background: #b39bff22; color: #b39bff; }
+.cell.movable { cursor: pointer; border-color: #9bcac366; }
+.cell.movable:hover { background: #9bcac322; color: #9bcac3; }
 .cell.blank { background: transparent; border: 1px dashed #ffffff18; }
 .hint { color: #6b5f92; font-size: 12px; margin-top: 14px; }
 .completed { padding: 30px 0; }
-.done-msg { font-size: 18px; color: #b39bff; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.done-msg { font-size: 18px; color: #9bcac3; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .klotski { padding: 12px; }
   .countdown-big { font-size: 52px; }

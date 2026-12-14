@@ -27,7 +27,7 @@
             <td class="p17r-name">{{ p.name }}</td>
             <td class="p17r-chips">{{ p.chips }}</td>
             <td :class="p.net >= 0 ? 'p17r-ok' : 'p17r-bad'">{{ p.net >= 0 ? '+' : '' }}{{ p.net }}</td>
-            <td>{{ p.winner ? '🏆 获胜' : '-' }}</td>
+            <td>{{ p.winner ? '获胜' : '-' }}</td>
           </tr>
         </tbody>
       </table>
@@ -128,34 +128,34 @@ function endReasonLabel(r: string) {
 
 <style scoped>
 .p17-replay { display: flex; flex-direction: column; gap: 14px; }
-.p17r-rules { background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 8px; padding: 12px 14px; }
-.p17r-title { font-size: 15px; font-weight: 700; color: #ece7fb; }
+.p17r-rules { background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 8px; padding: 12px 14px; }
+.p17r-title { font-size: 15px; font-weight: 700; color: #edf1f0; }
 .p17r-desc { font-size: 13px; color: #b9c6e6; line-height: 1.6; margin-top: 4px; }
 .p17r-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.p17r-tag { font-size: 12px; color: #c9a6ff; background: #b39bff18; border: 1px solid #b39bff33; border-radius: 6px; padding: 2px 8px; }
+.p17r-tag { font-size: 12px; color: #c9a6ff; background: #9bcac318; border: 1px solid #9bcac333; border-radius: 6px; padding: 2px 8px; }
 .p17r-section { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
-.p17r-section-title { font-size: 13px; color: #b39bff; font-weight: 700; margin-bottom: 10px; }
+.p17r-section-title { font-size: 13px; color: #9bcac3; font-weight: 700; margin-bottom: 10px; }
 .p17r-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .p17r-table th, .p17r-table td { border: 1px solid #ffffff12; padding: 6px 9px; text-align: center; color: #cfc4ea; }
 .p17r-table th { background: #ffffff08; color: #b9c6e6; font-weight: 600; }
 .p17r-table.compact th, .p17r-table.compact td { padding: 4px 8px; font-size: 12px; }
-.p17r-table tr.winner td { background: #e6c98810; }
-.p17r-name { text-align: left; color: #ece7fb; white-space: nowrap; }
-.p17r-chips { color: #e6c988; font-weight: 700; }
+.p17r-table tr.winner td { background: #d8c59d10; }
+.p17r-name { text-align: left; color: #edf1f0; white-space: nowrap; }
+.p17r-chips { color: #d8c59d; font-weight: 700; }
 .p17r-ok { color: #7ee0a0; }
 .p17r-bad { color: #ff6b6b; }
 .p17r-dim { color: #6b5f92; }
 .p17r-hand { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
-.p17r-card { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 4px; border-radius: 4px; background: #2a1a4a; border: 1px solid #b39bff44; font-size: 11px; font-weight: 700; color: #ece7fb; }
+.p17r-card { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 4px; border-radius: 4px; background: #2c3234; border: 1px solid #9bcac344; font-size: 11px; font-weight: 700; color: #edf1f0; }
 .p17r-card.red { color: #ff8f8f; border-color: #ff444455; }
-.p17r-card.purple { color: #c9a6ff; border-color: #b39bff66; }
+.p17r-card.purple { color: #c9a6ff; border-color: #9bcac366; }
 .p17r-card.black { color: #dfe7ff; }
 .p17r-eval { color: #c9a6ff; }
 .p17r-round { margin-bottom: 14px; }
 .p17r-round:last-child { margin-bottom: 0; }
 .p17r-round-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
-.p17r-round-no { color: #b39bff; font-weight: 700; }
-.p17r-round-type { color: #e6c988; }
+.p17r-round-no { color: #9bcac3; font-weight: 700; }
+.p17r-round-type { color: #d8c59d; }
 .p17r-pot { color: #cfc4ea; }
 .p17r-winner { color: #7ee0a0; }
 </style>

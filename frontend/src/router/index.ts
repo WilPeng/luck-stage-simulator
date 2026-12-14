@@ -190,26 +190,10 @@ router.beforeEach(async (to) => {
   return true
 })
 
-// ===== 浏览器标题与图标 =====
-function setFavicon(emoji: string) {
-  try {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">${emoji}</text></svg>`
-    const href = 'data:image/svg+xml,' + encodeURIComponent(svg)
-    let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null
-    if (!link) {
-      link = document.createElement('link')
-      link.rel = 'icon'
-      document.head.appendChild(link)
-    }
-    link.type = 'image/svg+xml'
-    link.href = href
-  } catch { /* ignore */ }
-}
-
+// ===== 浏览器标题 =====
 export function applyGamePageMeta(_gameId: string | undefined, stageName?: string) {
   const base = 'Big Brother'
   document.title = stageName ? `${base} · ${stageName}` : base
-  setFavicon('📹')
 }
 
 router.afterEach(() => {

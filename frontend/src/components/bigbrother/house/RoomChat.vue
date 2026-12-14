@@ -2,7 +2,7 @@
   <div class="room-chat">
     <header class="chat-header">
       <div class="chat-room-info">
-        <span class="chat-room-icon">{{ roomIcon }}</span>
+        <span class="chat-room-icon"><BBIcon :name="roomIcon" /></span>
         <div>
           <h2 class="chat-room-name">{{ roomName }}</h2>
           <p class="chat-connection" :class="{ online: connected }">{{ connected ? '已连接' : '连接中断' }}</p>
@@ -63,7 +63,7 @@
       </div>
 
       <div v-if="messages.length === 0" class="empty-messages">
-        <span class="empty-icon">💬</span>
+        <span class="empty-icon"><BBIcon name="chat" /></span>
         <span>还没有消息，说点什么吧</span>
       </div>
     </div>
@@ -71,7 +71,7 @@
     <!-- 聊天框内弹出邀请提示 -->
     <div v-if="hohInvite || moveInvite" class="chat-invites">
       <div v-if="hohInvite" class="chat-invite">
-        <div class="ci-icon">👑</div>
+        <div class="ci-icon"><BBIcon name="crown" /></div>
         <div class="ci-body">
           <div class="ci-title">{{ hohInvite.hohName }} 邀请你进入 HOH Room</div>
           <div class="ci-actions">
@@ -81,7 +81,7 @@
         </div>
       </div>
       <div v-if="moveInvite" class="chat-invite">
-        <div class="ci-icon">👥</div>
+        <div class="ci-icon"><BBIcon name="users" /></div>
         <div class="ci-body">
           <div class="ci-title">{{ moveInvite.inviterName }} 邀请你一同前往 {{ moveInvite.roomName }}</div>
           <div class="ci-actions">
@@ -246,8 +246,8 @@ import { computed } from 'vue'
   height: 100%;
   max-height: 100%;
   min-height: 0;
-  background: #1b1130;
-  border: 1px solid #b39bff22;
+  background: #1c2022;
+  border: 1px solid #9bcac322;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -258,7 +258,7 @@ import { computed } from 'vue'
   justify-content: space-between;
   padding: 12px 16px;
   border-bottom: 1px solid #ffffff08;
-  background: #1e1436;
+  background: #1c1e1f;
   flex-shrink: 0;
   position: relative;
 }
@@ -266,15 +266,15 @@ import { computed } from 'vue'
 .jump-toggle {
   width: 28px; height: 28px;
   border-radius: 8px;
-  border: 1px solid #b39bff33;
+  border: 1px solid #9bcac333;
   background: #ffffff08;
-  color: #cfc4ea;
+  color: #cad5d6;
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
   transition: all 0.2s;
 }
-.jump-toggle:hover { background: #b39bff18; border-color: #b39bff66; }
+.jump-toggle:hover { background: #9bcac318; border-color: #9bcac366; }
 .jump-popover {
   position: absolute;
   top: calc(100% + 6px);
@@ -282,24 +282,23 @@ import { computed } from 'vue'
   z-index: 30;
   width: min(260px, calc(100vw - 32px));
   padding: 12px;
-  border: 1px solid #b39bff44;
+  border: 1px solid #9bcac344;
   border-radius: 10px;
-  background: #1b1130;
-  box-shadow: 0 10px 30px #00000088;
+  background: #1c2022;
 }
-.jp-title { font-size: 13px; color: #ece7fb; font-weight: 600; margin-bottom: 8px; }
+.jp-title { font-size: 13px; color: #edf1f0; font-weight: 600; margin-bottom: 8px; }
 .jp-input {
   width: 100%;
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 1px solid #b39bff44;
-  background: #120a22;
-  color: #ece7fb;
+  border: 1px solid #9bcac344;
+  background: #121516;
+  color: #edf1f0;
   font-size: 13px;
   outline: none;
 }
-.jp-input:focus { border-color: #b39bff; }
+.jp-input:focus { border-color: #9bcac3; }
 .jp-actions { display: flex; gap: 8px; margin-top: 10px; }
 .jp-btn {
   flex: 1;
@@ -307,12 +306,12 @@ import { computed } from 'vue'
   border-radius: 6px;
   border: 1px solid #ffffff22;
   background: transparent;
-  color: #cfc4ea;
+  color: #cad5d6;
   font-size: 12px;
   cursor: pointer;
 }
 .jp-btn:hover { background: #ffffff10; }
-.jp-btn.primary { border-color: #b39bff66; background: #b39bff22; color: #b39bff; }
+.jp-btn.primary { border-color: #9bcac366; background: #9bcac322; color: #9bcac3; }
 .jp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .chat-room-info {
   display: flex;
@@ -320,21 +319,21 @@ import { computed } from 'vue'
   gap: 8px;
 }
 .chat-room-icon { font-size: 18px; }
-.chat-room-name { font-size: 15px; font-weight: 600; color: #ece7fb; }
+.chat-room-name { font-size: 15px; font-weight: 600; color: #edf1f0; }
 .chat-presence {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #8f83b8;
+  color: #a0aeac;
 }
 .presence-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6b5f92;
+  background: #6d7879;
 }
-.presence-dot.online { background: #b39bff; }
+.presence-dot.online { background: #9bcac3; }
 
 .presence-bar {
   display: flex;
@@ -351,20 +350,20 @@ import { computed } from 'vue'
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #a99bd0;
+  color: #a4afb0;
 }
 .presence-player-dot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #b39bff88;
+  background: #9bcac388;
 }
 .presence-player-name {
-  color: #cfc4ea;
+  color: #cad5d6;
 }
 .presence-empty {
   font-size: 11px;
-  color: #5c5182;
+  color: #50595b;
 }
 
 .messages-container {
@@ -376,16 +375,16 @@ import { computed } from 'vue'
   flex-direction: column;
   gap: 10px;
   scrollbar-width: thin;
-  scrollbar-color: #b39bff55 transparent;
+  scrollbar-color: #9bcac355 transparent;
 }
 .messages-container::-webkit-scrollbar { width: 6px; }
 .messages-container::-webkit-scrollbar-track { background: transparent; }
-.messages-container::-webkit-scrollbar-thumb { background: #b39bff44; border-radius: 3px; }
-.messages-container::-webkit-scrollbar-thumb:hover { background: #b39bff66; }
+.messages-container::-webkit-scrollbar-thumb { background: #9bcac344; border-radius: 3px; }
+.messages-container::-webkit-scrollbar-thumb:hover { background: #9bcac366; }
 
 .load-more {
   text-align: center;
-  color: #b39bff;
+  color: #9bcac3;
   font-size: 12px;
   cursor: pointer;
   padding: 4px;
@@ -394,7 +393,7 @@ import { computed } from 'vue'
 
 .loading-more {
   text-align: center;
-  color: #6b5f92;
+  color: #6d7879;
   font-size: 12px;
   padding: 4px;
 }
@@ -411,7 +410,7 @@ import { computed } from 'vue'
 }
 .system-text {
   font-size: 11px;
-  color: #6b5f92;
+  color: #6d7879;
   background: #ffffff06;
   padding: 2px 10px;
   border-radius: 10px;
@@ -419,7 +418,7 @@ import { computed } from 'vue'
   align-items: center;
   gap: 8px;
 }
-.system-time { color: #4b416b; font-size: 10px; }
+.system-time { color: #40494b; font-size: 10px; }
 .msg-header {
   display: flex;
   align-items: center;
@@ -428,12 +427,12 @@ import { computed } from 'vue'
 .msg-sender {
   font-size: 12px;
   font-weight: 600;
-  color: #b39bff;
+  color: #9bcac3;
 }
-.msg-sender.admin { color: #e6c988; }
+.msg-sender.admin { color: #d8c59d; }
 .msg-time {
   font-size: 10px;
-  color: #5c5182;
+  color: #50595b;
 }
 .msg-content {
   font-size: 14px;
@@ -463,7 +462,7 @@ import { computed } from 'vue'
   align-items: center;
   gap: 6px;
   padding: 32px 0;
-  color: #5c5182;
+  color: #50595b;
   font-size: 13px;
 }
 .empty-icon { font-size: 24px; opacity: 0.4; }
@@ -474,7 +473,7 @@ import { computed } from 'vue'
   gap: 8px;
   padding: 10px 16px;
   border-top: 1px solid #ffffff08;
-  background: #1e1436;
+  background: #1c1e1f;
   flex-shrink: 0;
 }
 .chat-invite {
@@ -482,68 +481,68 @@ import { computed } from 'vue'
   gap: 10px;
   align-items: flex-start;
   padding: 10px 12px;
-  border: 1px solid #e6c98866;
-  background: #e6c98814;
+  border: 1px solid #d8c59d66;
+  background: #d8c59d14;
   border-radius: 10px;
 }
 .ci-icon { font-size: 20px; line-height: 1.2; flex-shrink: 0; }
 .ci-body { flex: 1; min-width: 0; }
-.ci-title { font-size: 13px; color: #ece7fb; line-height: 1.5; }
+.ci-title { font-size: 13px; color: #edf1f0; line-height: 1.5; }
 .ci-actions { display: flex; gap: 8px; margin-top: 8px; }
 .ci-btn {
   padding: 5px 14px;
   border-radius: 6px;
   border: 1px solid #ffffff22;
   background: transparent;
-  color: #cfc4ea;
+  color: #cad5d6;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s;
 }
 .ci-btn:hover { background: #ffffff10; }
-.ci-btn.primary { border-color: #b39bff66; background: #b39bff22; color: #b39bff; }
-.ci-btn.primary:hover { background: #b39bff33; }
+.ci-btn.primary { border-color: #9bcac366; background: #9bcac322; color: #9bcac3; }
+.ci-btn.primary:hover { background: #9bcac333; }
 
 .chat-input {
   display: flex;
   gap: 8px;
   padding: 10px 16px;
   border-top: 1px solid #ffffff08;
-  background: #1e1436;
+  background: #1c1e1f;
   flex-shrink: 0;
 }
 .msg-input {
   flex: 1;
   padding: 8px 12px;
-  background: #120a22;
+  background: #121516;
   border: 1px solid #ffffff15;
   border-radius: 8px;
-  color: #ece7fb;
+  color: #edf1f0;
   font-size: 13px;
   outline: none;
 }
-.msg-input:focus { border-color: #b39bff66; }
-.msg-input::placeholder { color: #5c5182; }
+.msg-input:focus { border-color: #9bcac366; }
+.msg-input::placeholder { color: #50595b; }
 
 .send-btn {
   padding: 8px 16px;
-  background: #b39bff22;
-  border: 1px solid #b39bff44;
+  background: #9bcac322;
+  border: 1px solid #9bcac344;
   border-radius: 8px;
-  color: #b39bff;
+  color: #9bcac3;
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
 }
-.send-btn:hover:not(:disabled) { background: #b39bff33; border-color: #b39bff; }
+.send-btn:hover:not(:disabled) { background: #9bcac333; border-color: #9bcac3; }
 .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .chat-connection { font-size: 12px; color: #cdbbcf; margin-top: 4px; }
 .chat-connection.online { color: #acd9c2; }
 .chat-room-info { min-width: 0; }
 .chat-room-name { line-height: 1.25; overflow-wrap: anywhere; }
 .jump-toggle { width: auto; min-height: 36px; padding-inline: 9px; }
-.presence-details { flex-shrink: 0; border-bottom: 1px solid #b39bff22; }
-.presence-details summary { cursor: pointer; color: #d4c6e2; padding: 8px 14px; font-size: 12px; }
+.presence-details { flex-shrink: 0; border-bottom: 1px solid #9bcac322; }
+.presence-details summary { cursor: pointer; color: #ccd7d8; padding: 8px 14px; font-size: 12px; }
 .presence-details .presence-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; border: 0; padding-block: 0 8px; }
 .presence-details .presence-player { flex: none; }
 .load-more { align-self: center; background: transparent; border: 0; padding: 8px; }

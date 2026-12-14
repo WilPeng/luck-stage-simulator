@@ -88,7 +88,7 @@
                   <td><span class="mmr-flip">#{{ h.a + 1 }} {{ h.cardA }}</span></td>
                   <td><span class="mmr-flip">#{{ h.b + 1 }} {{ h.cardB }}</span></td>
                   <td :class="h.matched ? 'mmr-ok' : 'mmr-bad'">
-                    {{ h.matched ? '✅ 配对成功' : '❌ 未配对' }}
+                    {{ h.matched ? '配对成功' : '未配对' }}
                   </td>
                   <td>{{ fmtOffset(h.at, p.startTime) }}</td>
                 </tr>
@@ -150,38 +150,38 @@ function fmtOffset(at: number, start: number | null) {
 .mmr-selector button.active { background: #67509a; border-color: #d2b8ff; }
 .mmr-step-controls button:disabled { opacity: .4; cursor: default; }
 .mmr-reveal { display: block; color: #b9c6e6; font-size: 12px; margin-bottom: 8px; }
-.mmr-card.current { border-color: #ffd27c; box-shadow: 0 0 12px #ffd27c44; }
-.mmr-table tr.selected td { outline: 1px solid #b39bff; }
+.mmr-card.current { border-color: #ffd27c; }
+.mmr-table tr.selected td { outline: 1px solid #9bcac3; }
 .mmr-table tbody tr { cursor: pointer; }
 .mm-replay { display: flex; flex-direction: column; gap: 14px; }
 .mmr-overview { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
 .mmr-rules {
   font-size: 13px; color: #b9c6e6; line-height: 1.6; margin-bottom: 10px;
-  padding: 8px 10px; background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 6px;
+  padding: 8px 10px; background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 6px;
 }
-.mmr-rules-title { color: #b39bff; font-weight: 700; margin-right: 8px; }
+.mmr-rules-title { color: #9bcac3; font-weight: 700; margin-right: 8px; }
 .mmr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .mmr-table th, .mmr-table td { border: 1px solid #ffffff12; padding: 6px 10px; text-align: center; color: #cfc4ea; }
 .mmr-table th { background: #ffffff08; color: #b9c6e6; font-weight: 600; }
 .mmr-table td.mmr-name { display: flex; align-items: center; gap: 6px; text-align: left; white-space: nowrap; }
-.mmr-pairs { color: #e6c988; font-weight: 700; }
+.mmr-pairs { color: #d8c59d; font-weight: 700; }
 .mmr-ok { color: #7ee0a0; }
 .mmr-bad { color: #ff6b6b; }
 .mmr-player { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
 .mmr-p-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-.mmr-p-name { font-size: 15px; color: #ece7fb; font-weight: 700; }
+.mmr-p-name { font-size: 15px; color: #edf1f0; font-weight: 700; }
 .mmr-p-stats { font-size: 12px; color: #b3a6d6; }
-.mmr-p-time { font-size: 12px; color: #e6c988; margin-left: auto; }
+.mmr-p-time { font-size: 12px; color: #d8c59d; margin-left: auto; }
 .mmr-body { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 14px; align-items: start; }
-.mmr-board-title { font-size: 12px; color: #b39bff; margin-bottom: 6px; font-weight: 600; }
+.mmr-board-title { font-size: 12px; color: #9bcac3; margin-bottom: 6px; font-weight: 600; }
 .mmr-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
 .mmr-card {
   position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
   border-radius: 6px; background: #1c1533; border: 1px solid #ffffff14;
 }
-.mmr-card.matched { border-color: #b39bff; background: #b39bff14; }
+.mmr-card.matched { border-color: #9bcac3; background: #9bcac314; }
 .mmr-emoji { font-size: 19px; }
-.mmr-idx { position: absolute; right: 2px; bottom: 1px; font-size: 8px; color: #8f83b8; }
+.mmr-idx { position: absolute; right: 2px; bottom: 1px; font-size: 8px; color: #a0aeac; }
 .mmr-hscroll { overflow-x: auto; }
 .mmr-table.compact th, .mmr-table.compact td { padding: 4px 8px; font-size: 12px; }
 .mmr-table tr.good td { background: #7ee0a007; }

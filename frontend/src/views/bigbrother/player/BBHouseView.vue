@@ -8,17 +8,17 @@
 
     <header class="page-header wb-header">
       <div class="wb-heading">
-        <h1>🏠 BB House</h1>
+        <h1>BB House</h1>
       </div>
       <div class="wb-page-tools">
         <div class="header-meta">
           <NotificationSettings />
-          <button v-if="canSleepHere && !isSleeping && !isShowering" class="bb-btn bb-btn-sm" :disabled="!canStartSleep" @click="doSleep">😴 睡觉</button>
+          <button v-if="canSleepHere && !isSleeping && !isShowering" class="bb-btn bb-btn-sm" :disabled="!canStartSleep" @click="doSleep"><BBIcon name="moon" /> 睡觉</button>
           <span class="location-tag">
-            📍 {{ currentRoomName }}
+            <BBIcon name="pin" /> {{ currentRoomName }}
           </span>
           <span class="ws-status" :class="{ connected: house.connected.value }">
-            {{ house.connected.value ? '🟢 在线' : '🔴 离线' }}
+            {{ house.connected.value ? '在线' : '离线' }}
           </span>
         </div>
       </div>
@@ -27,7 +27,7 @@
     <!-- 浏览器通知权限申请 -->
     <div v-if="showNotifyBanner" class="notify-banner">
       <div class="notify-banner-main">
-        <span class="notify-banner-icon">🔔</span>
+        <span class="notify-banner-icon"><BBIcon name="bell" /></span>
         <span>开启浏览器通知后，即使切换到其他页面，也能收到房间新消息和比赛召集提醒。</span>
       </div>
       <div class="notify-banner-actions">
@@ -38,28 +38,28 @@
 
     <!-- 特殊区域锁定提示（初入屋 / 陪审屋） -->
     <div v-if="houseLocked" class="locked-banner">
-      🔒 {{ houseLockReason || '你当前处于特殊区域，只能由管理员安排移动' }}
+      <BBIcon name="lock" /> {{ houseLockReason || '你当前处于特殊区域，只能由管理员安排移动' }}
     </div>
 
     <!-- HOH / 同行邀请改为在聊天框内显示 -->
 
     <!-- HOH 门铃提示（房内的人收到） -->
     <div v-if="doorbellNotice" class="doorbell-banner">
-      <span class="doorbell-icon">🔔</span>
+      <span class="doorbell-icon"><BBIcon name="bell" /></span>
       <span class="doorbell-text">{{ doorbellNotice }}</span>
       <button v-if="canControlHohDoor" class="bb-btn bb-btn-sm" @click="toggleHohDoor(true)">开门</button>
     </div>
 
     <!-- 洗澡提示 -->
     <div v-if="isShowering && !isSleeping" class="shower-banner">
-      🚿 洗澡中（{{ showerSecondsLeft }}s 后自动结束，只能看到浴室消息）
+      <BBIcon name="water" /> 洗澡中（{{ showerSecondsLeft }}s 后自动结束，只能看到浴室消息）
     </div>
 
     <!-- 移动中提示 -->
     <div v-if="moving" class="moving-banner">
       <span class="moving-spinner"></span>
       <span>
-        🚶 你正在前往 {{ movingTargetName }}……
+        <BBIcon name="door" /> 你正在前往 {{ movingTargetName }}……
         <template v-if="moveSecondsLeft > 0">（剩余 {{ moveSecondsLeft }}s）</template>
         <span class="moving-hint">移动中无法接收任何房间消息</span>
       </span>
@@ -76,12 +76,12 @@
         class="mobile-tab"
         :class="{ active: mobileTab === 'move' }" :aria-pressed="mobileTab === 'move'"
         @click="mobileTab = 'move'"
-      >🗺 移动 / 操作</button>
+      ><BBIcon name="pin" /> 移动 / 操作</button>
       <button
         class="mobile-tab"
         :class="{ active: mobileTab === 'chat' }" :aria-pressed="mobileTab === 'chat'"
         @click="mobileTab = 'chat'"
-      >💬 聊天</button>
+      ><BBIcon name="chat" /> 聊天</button>
     </div>
 
     <div class="house-layout">
@@ -105,14 +105,14 @@
         <div class="wb-house-actions" role="region" aria-label="当前位置可用操作">
           <div v-if="canControlHohDoor || atHohDoor" class="hoh-door-panel">
             <div class="hoh-door-title">
-              🚪 HOH 房门：<span :class="hohDoorOpen ? 'open' : 'closed'">{{ hohDoorOpen ? '已打开' : '已关闭' }}</span>
+              <BBIcon name="door" /> HOH 房门：<span :class="hohDoorOpen ? 'open' : 'closed'">{{ hohDoorOpen ? '已打开' : '已关闭' }}</span>
             </div>
             <div v-if="canControlHohDoor" class="hoh-door-actions">
               <button class="bb-btn bb-btn-sm" :class="{ 'btn-active': hohDoorOpen }" @click="toggleHohDoor(true)">打开门</button>
               <button class="bb-btn bb-btn-sm" :class="{ 'btn-active': !hohDoorOpen }" @click="toggleHohDoor(false)">关闭门</button>
             </div>
             <div v-if="atHohDoor && !hohDoorOpen" class="doorbell-row">
-              <button class="bb-btn bb-btn-sm" @click="ringDoorbell">🔔 按门铃</button>
+              <button class="bb-btn bb-btn-sm" @click="ringDoorbell"><BBIcon name="bell" /> 按门铃</button>
               <span class="doorbell-hint">门已关闭，按门铃通知房内的人</span>
             </div>
             <div v-if="doorbellSentNotice" class="doorbell-sent">{{ doorbellSentNotice }}</div>
@@ -120,7 +120,7 @@
 
           <!-- 睡觉 -->
           <div v-if="canSleepHere" class="action-panel">
-            <button class="bb-btn bb-btn-sm" :disabled="!canStartSleep" @click="doSleep">😴 睡觉</button>
+            <button class="bb-btn bb-btn-sm" :disabled="!canStartSleep" @click="doSleep"><BBIcon name="moon" /> 睡觉</button>
             <span v-if="myState.sleepCompleted" class="action-hint">本睡眠周期已完成</span>
             <span v-else-if="!myState.canSleepNow" class="action-hint">
               可睡觉时间 {{ myState.sleepWindowStart }} - {{ myState.sleepWindowEnd }}
@@ -130,9 +130,9 @@
 
           <!-- 洗漱间：查看浴室内有谁 -->
           <div v-if="currentRoomId === 'washroom'" class="washroom-panel">
-            <div class="washroom-title">🧼 洗漱间 · 浴室内</div>
+            <div class="washroom-title">洗漱间 · 浴室内</div>
             <div v-if="showerCooldownActive" class="washroom-cooldown">
-              🚿 洗澡冷却中，约 {{ showerCooldownText }} 后可再次洗澡
+              <BBIcon name="water" /> 洗澡冷却中，约 {{ showerCooldownText }} 后可再次洗澡
             </div>
             <div v-if="washroomBathroomPlayers.length" class="washroom-list">
               <div v-for="p in washroomBathroomPlayers" :key="p.playerId" class="washroom-player">
@@ -145,7 +145,7 @@
 
           <!-- 邀请同房间玩家一起移动 -->
           <div v-if="!isSleeping && !isShowering && !moving && coMoveCandidates.length && coMoveRooms.length" class="comove-panel">
-            <div class="comove-title">👥 邀请同房间玩家一起移动</div>
+            <div class="comove-title"><BBIcon name="users" /> 邀请同房间玩家一起移动</div>
             <div class="comove-row">
               <select aria-label="邀请同行的房客" v-model="coMoveTargetId" class="invite-select">
                 <option value="">选择玩家…</option>
@@ -154,7 +154,7 @@
               <select aria-label="同行的目标房间" v-model="coMoveRoomId" class="invite-select">
                 <option value="">选择目标房间…</option>
                 <option v-for="r in coMoveRooms" :key="r.id" :value="r.id">
-                  {{ r.icon }} {{ r.name }}（{{ r.moveDuration ?? 10 }}秒）
+                   {{ r.name }}（{{ r.moveDuration ?? 10 }}秒）
                 </option>
               </select>
               <button class="bb-btn bb-btn-sm" :disabled="!coMoveTargetId || !coMoveRoomId" @click="handleInviteCoMove">邀请</button>
@@ -168,10 +168,10 @@
 
           <!-- HOH 房间：监控（房内所有人可见）+ 邀请/睡眠同意（仅 HOH） -->
           <div v-if="showMonitor" class="hoh-panel">
-            <div class="hoh-panel-title">👑 House Monitor</div>
+            <div class="hoh-panel-title"><BBIcon name="crown" /> House Monitor</div>
             <div v-if="hohMonitor.length" class="monitor-grid">
               <div v-for="r in hohMonitor" :key="r.roomId" class="monitor-item">
-                <span class="monitor-icon">{{ r.icon }}</span>
+                <span class="monitor-icon"><BBIcon :name="r.icon" /></span>
                 <span class="monitor-name">{{ r.roomName }}</span>
                 <span class="monitor-count">{{ r.count }}</span>
               </div>
@@ -179,7 +179,7 @@
 
             <template v-if="isHoh">
               <div class="hoh-divider"></div>
-              <div class="hoh-panel-title">📨 邀请进入 HOH Room</div>
+              <div class="hoh-panel-title">邀请进入 HOH Room</div>
               <div v-if="declineNotice" class="invite-notice">{{ declineNotice }}</div>
               <div class="invite-row">
                 <select v-model="inviteTargetId" class="invite-select">
@@ -190,14 +190,14 @@
               </div>
               <div v-if="pendingInvites.length" class="pending-list">
                 <div v-for="pid in pendingInvites" :key="pid" class="pending-item">
-                  <span>⏳ {{ playerName(pid) }} 等待回应</span>
+                  <span><BBIcon name="clock" /> {{ playerName(pid) }} 等待回应</span>
                   <button class="bb-btn bb-btn-xs" @click="handleCancelInvite(pid)">撤销</button>
                 </div>
               </div>
               <div v-if="cancelNotice" class="invite-notice">{{ cancelNotice }}</div>
 
               <div class="hoh-divider"></div>
-              <div class="hoh-panel-title">😴 允许在 HOH 房睡觉</div>
+              <div class="hoh-panel-title"><BBIcon name="moon" /> 允许在 HOH 房睡觉</div>
               <div class="hoh-sleep-row">
                 <select v-model="hohApprovedPlayerId" class="invite-select approve-select" @change="handleApprovalChange">
                   <option value="">不选择任何人</option>
@@ -238,11 +238,11 @@
     <!-- 管理员广播提示框 -->
     <div v-if="broadcastData" class="broadcast-overlay" @click.self="broadcastData = null">
       <div class="broadcast-modal">
-        <div class="broadcast-icon">{{ broadcastData.type === 'invite' ? '📣' : '🔔' }}</div>
+        <div class="broadcast-icon"><BBIcon :name="broadcastData.type === 'invite' ? 'megaphone' : 'bell'" /></div>
         <div class="broadcast-title">{{ broadcastData.type === 'invite' ? '管理员邀请' : '管理员通知' }}</div>
         <div class="broadcast-msg">{{ broadcastData.message }}</div>
         <div v-if="broadcastData.type === 'invite' && broadcastData.roomName" class="broadcast-room">
-          📍 已带你前往「{{ broadcastData.roomName }}」
+          <BBIcon name="pin" /> 已带你前往「{{ broadcastData.roomName }}」
         </div>
         <div class="broadcast-from">—— {{ broadcastData.from }}</div>
         <div class="broadcast-actions">
@@ -887,8 +887,8 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   flex-direction: column;
   overflow: hidden;
 }
-.house-loading-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #221540; }
-.loading-spinner { width: 36px; height: 36px; border: 3px solid #b39bff22; border-top-color: #b39bff; border-radius: 50%; animation: hspin 0.8s linear infinite; }
+.house-loading-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1d1f20; }
+.loading-spinner { width: 36px; height: 36px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: hspin 0.8s linear infinite; }
 .loading-text { color: #b9c6e6; font-size: 14px; }
 @keyframes hspin { to { transform: rotate(360deg); } }
 .page-header {
@@ -900,7 +900,7 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .page-header h1 {
   font-size: 22px;
   font-weight: 600;
-  color: #ece7fb;
+  color: #edf1f0;
   margin: 0;
 }
 .header-meta {
@@ -909,18 +909,18 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   gap: 12px;
 }
 .location-tag {
-  background: #b39bff22;
-  color: #b39bff;
+  background: #9bcac322;
+  color: #9bcac3;
   padding: 4px 14px;
   border-radius: 10px;
   font-size: 13px;
-  border: 1px solid #b39bff44;
+  border: 1px solid #9bcac344;
 }
 .ws-status {
   font-size: 12px;
-  color: #8f83b8;
+  color: #a0aeac;
 }
-.ws-status.connected { color: #b39bff; }
+.ws-status.connected { color: #9bcac3; }
 
 .notify-banner {
   display: flex;
@@ -929,10 +929,10 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 14px;
-  background: linear-gradient(135deg, #2a2a12, #1b1b10);
-  border: 1px solid #e6c98855;
+  background: #2a2a12;
+  border: 1px solid #d8c59d55;
   border-radius: 9px;
-  color: #e6c988;
+  color: #d8c59d;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -945,14 +945,14 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  background: linear-gradient(135deg, #2e2a0f, #1a1a0f);
-  border: 1px solid #e6c98866;
+  background: #2e2a0f;
+  border: 1px solid #d8c59d66;
   border-radius: 10px;
   margin-bottom: 16px;
 }
 .invite-icon { font-size: 32px; }
 .invite-info { flex: 1; }
-.invite-text { font-size: 14px; color: #e6c988; font-weight: 500; margin-bottom: 8px; }
+.invite-text { font-size: 14px; color: #d8c59d; font-weight: 500; margin-bottom: 8px; }
 .invite-actions { display: flex; gap: 8px; }
 
 .moving-banner {
@@ -960,42 +960,42 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: #b39bff15;
-  border: 1px solid #b39bff33;
+  background: #9bcac315;
+  border: 1px solid #9bcac333;
   border-radius: 8px;
   margin-bottom: 16px;
   font-size: 13px;
-  color: #b39bff;
+  color: #9bcac3;
 }
-.moving-hint { color: #8f83b8; font-size: 11px; margin-left: 8px; }
+.moving-hint { color: #a0aeac; font-size: 11px; margin-left: 8px; }
 
 .doorbell-banner {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  background: linear-gradient(135deg, #3a2e0f, #241a08);
-  border: 1px solid #e6c98866;
+  background: #3a2e0f;
+  border: 1px solid #d8c59d66;
   border-radius: 10px;
   margin-bottom: 16px;
 }
 .doorbell-icon { font-size: 22px; }
-.doorbell-text { flex: 1; color: #e6c988; font-size: 14px; }
+.doorbell-text { flex: 1; color: #d8c59d; font-size: 14px; }
 
 .hoh-door-panel {
-  background: #1b1130;
-  border: 1px solid #e6c98833;
+  background: #1c2022;
+  border: 1px solid #d8c59d33;
   border-radius: 10px;
   padding: 14px;
 }
-.hoh-door-title { font-size: 14px; color: #ece7fb; margin-bottom: 10px; font-weight: 600; }
-.hoh-door-title .open { color: #b39bff; }
+.hoh-door-title { font-size: 14px; color: #edf1f0; margin-bottom: 10px; font-weight: 600; }
+.hoh-door-title .open { color: #9bcac3; }
 .hoh-door-title .closed { color: #ff6b6b; }
 .hoh-door-actions { display: flex; gap: 8px; }
-.bb-btn.btn-active { background: #b39bff22; border-color: #b39bff; }
+.bb-btn.btn-active { background: #9bcac322; border-color: #9bcac3; }
 .doorbell-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.doorbell-hint { font-size: 11px; color: #8f83b8; }
-.doorbell-sent { margin-top: 10px; font-size: 12px; color: #e6c988; }
+.doorbell-hint { font-size: 11px; color: #a0aeac; }
+.doorbell-sent { margin-top: 10px; font-size: 12px; color: #d8c59d; }
 
 .pending-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bb-btn-xs { padding: 2px 8px; font-size: 11px; }
@@ -1010,44 +1010,43 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   z-index: 2000;
 }
 .broadcast-modal {
-  background: linear-gradient(135deg, #2a1a4a, #1b1130);
-  border: 1px solid #b39bff66;
+  background: #2c3234;
+  border: 1px solid #9bcac366;
   border-radius: 14px;
   padding: 28px 32px;
   width: min(420px, 90vw);
   text-align: center;
-  box-shadow: 0 12px 48px #000000aa;
 }
 .broadcast-icon { font-size: 44px; }
-.broadcast-title { color: #b39bff; font-weight: 700; margin: 10px 0 8px; font-size: 16px; }
-.broadcast-msg { color: #ece7fb; font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
-.broadcast-room { color: #b39bff; font-size: 13px; margin-bottom: 8px; }
-.broadcast-from { color: #7d6fa6; font-size: 12px; margin-bottom: 16px; }
+.broadcast-title { color: #9bcac3; font-weight: 700; margin: 10px 0 8px; font-size: 16px; }
+.broadcast-msg { color: #edf1f0; font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.broadcast-room { color: #9bcac3; font-size: 13px; margin-bottom: 8px; }
+.broadcast-from { color: #7c8788; font-size: 12px; margin-bottom: 16px; }
 .broadcast-actions { display: flex; gap: 10px; justify-content: center; }
 
 .action-panel {
   display: flex; gap: 10px; align-items: center;
-  background: #1b1130; border: 1px solid #b39bff33; border-radius: 10px; padding: 12px 14px;
+  background: #1c2022; border: 1px solid #9bcac333; border-radius: 10px; padding: 12px 14px;
 }
-.action-hint { font-size: 11px; color: #8f83b8; }
+.action-hint { font-size: 11px; color: #a0aeac; }
 .co-move-pending { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-.comove-panel { background: #1b1130; border: 1px solid #b39bff33; border-radius: 10px; padding: 14px; }
-.comove-title { font-size: 14px; color: #b39bff; font-weight: 600; margin-bottom: 10px; }
+.comove-panel { background: #1c2022; border: 1px solid #9bcac333; border-radius: 10px; padding: 14px; }
+.comove-title { font-size: 14px; color: #9bcac3; font-weight: 600; margin-bottom: 10px; }
 .comove-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .comove-row .invite-select { flex: 1; min-width: 120px; }
 .comove-row .bb-btn-sm { flex: none; }
 
-.washroom-panel { background: #1b1130; border: 1px solid #4488ff33; border-radius: 10px; padding: 14px; }
+.washroom-panel { background: #1c2022; border: 1px solid #4488ff33; border-radius: 10px; padding: 14px; }
 .washroom-title { font-size: 14px; color: #7fb0ff; font-weight: 600; margin-bottom: 10px; }
 .washroom-list { display: flex; flex-direction: column; gap: 8px; }
-.washroom-player { display: flex; align-items: center; gap: 8px; color: #cfc4ea; font-size: 13px; }
-.washroom-empty { color: #6b5f92; font-size: 12px; }
-.washroom-cooldown { color: #e6c988; font-size: 12px; margin-bottom: 10px; }
+.washroom-player { display: flex; align-items: center; gap: 8px; color: #cad5d6; font-size: 13px; }
+.washroom-empty { color: #6d7879; font-size: 12px; }
+.washroom-cooldown { color: #d8c59d; font-size: 12px; margin-bottom: 10px; }
 
 .hoh-sleep-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .approve-select { max-width: 220px; }
-.approve-hint { color: #6b5f92; font-size: 11px; }
+.approve-hint { color: #6d7879; font-size: 11px; }
 
 .shower-banner {
   padding: 10px 16px; margin-bottom: 16px;
@@ -1057,19 +1056,19 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 
 .state-overlay {
   position: fixed; inset: 0; z-index: 1800;
-  background: rgba(4, 6, 20, 0.92);
+  background: rgba(16, 18, 19, 0.92);
   display: flex; align-items: center; justify-content: center;
 }
-.state-card { text-align: center; color: #ece7fb; }
+.state-card { text-align: center; color: #edf1f0; }
 .state-icon { font-size: 72px; }
-.state-title { font-size: 24px; font-weight: 700; margin: 12px 0 6px; color: #b39bff; }
-.state-desc { color: #8f83b8; margin-bottom: 12px; }
-.state-timer { color: #e6c988; margin-bottom: 16px; }
+.state-title { font-size: 24px; font-weight: 700; margin: 12px 0 6px; color: #9bcac3; }
+.state-desc { color: #a0aeac; margin-bottom: 12px; }
+.state-timer { color: #d8c59d; margin-bottom: 16px; }
 .moving-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid #b39bff33;
-  border-top-color: #b39bff;
+  border: 2px solid #9bcac333;
+  border-top-color: #9bcac3;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1080,17 +1079,17 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   flex: 1;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #b39bff33;
-  background: #17112a;
-  color: #a99bd0;
+  border: 1px solid #9bcac333;
+  background: #17191a;
+  color: #a4afb0;
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s;
 }
 .mobile-tab.active {
-  border-color: #b39bff;
-  background: #b39bff22;
-  color: #ece7fb;
+  border-color: #9bcac3;
+  background: #9bcac322;
+  color: #edf1f0;
   font-weight: 600;
 }
 
@@ -1121,12 +1120,12 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #b39bff55 transparent;
+  scrollbar-color: #9bcac355 transparent;
 }
 .house-left::-webkit-scrollbar { width: 6px; }
 .house-left::-webkit-scrollbar-track { background: transparent; }
-.house-left::-webkit-scrollbar-thumb { background: #b39bff44; border-radius: 3px; }
-.house-left::-webkit-scrollbar-thumb:hover { background: #b39bff66; }
+.house-left::-webkit-scrollbar-thumb { background: #9bcac344; border-radius: 3px; }
+.house-left::-webkit-scrollbar-thumb:hover { background: #9bcac366; }
 .map-wrap.locked { pointer-events: none; opacity: 0.5; }
 .house-right {
   flex: 1;
@@ -1138,15 +1137,15 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 }
 
 .hoh-panel {
-  background: #1b1130;
-  border: 1px solid #e6c98833;
+  background: #1c2022;
+  border: 1px solid #d8c59d33;
   border-radius: 10px;
   padding: 14px;
 }
 .hoh-panel-title {
   font-size: 14px;
   font-weight: 600;
-  color: #e6c988;
+  color: #d8c59d;
   margin-bottom: 10px;
 }
 .monitor-grid {
@@ -1164,12 +1163,12 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   font-size: 12px;
 }
 .monitor-icon { font-size: 14px; }
-.monitor-name { flex: 1; color: #a99bd0; }
-.monitor-count { color: #b39bff; font-weight: 600; }
+.monitor-name { flex: 1; color: #a4afb0; }
+.monitor-count { color: #9bcac3; font-weight: 600; }
 
 .hoh-divider {
   height: 1px;
-  background: #e6c98822;
+  background: #d8c59d22;
   margin: 12px 0;
 }
 .invite-notice {
@@ -1188,15 +1187,15 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .invite-select {
   flex: 1;
   padding: 6px 10px;
-  background: #2a1a4a;
+  background: #2c3234;
   border: 1px solid #ffffff20;
   border-radius: 6px;
-  color: #ece7fb;
+  color: #edf1f0;
   font-size: 12px;
   outline: none;
 }
-.invite-select:focus { border-color: #e6c988; }
-.invite-select option { background: #1b1130; color: #fff; }
+.invite-select:focus { border-color: #d8c59d; }
+.invite-select option { background: #1c2022; color: #fff; }
 .pending-list {
   display: flex;
   flex-direction: column;
@@ -1205,27 +1204,27 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 }
 .pending-item {
   font-size: 12px;
-  color: #e6c988;
-  background: #e6c98810;
+  color: #d8c59d;
+  background: #d8c59d10;
   padding: 4px 10px;
   border-radius: 6px;
 }
 
 .bb-btn {
   background: transparent;
-  border: 1px solid #b39bff44;
-  color: #b39bff;
+  border: 1px solid #9bcac344;
+  color: #9bcac3;
   padding: 6px 14px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 12px;
   transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .bb-btn-sm { padding: 4px 12px; font-size: 11px; }
-.bb-btn-outline { border-color: #ffffff22; color: #8f83b8; }
-.bb-btn-outline:hover { background: #ffffff08; color: #a99bd0; border-color: #ffffff33; }
+.bb-btn-outline { border-color: #ffffff22; color: #a0aeac; }
+.bb-btn-outline:hover { background: #ffffff08; color: #a4afb0; border-color: #ffffff33; }
 
 @media (max-width: 970px) {
   .bb-house {
@@ -1243,6 +1242,6 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   .notify-banner { flex-direction: column; align-items: stretch; gap: 8px; }
   .notify-banner-actions { justify-content: flex-end; }
 }
-.locked-banner { background: #e6c98815; border: 1px solid #e6c98844; color: #e6c988; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; text-align: center; }
+.locked-banner { background: #d8c59d15; border: 1px solid #d8c59d44; color: #d8c59d; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; text-align: center; }
 .photo-wall-top { margin-bottom: 14px; }
 </style>

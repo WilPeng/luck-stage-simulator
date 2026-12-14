@@ -1,0 +1,13 @@
+Connected to MongoDB: bb_extra_fac84a9bfa6e444abce3786ac155c8fa
+[Big Brother] Initializing seed data...
+[Big Brother] 已根据环境变量创建管理员账号: fixture_admin
+[Big Brother] Seed data initialized:
+  - 10 houseguests
+  - 1 season (Round 1, Stage: HOH Competition)
+[Big Brother] Indexes ensured (37)
+[Socket.IO] REDIS_URL 未设置，使用单实例内存 Adapter
+[BBHouse] Socket.IO namespace /bigbrother-house initialized
+[BBGame] Socket.IO namespace /bigbrother-game initialized
+Server running on port 57965
+WebSocket (Socket.IO) enabled
+Database persistence enabled: mongodb://127.0.0.1:57963/bb_extra_fac84a9bfa6e444abce3786ac155c8fa

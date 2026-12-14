@@ -14,7 +14,7 @@
     <!-- POV 抽卡（存活 > 6） -->
     <div class="wb-game-stage">
       <div v-if="cardState && !cardDrawDone" class="card-draw-wrap wb-panel">
-        <h3>🃏 POV 抽卡</h3>
+        <h3>POV 抽卡</h3>
         <VetoCardDraw :state="cardState" :myId="myId" :isAdmin="false" :canDeal="false" @draw="drawCard" />
       </div>
 
@@ -43,7 +43,7 @@
 
       <!-- 等待进入比赛：room 已创建且我是参与者，但尚未开始 -->
       <div v-else-if="activeRoom && isParticipant" class="veto-card empty">
-        <p>🎮 否决权比赛房间已就绪，等待管理员开始比赛...</p>
+        <p><BBIcon name="game" /> 否决权比赛房间已就绪，等待管理员开始比赛...</p>
       </div>
 
       <!-- 已有结果 -->
@@ -51,7 +51,7 @@
         <!-- 所有参与者展示 -->
         <div v-if="veto.participants && veto.participants.length > 0" class="participants-section">
           <div class="section-title">
-            <span class="section-icon">🎲</span>
+            <span class="section-icon"><BBIcon name="game" /></span>
             <span>POV 参与者（{{ veto.participants.length }}人）</span>
             <span v-if="veto.winnerId" class="has-winner-tag">已有获胜者</span>
           </div>
@@ -66,7 +66,7 @@
               }">
               <div class="p-avatar-wrap">
                 <BBAvatar :name="p.playerName" :avatar="(p as any).avatar || avatarMap[p.playerId] || null" size="md" />
-                <span v-if="p.playerId === veto.winnerId" class="p-crown">🏆</span>
+                <span v-if="p.playerId === veto.winnerId" class="p-crown"><BBIcon name="trophy" /></span>
               </div>
               <div class="p-name">{{ p.playerName }}</div>
               <div class="p-tags">
@@ -77,7 +77,7 @@
                   自选自 {{ getPickerName(p.pickedBy) }}
                 </span>
                 <span v-if="p.source === 'default' && p.playerId !== hohId && !nomineeIds.includes(p.playerId)" class="p-tag default-tag">必定</span>
-                <span v-if="p.playerId === veto.winnerId" class="p-tag winner-tag">🏆 获胜者</span>
+                <span v-if="p.playerId === veto.winnerId" class="p-tag winner-tag"><BBIcon name="trophy" /> 获胜者</span>
                 <span v-if="p.playerId === myId" class="p-tag self-tag">我</span>
               </div>
             </div>
@@ -86,7 +86,7 @@
 
         <!-- 获胜者展示 -->
         <div v-if="veto.winnerId" class="veto-card winner-card">
-          <div class="veto-icon">🛡️</div>
+          <div class="veto-icon"><BBIcon name="shield" /></div>
           <div class="veto-info">
             <div class="veto-label">否决权获得者</div>
             <div class="veto-winner">{{ veto.winnerName }}</div>
@@ -98,14 +98,14 @@
       <!-- 自选区域：仅 HOH/被抽中的提名者可见 -->
       <div v-if="showPickSection" class="pick-section wb-panel">
         <div class="pick-header">
-          <span class="pick-icon">🎯</span>
+          <span class="pick-icon"><BBIcon name="target" /></span>
           <div class="pick-header-text">
             <div class="pick-title">你被抽中参加 POV，请选择一名房客加入！</div>
             <div class="pick-subtitle">作为 {{ myPickRole === 'hoh' ? 'HOH' : '被提名者' }}，你可以额外选 1 人参加否决权竞争</div>
           </div>
         </div>
         <div v-if="myPickedPlayer" class="pick-done">
-          <span class="pick-done-icon">✅</span>
+          <span class="pick-done-icon"><BBIcon name="check" /></span>
           <span>你已选择：<strong>{{ myPickedPlayer }}</strong></span>
         </div>
         <div v-else class="pick-form">
@@ -448,29 +448,29 @@ onMounted(async () => {
 <style scoped>
 .bb-veto-player { max-width: 700px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.history-tag { background: #88888822; color: #a99bd0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
-.future-tag { background: #44444422; color: #6b5f92; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
-.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #8f83b8; font-size: 14px; }
-.loading-spinner { width: 32px; height: 32px; border: 3px solid #b39bff22; border-top-color: #b39bff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.history-tag { background: #88888822; color: #a4afb0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
+.future-tag { background: #44444422; color: #6d7879; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
+.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #a0aeac; font-size: 14px; }
+.loading-spinner { width: 32px; height: 32px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.minigame-section { margin-bottom: 20px; background: #1b1130; border: 1px solid #e6c98833; border-radius: 12px; overflow: hidden; }
+.minigame-section { margin-bottom: 20px; background: #1c2022; border: 1px solid #d8c59d33; border-radius: 12px; overflow: hidden; }
 
 /* 参与者展示区 */
 .participants-section {
-  background: linear-gradient(135deg, #1b1130, #2a1a4a);
-  border: 1px solid #b39bff22;
+  background: #1c2022;
+  border: 1px solid #9bcac322;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
 }
 .section-title {
   display: flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 600; color: #ece7fb; margin-bottom: 16px;
+  font-size: 15px; font-weight: 600; color: #edf1f0; margin-bottom: 16px;
 }
 .section-icon { font-size: 18px; }
-.has-winner-tag { margin-left: auto; font-size: 11px; color: #e6c988; background: #e6c98815; padding: 2px 10px; border-radius: 8px; }
+.has-winner-tag { margin-left: auto; font-size: 11px; color: #d8c59d; background: #d8c59d15; padding: 2px 10px; border-radius: 8px; }
 
 .participant-grid {
   display: grid;
@@ -480,60 +480,60 @@ onMounted(async () => {
 .participant-card {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 8px;
-  background: #120a22;
+  background: #121516;
   border: 1px solid #ffffff0a;
   border-radius: 10px;
   transition: all 0.2s;
 }
-.participant-card.winner { border-color: #e6c988; background: #e6c98808; }
+.participant-card.winner { border-color: #d8c59d; background: #d8c59d08; }
 .participant-card.hoh { border-color: #4488ff33; }
 .participant-card.nominee { border-color: #ff444433; }
-.participant-card.picked { border-color: #aa44ff33; }
-.participant-card.self { border-color: #b39bff44; }
+.participant-card.picked { border-color: #434c4e33; }
+.participant-card.self { border-color: #9bcac344; }
 
 .p-avatar-wrap { position: relative; }
 .p-avatar {
   width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(135deg, #b39bff, #8b6bff);
+  background: #9bcac3;
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 600; color: #1b1130;
+  font-size: 16px; font-weight: 600; color: #1c2022;
 }
-.winner .p-avatar { background: linear-gradient(135deg, #e6c988, #ff8800); }
-.hoh .p-avatar { background: linear-gradient(135deg, #4488ff, #3366cc); }
-.nominee .p-avatar { background: linear-gradient(135deg, #ff4444, #cc2222); }
+.winner .p-avatar { background: #d8c59d; }
+.hoh .p-avatar { background: #4488ff; }
+.nominee .p-avatar { background: #ff4444; }
 .p-crown { position: absolute; top: -4px; right: -4px; font-size: 14px; }
 
-.p-name { font-size: 12px; color: #cfc4ea; font-weight: 500; text-align: center; }
-.winner .p-name { color: #e6c988; font-weight: 700; }
+.p-name { font-size: 12px; color: #cad5d6; font-weight: 500; text-align: center; }
+.winner .p-name { color: #d8c59d; font-weight: 700; }
 
 .p-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .p-tag { font-size: 9px; padding: 1px 5px; border-radius: 3px; font-weight: 500; }
 .hoh-tag { background: #4488ff22; color: #4488ff; }
 .nom-tag { background: #ff444422; color: #ff4444; }
-.drawn-tag { background: #b39bff15; color: #b39bff; }
-.picked-tag { background: #aa44ff22; color: #aa44ff; }
+.drawn-tag { background: #9bcac315; color: #9bcac3; }
+.picked-tag { background: #434c4e22; color: #434c4e; }
 .default-tag { background: #4488ff15; color: #4488ff; }
-.winner-tag { background: #e6c98822; color: #e6c988; }
-.self-tag { background: #b39bff22; color: #b39bff; }
+.winner-tag { background: #d8c59d22; color: #d8c59d; }
+.self-tag { background: #9bcac322; color: #9bcac3; }
 
 /* 获胜者卡片 */
 .veto-card {
-  background: linear-gradient(135deg, #1b1130, #2a1a4a);
-  border: 1px solid #e6c988; border-radius: 12px;
+  background: #1c2022;
+  border: 1px solid #d8c59d; border-radius: 12px;
   padding: 24px; display: flex; align-items: center; gap: 20px;
   margin-bottom: 16px;
 }
-.veto-card.empty { border-color: #4a3d6e; }
-.veto-card.empty p { text-align: center; color: #6b5f92; width: 100%; margin: 0; }
+.veto-card.empty { border-color: #4a5556; }
+.veto-card.empty p { text-align: center; color: #6d7879; width: 100%; margin: 0; }
 .veto-icon { font-size: 48px; }
-.veto-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; }
-.veto-winner { font-size: 20px; font-weight: 700; color: #e6c988; }
-.me-badge { display: inline-block; margin-top: 8px; background: #b39bff; color: #000; padding: 4px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.veto-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
+.veto-winner { font-size: 20px; font-weight: 700; color: #d8c59d; }
+.me-badge { display: inline-block; margin-top: 8px; background: #9bcac3; color: #000; padding: 4px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
 
 /* 自选区域 */
 .pick-section {
-  background: linear-gradient(135deg, #1a1a0f, #221540);
-  border: 1px solid #aa44ff44;
+  background: #1a1a0f;
+  border: 1px solid #434c4e44;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
@@ -543,14 +543,14 @@ onMounted(async () => {
 }
 .pick-icon { font-size: 28px; }
 .pick-header-text { flex: 1; }
-.pick-title { font-size: 15px; font-weight: 600; color: #ece7fb; }
-.pick-subtitle { font-size: 12px; color: #8f83b8; margin-top: 4px; }
+.pick-title { font-size: 15px; font-weight: 600; color: #edf1f0; }
+.pick-subtitle { font-size: 12px; color: #a0aeac; margin-top: 4px; }
 
 .pick-done {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 16px;
-  background: #b39bff10; border: 1px solid #b39bff33; border-radius: 8px;
-  font-size: 14px; color: #b39bff;
+  background: #9bcac310; border: 1px solid #9bcac333; border-radius: 8px;
+  font-size: 14px; color: #9bcac3;
 }
 .pick-done-icon { font-size: 16px; }
 .pick-done strong { font-weight: 600; }
@@ -559,22 +559,22 @@ onMounted(async () => {
   display: flex; flex-direction: column; gap: 12px;
 }
 .pick-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.pick-option { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #1b1130; border: 1px solid #aa44ff33; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
-.pick-option:hover { border-color: #aa44ff; background: #aa44ff10; }
-.pick-option.selected { border-color: #aa44ff; background: #aa44ff22; }
-.pick-option-name { flex: 1; font-size: 14px; color: #ece7fb; }
-.pick-check { color: #aa44ff; font-weight: 700; }
+.pick-option { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #1c2022; border: 1px solid #434c4e33; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.pick-option:hover { border-color: #434c4e; background: #434c4e10; }
+.pick-option.selected { border-color: #434c4e; background: #434c4e22; }
+.pick-option-name { flex: 1; font-size: 14px; color: #edf1f0; }
+.pick-check { color: #434c4e; font-weight: 700; }
 .pick-select {
   flex: 1;
-  background: #1b1130; border: 1px solid #aa44ff44; color: #ece7fb;
+  background: #1c2022; border: 1px solid #434c4e44; color: #edf1f0;
   padding: 10px 14px; border-radius: 6px; font-size: 13px; outline: none;
 }
-.pick-select:focus { border-color: #aa44ff; }
-.pick-select option { background: #1b1130; color: #ece7fb; }
+.pick-select:focus { border-color: #434c4e; }
+.pick-select option { background: #1c2022; color: #edf1f0; }
 
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-.bb-btn:hover:not(:disabled) { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.bb-btn:hover:not(:disabled) { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-pick { border-color: #aa44ff44; color: #aa44ff; white-space: nowrap; }
-.bb-btn-pick:hover:not(:disabled) { background: #aa44ff15; }
+.bb-btn-pick { border-color: #434c4e44; color: #434c4e; white-space: nowrap; }
+.bb-btn-pick:hover:not(:disabled) { background: #434c4e15; }
 </style>

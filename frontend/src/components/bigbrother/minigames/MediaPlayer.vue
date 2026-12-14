@@ -29,10 +29,10 @@
         ></video>
         <div class="mp-shield" @click.prevent.stop @contextmenu.prevent></div>
         <div class="mp-overlay">
-          <button v-if="needsGesture && !ended" class="mp-play-btn" @click.stop.prevent="startPlay">▶ 点击播放</button>
-          <div v-else-if="loadError" class="mp-tip done">⚠️ 视频加载失败，已跳过播放</div>
+          <button v-if="needsGesture && !ended" class="mp-play-btn" @click.stop.prevent="startPlay"><BBIcon name="play" /> 点击播放</button>
+          <div v-else-if="loadError" class="mp-tip done"><BBIcon name="warning" /> 视频加载失败，已跳过播放</div>
           <div v-else-if="!ended" class="mp-tip">播放中 · 不可拖动进度条</div>
-          <div v-else class="mp-tip done">✅ 播放完毕，自动进入答题</div>
+          <div v-else class="mp-tip done">播放完毕，自动进入答题</div>
         </div>
         <div class="mp-progress"><div class="mp-progress-fill" :style="{ width: progressPct + '%' }"></div></div>
       </div>
@@ -192,7 +192,7 @@ function onSeeking() {
 
 <style scoped>
 .media-player { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
-.mp-label { font-size: 12px; color: #e6c988; word-break: break-all; }
+.mp-label { font-size: 12px; color: #d8c59d; word-break: break-all; }
 .mp-el { width: 100%; max-height: 320px; border-radius: 8px; background: #000; }
 audio.mp-el { background: transparent; }
 
@@ -207,19 +207,18 @@ audio.mp-el { background: transparent; }
 .mp-play-btn {
   pointer-events: auto;
   padding: 12px 22px; border-radius: 999px; cursor: pointer;
-  border: 1px solid #b39bff88; background: #17112acc; color: #e6e0ff;
-  font-size: 15px; font-weight: 700; backdrop-filter: blur(6px);
+  border: 1px solid #9bcac388; background: #17112acc; color: #e6e0ff;
+  font-size: 15px; font-weight: 700;
 }
-.mp-play-btn:hover { background: #b39bff33; border-color: #b39bff; }
+.mp-play-btn:hover { background: #9bcac333; border-color: #9bcac3; }
 .mp-tip {
   padding: 6px 14px; border-radius: 999px; font-size: 12px;
   color: #e6e0ff; background: #00000088; border: 1px solid #ffffff22;
-  backdrop-filter: blur(4px);
 }
 .mp-tip.done { color: #7ee0a0; border-color: #7ee0a055; }
 .mp-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
   background: #ffffff22; z-index: 4;
 }
-.mp-progress-fill { height: 100%; background: linear-gradient(90deg, #b39bff, #e6c988); transition: width 0.2s linear; }
+.mp-progress-fill { height: 100%; background: #9bcac3; transition: width 0.2s linear; }
 </style>

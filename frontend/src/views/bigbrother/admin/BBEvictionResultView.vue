@@ -10,7 +10,7 @@
     </header>
 
     <div v-if="lastEviction" class="eviction-result-card">
-      <div class="result-icon">🚪</div>
+      <div class="result-icon"><BBIcon name="door" /></div>
       <div class="result-info">
         <div class="result-label">最新淘汰结果</div>
         <div class="result-name">{{ lastEviction.evictedName }}</div>
@@ -19,8 +19,8 @@
     </div>
 
     <div v-if="twistInfo && (twistInfo.isTripleEviction || twistInfo.isKarmicPawnship)" class="twist-info-bar">
-      <span v-if="twistInfo.isTripleEviction" class="twist-item triple">🔱 三重献祭：本轮将淘汰得票最高的 2 人</span>
-      <span v-if="twistInfo.isKarmicPawnship" class="twist-item karmic">⚖️ 因果报应：被提名但未被淘汰的幸存者将自动成为下轮 HOH</span>
+      <span v-if="twistInfo.isTripleEviction" class="twist-item triple">三重献祭：本轮将淘汰得票最高的 2 人</span>
+      <span v-if="twistInfo.isKarmicPawnship" class="twist-item karmic"><BBIcon name="scales" /> 因果报应：被提名但未被淘汰的幸存者将自动成为下轮 HOH</span>
     </div>
 
     <div class="eviction-night-desk">
@@ -34,25 +34,25 @@
               <label><input type="radio" :value="5" v-model.number="sentenceMode" /> 5 句（先宣布安全者，再宣布淘汰者）</label>
             </div>
             <button class="bb-btn bb-btn-danger" @click="startNight" :disabled="(voteData.votes?.length || 0) === 0 || starting">
-              🌙 {{ starting ? '处理中...' : '开始淘汰夜（锁票）' }}
+              <BBIcon name="moon" /> {{ starting ? '处理中...' : '开始淘汰夜（锁票）' }}
             </button>
           </template>
           <template v-else-if="night.phase === 'announce'">
             <button class="bb-btn bb-btn-primary" @click="nextSentence" :disabled="nexting || (night.released || 0) >= (night.segments || []).length">
-              📢 下一句（{{ night.released || 0 }}/{{ (night.segments || []).length }}）
+              <BBIcon name="megaphone" /> 下一句（{{ night.released || 0 }}/{{ (night.segments || []).length }}）
             </button>
             <button class="bb-btn bb-btn-primary" @click="confirmNight" :disabled="confirming">
-              ✅ {{ confirming ? '处理中...' : '确定（开门）' }}
+              <BBIcon name="check" /> {{ confirming ? '处理中...' : '确定（开门）' }}
             </button>
           </template>
-          <button v-else class="bb-btn" disabled>🚪 已开门</button>
+          <button v-else class="bb-btn" disabled><BBIcon name="door" /> 已开门</button>
           <button v-if="night" class="bb-btn" @click="resetNight">清除淘汰夜</button>
         </div>
-        <p v-if="!night" class="hint">开始淘汰夜后将锁定投票，并向选手端展示「📢 淘汰结果宣布」框架；再点「确定」显示开门结果。</p>
+        <p v-if="!night" class="hint">开始淘汰夜后将锁定投票，并向选手端展示「<BBIcon name="megaphone" /> 淘汰结果宣布」框架；再点「确定」显示开门结果。</p>
       </section>
       <aside v-if="night" class="wb-panel night-screen" aria-label="宣布预览">
         <div v-if="night" class="night-preview">
-          <div class="night-phase">{{ night.phase === 'announce' ? '📢 淘汰结果宣布' : '🚪 开门结果' }}</div>
+          <div class="night-phase">{{ night.phase === 'announce' ? '淘汰结果宣布' : '开门结果' }}</div>
           <template v-if="night.phase === 'announce'">
             <div v-for="(s, i) in (night.segments || [])" :key="i" class="night-line"
               :class="{ dim: (night.released || 0) <= i, result: s.type === 'result', evicted: s.type === 'evicted' }">
@@ -60,7 +60,7 @@
             </div>
           </template>
           <template v-else>
-            <div v-for="e in night.evicted" :key="e.id" class="night-line door">🚪 {{ e.name }} · {{ night.big }}-{{ night.small }}</div>
+            <div v-for="e in night.evicted" :key="e.id" class="night-line door"><BBIcon name="door" /> {{ e.name }} · {{ night.big }}-{{ night.small }}</div>
           </template>
         </div>
         <div v-if="night && night.phase === 'announce' && nominees.length" class="nominee-preview">
@@ -191,56 +191,56 @@ onMounted(fetchData)
 <style scoped>
 .bb-eviction-admin { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.eviction-result-card { background: linear-gradient(135deg, #2a0f22, #3e1a1a); border: 1px solid #ff4444; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.eviction-result-card { background: #2a0f22; border: 1px solid #ff4444; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 .result-icon { font-size: 48px; }
-.result-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; }
+.result-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
 .result-name { font-size: 22px; font-weight: 700; color: #ff4444; }
-.result-votes { font-size: 14px; color: #a99bd0; margin-top: 4px; }
-.twist-info-bar { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
-.twist-item { font-size: 13px; color: #a99bd0; }
+.result-votes { font-size: 14px; color: #a4afb0; margin-top: 4px; }
+.twist-info-bar { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.twist-item { font-size: 13px; color: #a4afb0; }
 .twist-item.triple { color: #e74c3c; }
-.twist-item.karmic { color: #b39bff; }
+.twist-item.karmic { color: #9bcac3; }
 .twist-action-hint { padding: 10px 14px; background: #e74c3c11; border: 1px solid #e74c3c33; border-radius: 8px; font-size: 13px; color: #e74c3c; margin-bottom: 12px; }
-.action-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.action-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .action-buttons { display: flex; gap: 12px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .bb-btn-danger { border-color: #ff4444; color: #ff4444; }
 .bb-btn-danger:hover { background: #ff444422; }
-.votes-section h3, .history-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 12px; }
+.votes-section h3, .history-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 12px; }
 .votes-section { margin-bottom: 20px; }
 .bb-table { width: 100%; border-collapse: collapse; }
-.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #b39bff11; font-size: 14px; color: #cfc4ea; }
-.bb-table th { color: #8f83b8; font-size: 12px; text-transform: uppercase; }
-.highlight { color: #e6c988; font-weight: 500; }
-.time { font-size: 12px; color: #6b5f92; }
-.empty-cell { text-align: center; color: #6b5f92; padding: 32px; }
+.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #9bcac311; font-size: 14px; color: #cad5d6; }
+.bb-table th { color: #a0aeac; font-size: 12px; text-transform: uppercase; }
+.highlight { color: #d8c59d; font-weight: 500; }
+.time { font-size: 12px; color: #6d7879; }
+.empty-cell { text-align: center; color: #6d7879; padding: 32px; }
 .announce-segments { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .seg { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #ffffff06; border: 1px solid #ffffff10; border-radius: 8px; opacity: 0.5; }
-.seg.shown { opacity: 1; border-color: #b39bff66; background: #b39bff10; }
-.seg-no { width: 22px; height: 22px; border-radius: 50%; background: #2e1e52; color: #a99bd0; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.seg.shown .seg-no { background: #b39bff; color: #1a0f2e; }
-.seg-text { color: #ece7fb; font-size: 15px; }
+.seg.shown { opacity: 1; border-color: #9bcac366; background: #9bcac310; }
+.seg-no { width: 22px; height: 22px; border-radius: 50%; background: #232526; color: #a4afb0; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.seg.shown .seg-no { background: #9bcac3; color: #161819; }
+.seg-text { color: #edf1f0; font-size: 15px; }
 .announce-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.announce-form label { color: #8f83b8; font-size: 13px; }
-.bb-select { padding: 8px 12px; background: #120a22; border: 1px solid #b39bff33; border-radius: 6px; color: #ece7fb; font-size: 13px; }
-.hint { color: #6b5f92; font-size: 12px; margin-top: 8px; }
-.night-preview { margin-top: 16px; background: #120a22; border: 1px solid #e6c98844; border-radius: 10px; padding: 18px; text-align: center; }
-.night-phase { color: #e6c988; font-size: 13px; margin-bottom: 12px; }
-.night-line { font-size: 20px; font-weight: 700; color: #ece7fb; padding: 4px 0; }
+.announce-form label { color: #a0aeac; font-size: 13px; }
+.bb-select { padding: 8px 12px; background: #121516; border: 1px solid #9bcac333; border-radius: 6px; color: #edf1f0; font-size: 13px; }
+.hint { color: #6d7879; font-size: 12px; margin-top: 8px; }
+.night-preview { margin-top: 16px; background: #121516; border: 1px solid #d8c59d44; border-radius: 10px; padding: 18px; text-align: center; }
+.night-phase { color: #d8c59d; font-size: 13px; margin-bottom: 12px; }
+.night-line { font-size: 20px; font-weight: 700; color: #edf1f0; padding: 4px 0; }
 .night-line.evicted { color: #ff4444; }
 .night-line.result { color: #ff4444; }
 .night-line.dim { opacity: 0.2; }
-.mode-select { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; width: 100%; margin-bottom: 10px; font-size: 13px; color: #a99bd0; }
-.mode-select .ms-label { color: #8f83b8; }
+.mode-select { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; width: 100%; margin-bottom: 10px; font-size: 13px; color: #a4afb0; }
+.mode-select .ms-label { color: #a0aeac; }
 .mode-select label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.night-line.door { color: #e6c988; }
-.nominee-preview { margin-top: 14px; background: #120a22; border: 1px solid #e6c98833; border-radius: 10px; padding: 14px; }
-.np-title { font-size: 13px; color: #e6c988; margin-bottom: 10px; }
+.night-line.door { color: #d8c59d; }
+.nominee-preview { margin-top: 14px; background: #121516; border: 1px solid #d8c59d33; border-radius: 10px; padding: 14px; }
+.np-title { font-size: 13px; color: #d8c59d; margin-bottom: 10px; }
 .np-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.np-chip { background: #e6c98815; border: 1px solid #e6c98833; border-radius: 6px; padding: 6px 14px; font-size: 14px; color: #e6c988; }
+.np-chip { background: #d8c59d15; border: 1px solid #d8c59d33; border-radius: 6px; padding: 6px 14px; font-size: 14px; color: #d8c59d; }
 </style>

@@ -6,8 +6,8 @@
       </div>
       <div class="wb-page-tools">
         <div class="header-actions">
-          <button class="bb-btn" @click="exportCsv">📤 导出表格</button>
-          <label class="bb-btn upload-btn">📥 导入表格
+          <button class="bb-btn" @click="exportCsv"><BBIcon name="upload" /> 导出表格</button>
+          <label class="bb-btn upload-btn"><BBIcon name="download" /> 导入表格
             <input type="file" accept=".csv,text/csv" hidden @change="onImportFile" />
           </label>
           <button class="bb-btn bb-btn-primary" @click="showCreateModal = true">+ 新建房客</button>
@@ -34,7 +34,7 @@
           <option value="jury">陪审团</option>
           <option value="walked">退赛</option>
         </select>
-        <button v-if="selectedIds.length" class="bb-btn bb-btn-danger" @click="confirmBatchDelete">🗑 批量删除（{{ selectedIds.length }}）</button>
+        <button v-if="selectedIds.length" class="bb-btn bb-btn-danger" @click="confirmBatchDelete"><BBIcon name="trash" /> 批量删除（{{ selectedIds.length }}）</button>
       </div>
 
       <div class="table-container">
@@ -72,7 +72,7 @@
                 </span>
               </td>
               <td>
-                <span v-if="h.isHaveNot" class="havenot-tag">🥶 是</span>
+                <span v-if="h.isHaveNot" class="havenot-tag">是</span>
                 <button v-if="h.role !== 'admin' && h.status === 'active'" class="bb-btn bb-btn-xs" @click="toggleHaveNot(h)">
                   {{ h.isHaveNot ? '取消' : '设为贫民' }}
                 </button>
@@ -169,7 +169,7 @@
             <div v-if="editingId && formRole !== 'admin' && formStatus === 'active'" class="form-group">
               <label class="checkbox-row">
                 <input type="checkbox" v-model="formIsHaveNot" />
-                <span>🥶 Have-Not（可进入贫民屋）</span>
+                <span>Have-Not（可进入贫民屋）</span>
               </label>
             </div>
             <div v-if="editingId" class="form-group">
@@ -541,7 +541,7 @@ async function saveHouseguest() {
     } else {
       const created: any = await bbCreateHouseguest(base)
       if (created?.password) {
-        alert(`房客创建成功\n账号：${created.username}\n密码：${created.password}\n请妥善保存，之后接口将不再返回密码。`)
+        alert(`房客创建成功\n账号：${created.username}\n密码：${created.password}\n请保存密码。关闭此窗口后将无法再次查看。`)
       }
     }
     showCreateModal.value = false
@@ -755,85 +755,85 @@ onUnmounted(() => {
 <style scoped>
 .bb-houseguests { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
 .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .upload-btn { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .bb-btn-danger { border-color: #ff4444; color: #ff4444; }
 .bb-btn-xs { padding: 4px 12px; font-size: 12px; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .toolbar { display: flex; gap: 12px; margin-bottom: 16px; }
 .bb-input {
-  background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; flex: 1; outline: none;
 }
-.bb-input:focus { border-color: #b39bff; }
+.bb-input:focus { border-color: #9bcac3; }
 .bb-select {
-  background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer;
 }
 .table-container { overflow-x: auto; }
 .bb-table { width: 100%; border-collapse: collapse; }
 .bb-table th, .bb-table td {
-  padding: 12px 16px; text-align: left; border-bottom: 1px solid #b39bff11;
-  font-size: 14px; color: #cfc4ea;
+  padding: 12px 16px; text-align: left; border-bottom: 1px solid #9bcac311;
+  font-size: 14px; color: #cad5d6;
 }
-.bb-table th { color: #8f83b8; font-weight: 500; font-size: 12px; text-transform: uppercase; }
-.bb-table tr:hover td { background: #b39bff05; }
-.name-cell { color: #ece7fb; font-weight: 500; }
-.code-tag { background: #b39bff15; color: #b39bff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
-.pwd-hidden { color: #8a7da8; font-size: 12px; }
-.online-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8f83b8; }
+.bb-table th { color: #a0aeac; font-weight: 500; font-size: 12px; text-transform: uppercase; }
+.bb-table tr:hover td { background: #9bcac305; }
+.name-cell { color: #edf1f0; font-weight: 500; }
+.code-tag { background: #9bcac315; color: #9bcac3; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.pwd-hidden { color: #899495; font-size: 12px; }
+.online-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #a0aeac; }
 .online-status.online { color: #4ade80; }
-.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b5f92; }
-.online-status.online .online-dot { background: #4ade80; box-shadow: 0 0 6px #4ade8099; }
+.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #6d7879; }
+.online-status.online .online-dot { background: #4ade80; }
 .status-tag { padding: 2px 10px; border-radius: 10px; font-size: 12px; }
-.status-tag.active { background: #b39bff22; color: #b39bff; }
+.status-tag.active { background: #9bcac322; color: #9bcac3; }
 .status-tag.evicted { background: #ff444422; color: #ff4444; }
-.status-tag.jury { background: #e6c98822; color: #e6c988; }
-.status-tag.f2 { background: #a855f722; color: #c084fc; }
+.status-tag.jury { background: #d8c59d22; color: #d8c59d; }
+.status-tag.f2 { background: #535c5e22; color: #8f9a9b; }
 .status-tag.walked { background: #ff880022; color: #ff9933; }
 .status-tag.admin { background: #4488ff22; color: #66aaff; }
-.status-tag.super { background: #e6c98833; color: #f0d488; font-weight: 600; }
-.form-hint { margin: 8px 0 0; font-size: 12px; color: #8f83b8; line-height: 1.4; }
+.status-tag.super { background: #d8c59d33; color: #f0d488; font-weight: 600; }
+.form-hint { margin: 8px 0 0; font-size: 12px; color: #a0aeac; line-height: 1.4; }
 .form-hint.warning { color: #ff9933; }
-.walk-target { margin: 0 0 16px; color: #cfc4ea; font-size: 14px; }
+.walk-target { margin: 0 0 16px; color: #cad5d6; font-size: 14px; }
 .walk-target strong { color: #ff9933; }
 .bb-btn-walk { border-color: #ff8800aa; color: #ff9933; }
 .bb-btn-walk:hover { background: #ff880022; }
 .perm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; }
 .havenot-tag { padding: 2px 10px; border-radius: 10px; font-size: 12px; background: #66aaff22; color: #66aaff; margin-right: 6px; }
-.checkbox-row { display: flex; align-items: center; gap: 8px; color: #cfc4ea; cursor: pointer; }
-.checkbox-row input { width: 16px; height: 16px; accent-color: #b39bff; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; color: #cad5d6; cursor: pointer; }
+.checkbox-row input { width: 16px; height: 16px; accent-color: #9bcac3; }
 .actions { display: flex; gap: 6px; }
 .check-col { width: 40px; text-align: center; }
-.check-col input { width: 16px; height: 16px; accent-color: #b39bff; cursor: pointer; }
-.empty-cell { text-align: center; color: #6b5f92; padding: 40px; }
+.check-col input { width: 16px; height: 16px; accent-color: #9bcac3; cursor: pointer; }
+.empty-cell { text-align: center; color: #6d7879; padding: 40px; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
-.page-info { font-size: 13px; color: #8f83b8; }
+.page-info { font-size: 13px; color: #a0aeac; }
 .bb-modal-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.7);
   display: flex; align-items: center; justify-content: center; z-index: 1000;
 }
 .bb-modal {
-  background: #2a1a4a; border: 1px solid #b39bff44;
+  background: #2c3234; border: 1px solid #9bcac344;
   border-radius: 12px; width: 400px; max-width: 90vw;
 }
 .bb-modal-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 16px 20px; border-bottom: 1px solid #b39bff22;
+  padding: 16px 20px; border-bottom: 1px solid #9bcac322;
 }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 .form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; color: #a99bd0; margin-bottom: 6px; }
+.form-group label { display: block; font-size: 13px; color: #a4afb0; margin-bottom: 6px; }
 .form-group .bb-input, .form-group .bb-select { width: 100%; }
 .avatar-edit-section { display: flex; align-items: center; gap: 16px; }
 .avatar-buttons { display: flex; flex-direction: column; gap: 6px; }

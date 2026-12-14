@@ -1,10 +1,10 @@
 <template>
   <div class="mg-observer">
     <div class="obs-header">
-      <span class="obs-title">👁 实时观战</span>
+      <span class="obs-title"><BBIcon name="eye" /> 实时观战</span>
       <span v-if="room" class="obs-name">{{ room.minigameName || room.minigameId }}</span>
       <span class="obs-status" :class="status">{{ statusText }}</span>
-      <span class="obs-conn" :class="{ on: connected }">{{ connected ? '● 已连接' : '○ 连接中…' }}</span>
+      <span v-if="roomId && !connected" class="obs-conn">正在连接…</span>
     </div>
 
     <div v-if="!roomId" class="obs-empty">暂无进行中的比赛</div>
@@ -20,7 +20,7 @@
       <p v-if="tab === 'board' && !adminView" class="obs-empty">等待比赛局面…</p>
 
       <div v-if="tab === 'board' && adminView" class="obs-admin">
-        <div class="obs-admin-title">🔎 完整局面（管理员视角 · 含隐藏信息）</div>
+        <div class="obs-admin-title"><BBIcon name="search" /> 完整局面（管理员视角 · 含隐藏信息）</div>
 
         <!-- 弹珠得分：地图与所有落点 -->
         <div v-if="adminView.type === 'marble-score' && adminView.map" class="oa-marble">
@@ -49,10 +49,10 @@
               <div class="oa-body">
                 <div class="oa-line1">
                   <span class="oa-name">{{ p.name }}</span>
-                  <span v-if="p.isTurn" class="oa-turn">🎯 行动</span>
+                  <span v-if="p.isTurn" class="oa-turn"><BBIcon name="target" /> 行动</span>
                   <span v-if="!p.alive" class="oa-dead">出局</span>
                 </div>
-                <div class="oa-stats">❤ {{ p.hp }}/{{ p.maxHp }} · 🦉 {{ p.owls?.length || 0 }} · ⭐ {{ p.scoreTotal }}</div>
+                <div class="oa-stats"><BBIcon name="heart" /> {{ p.hp }}/{{ p.maxHp }} · <BBIcon name="circle" /> {{ p.owls?.length || 0 }} · <BBIcon name="star" /> {{ p.scoreTotal }}</div>
                 <div class="oa-hand">
                   <span v-for="(c, i) in p.hand" :key="i" class="oa-card">{{ c }}</span>
                   <span v-if="!p.hand || !p.hand.length" class="oa-none">无牌</span>
@@ -87,7 +87,7 @@
         <div v-else-if="adminView.type === 'poker17'" class="poker-table">
           {{ adminView.phaseLabel }} · 底池 {{ adminView.pot }} · 牌库余 {{ adminView.deckRemaining }} 张
         </div>
-        <pre v-else-if="!isGenericView" class="oa-json">{{ pretty(adminView) }}</pre>
+        <p v-else-if="!isGenericView" class="obs-empty">此比赛的操作记录可在「事件记录」查看。</p>
 
         <!-- 通用：摘要 + 每位选手字段 -->
         <template v-else>
@@ -116,7 +116,7 @@
       </div>
 
       <div v-if="tab === 'events'" class="obs-events">
-        <div class="events-title">📜 事件记录（{{ visibleEvents.length }} / {{ events.length }}）</div>
+        <div class="events-title"><BBIcon name="list" /> 事件记录（{{ visibleEvents.length }} / {{ events.length }}）</div>
         <label class="event-player">选手
           <select v-model="focusedPlayer"><option value="">全部选手</option>
             <option v-for="p in playerRows" :key="p.playerId" :value="p.playerId">{{ p.playerName }}</option>
@@ -132,7 +132,15 @@
           <div v-for="(e, i) in visibleEvents" :key="i" class="ev-row" :class="e.type">
             <span class="ev-time">{{ fmtTime(e.t) }}</span>
             <div class="ev-text">{{ e.text }}
-              <details v-if="e.data != null"><summary>操作详情</summary><pre class="oa-json">{{ pretty(e.data) }}</pre></details>
+              <details v-if="e.details.length" class="minigame-event-details">
+                <summary>操作详情</summary>
+                <dl>
+                  <div v-for="field in e.details" :key="field.key">
+                    <dt>{{ field.label }}</dt>
+                    <dd>{{ field.value }}</dd>
+                  </div>
+                </dl>
+              </details>
             </div>
           </div>
           <div v-if="!visibleEvents.length" class="ev-empty">暂无符合条件的事件</div>
@@ -144,6 +152,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, watch, ref } from 'vue'
+import { minigameEventDetails } from '../../utils/minigameEventDetails'
 import { useMinigameSocket } from '../../composables/useMinigameSocket'
 import ContestStandings from './minigames/ContestStandings.vue'
 import BBAvatar from './BBAvatar.vue'
@@ -167,7 +176,6 @@ const { connected, progress, events, earlierEventCount, winner, finished, adminV
 function phaseLabel(p: string) {
   return ({ show: '展示', estimate: '估算', reveal: '公布估算', decide: 'Stay/Fold', resolve: '结算' } as Record<string, string>)[p] || p || ''
 }
-function pretty(d: any) { try { return JSON.stringify(d, null, 2) } catch { return String(d) } }
 
 const isGenericView = computed(() => {
   const av: any = adminView.value
@@ -223,7 +231,8 @@ const rankingStates = computed(() => Object.fromEntries(playerRows.value.map((pl
 const eventTypes = computed<string[]>(() => [...new Set(events.value.map(e => String(e.type)).filter(Boolean))])
 const visibleEvents = computed(() => events.value
   .filter(e => (!focusedPlayer.value || e.playerId === focusedPlayer.value) && (!eventType.value || e.type === eventType.value))
-  .reverse())
+  .reverse()
+  .map(e => ({ ...e, details: minigameEventDetails(e.data) })))
 function eventLabel(type: string) {
   return ({ game_start: '开始', game_end: '结算', game_stop: '停止', answer: '回答', round: '回合', eliminate: '淘汰', action: '操作' } as Record<string,string>)[type] || type
 }
@@ -252,64 +261,59 @@ watch(() => props.roomId, (v) => {
 
 <style scoped>
 .obs-tabs {display:flex;gap:7px;margin:12px 0}
-.obs-tabs button,.event-player select {border:1px solid #7e6b9a;border-radius:6px;padding:7px 10px;background:#251b37;color:#e6d8fa}
-.obs-tabs button[aria-pressed=true] {background:#4a3b62}
-.event-player {display:flex;align-items:center;gap:8px;margin:8px 0;color:#e6d8fa}
+.obs-tabs button,.event-player select {border:1px solid #788384;border-radius:6px;padding:7px 10px;background:#1e2021;color:#dce7e8}
+.obs-tabs button[aria-pressed=true] {background:#3a4345}
+.event-player {display:flex;align-items:center;gap:8px;margin:8px 0;color:#dce7e8}
 .poker-table {padding:16px;border-radius:14px;background:#204c40;color:#f6f8f2}
 
-.mg-observer { background: #1b1130; border: 1px solid #4488ff44; border-radius: 12px; padding: 16px; }
+.mg-observer { background: #1c2022; border: 1px solid #4488ff44; border-radius: 12px; padding: 16px; }
 .obs-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .obs-title { font-size: 15px; font-weight: 700; color: #4488ff; }
-.obs-name { font-size: 13px; color: #cfc4ea; }
-.obs-status { font-size: 12px; padding: 2px 10px; border-radius: 6px; background: #ffffff10; color: #a99bd0; }
-.obs-status.playing { background: #b39bff22; color: #b39bff; }
-.obs-status.paused { background: #e6c98822; color: #e6c988; }
-.obs-status.finished { background: #ff444422; color: #ff4444; }
-.obs-conn { margin-left: auto; font-size: 11px; color: #6b5f92; }
-.obs-conn.on { color: #b39bff; }
-.obs-empty, .ev-empty { color: #6b5f92; font-size: 13px; padding: 16px 0; text-align: center; }
+.obs-name { font-size: 13px; color: #cad5d6; }
+.obs-status { font-size: 12px; color: var(--bb-text-secondary); }
+.obs-conn { margin-left: auto; font-size: 11px; color: #6d7879; }
+.obs-empty, .ev-empty { color: #6d7879; font-size: 13px; padding: 16px 0; text-align: center; }
 .obs-events { border-top: 1px solid #ffffff10; padding-top: 12px; }
-.events-title { font-size: 13px; color: #b3a6d6; margin-bottom: 8px; }
+.events-title { font-size: 13px; color: #aeb9ba; margin-bottom: 8px; }
 .events-scroll { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .ev-row { display: flex; gap: 10px; font-size: 13px; padding: 5px 8px; background: #ffffff05; border-radius: 6px; }
 .ev-row.eliminate { background: #ff444414; }
-.ev-row.finish, .ev-row.game_end { background: #e6c98814; }
+.ev-row.finish, .ev-row.game_end { background: #d8c59d14; }
 .ev-row.round { background: #4488ff12; }
-.ev-time { color: #6b5f92; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ev-time { color: #6d7879; font-size: 11px; font-variant-numeric: tabular-nums; }
 .ev-text { color: #ddd; }
 .obs-admin { border-top: 1px solid #ffffff10; padding-top: 12px; margin-bottom: 12px; }
 .obs-admin-title { font-size: 13px; color: #4488ff; margin-bottom: 10px; font-weight: 600; }
 .oa-marble { width: 100%; max-width: 420px; margin-bottom: 12px; }
-.oa-marble-note { font-size: 10.5px; color: #8f83b8; margin-top: 5px; text-align: center; }
+.oa-marble-note { font-size: 10.5px; color: #a0aeac; margin-top: 5px; text-align: center; }
 .oa-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
 .oa-p { display: flex; gap: 8px; padding: 8px 10px; background: #ffffff06; border: 1px solid #ffffff12; border-radius: 8px; }
-.oa-p.turn { border-color: #b39bff; background: #b39bff10; }
+.oa-p.turn { border-color: #9bcac3; background: #9bcac310; }
 .oa-p.dead { opacity: 0.5; }
 .oa-body { flex: 1; min-width: 0; }
 .oa-line1 { display: flex; align-items: center; gap: 8px; }
-.oa-name { font-size: 13px; color: #ece7fb; font-weight: 600; }
-.oa-turn { font-size: 11px; color: #b39bff; }
+.oa-name { font-size: 13px; color: #edf1f0; font-weight: 600; }
+.oa-turn { font-size: 11px; color: #9bcac3; }
 .oa-dead { color: #ff6b6b; font-size: 11px; }
 .oa-stats { font-size: 12px; color: #b9c6e6; margin: 3px 0; }
 .oa-hand { display: flex; flex-wrap: wrap; gap: 4px; }
-.oa-card { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 30px; background: #2a1a4a; border: 1px solid #b39bff55; border-radius: 4px; color: #ece7fb; font-weight: 700; font-size: 12px; }
-.oa-none { color: #6b5f92; font-size: 12px; }
+.oa-card { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 30px; background: #2c3234; border: 1px solid #9bcac355; border-radius: 4px; color: #edf1f0; font-weight: 700; font-size: 12px; }
+.oa-none { color: #6d7879; font-size: 12px; }
 .oa-tower { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.oa-tower-item { font-size: 11px; color: #e0d7ff; background: #ffffff08; border-radius: 6px; padding: 2px 8px; }
+.oa-tower-item { font-size: 11px; color: #dbe6e7; background: #ffffff08; border-radius: 6px; padding: 2px 8px; }
 .oa-sub { font-size: 12px; color: #b9c6e6; margin-bottom: 8px; }
 .oa-list { display: flex; flex-direction: column; gap: 4px; }
-.oa-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #cfc4ea; padding: 5px 8px; background: #ffffff05; border-radius: 6px; }
-.oa-json { max-height: 260px; overflow: auto; font-size: 11px; color: #b9c6e6; background: #120a22; border-radius: 6px; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+.oa-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #cad5d6; padding: 5px 8px; background: #ffffff05; border-radius: 6px; }
 @media (max-width: 480px) {
   .oa-players { grid-template-columns: 1fr; }
 }
 .oa-summary { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-.oa-srow { display: flex; gap: 8px; font-size: 12.5px; color: #cfc4ea; }
-.oa-sk { color: #b3a6d6; min-width: 72px; }
-.oa-sv { color: #e6e6ff; flex: 1; word-break: break-word; }
+.oa-srow { display: flex; gap: 8px; font-size: 12.5px; color: #cad5d6; }
+.oa-sk { color: #aeb9ba; min-width: 72px; }
+.oa-sv { color: #e9f4f5; flex: 1; word-break: break-word; }
 .oa-p2 { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
 .oa-p2-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.oa-label2 { margin-left: auto; font-size: 12px; color: #b3a6d6; }
-.oa-fields { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: #e0d7ff; }
-.oa-f b { color: #b3a6d6; font-weight: 500; }
+.oa-label2 { margin-left: auto; font-size: 12px; color: #aeb9ba; }
+.oa-fields { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: #dbe6e7; }
+.oa-f b { color: #aeb9ba; font-weight: 500; }
 </style>

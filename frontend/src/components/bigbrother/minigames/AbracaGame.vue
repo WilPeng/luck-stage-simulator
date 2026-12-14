@@ -2,7 +2,7 @@
   <div class="minigame abraca">
     <!-- 结算 / 结束 -->
     <div v-if="finished" class="ab-finished">
-      <div class="ab-finish-icon">🏆</div>
+      <div class="ab-finish-icon"><BBIcon name="trophy" /></div>
       <h2>比赛结束！</h2>
       <div v-if="winner" class="ab-winner">{{ winnerName }} 获胜！</div>
       <div class="ab-final-list">
@@ -14,7 +14,7 @@
 
     <!-- 等待开始 -->
     <div v-else-if="!gameStarted" class="ab-waiting">
-      <div class="ab-finish-icon">🎩</div>
+      <div class="ab-finish-icon"><BBIcon name="game" /></div>
       <h2>出包魔法师</h2>
       <p>猜测自己持有的法术编号并施放，连锁自增，先达到 {{ target || 8 }} 分者获胜！</p>
       <div v-if="countdown > 0" class="ab-countdown"><CountdownDisplay :value="countdown" /></div>
@@ -28,7 +28,7 @@
         <span class="ab-turn">
           {{ state.phase === 'roundEnd' ? '轮次结算' : state.phase === 'gameOver' ? '比赛结束' : `行动中：${turnPlayerName}` }}
         </span>
-        <span v-if="state.phase === 'playing' && turnRemain >= 0" class="ab-timer" :class="{ urgent: turnRemain <= 5 }">⏱ {{ turnRemain }}s</span>
+        <span v-if="state.phase === 'playing' && turnRemain >= 0" class="ab-timer" :class="{ urgent: turnRemain <= 5 }"><BBIcon name="clock" /> {{ turnRemain }}s</span>
         <span class="ab-net" :class="{ on: connected }">{{ connected ? '已连接' : '连接中' }}</span>
       </div>
 
@@ -61,10 +61,10 @@
                 <span class="ab-p-seat">#{{ p.seat + 1 }}</span>
               </div>
               <div class="ab-p-stats">
-                <span class="ab-hp">❤ {{ p.hp }}</span>
-                <span>🎴 {{ p.handCount }}</span>
+                <span class="ab-hp"><BBIcon name="heart" /> {{ p.hp }}</span>
+                <span><BBIcon name="cards" /> {{ p.handCount }}</span>
                 <span v-if="p.owlsCount">🦉 {{ p.owlsCount }}</span>
-                <span>⭐ {{ p.scoreTotal }}</span>
+                <span><BBIcon name="star" /> {{ p.scoreTotal }}</span>
               </div>
               <!-- 自己的手牌为 ? ；其他玩家的正常魔法石编号可见 -->
               <div class="ab-p-hand">
@@ -83,7 +83,7 @@
 
           <!-- 中央魔法塔 -->
           <div class="ab-tower">
-            <div class="ab-section-title">🏛 中央魔法塔</div>
+            <div class="ab-section-title">中央魔法塔</div>
             <div class="ab-tower-grid">
               <div v-for="s in state.spells" :key="s.id" class="ab-spell" :class="{ disabled: s.remaining <= 0 }">
                 <div class="ab-spell-top">
@@ -105,18 +105,18 @@
 
           <!-- 个人区 -->
           <div class="ab-self">
-            <div class="ab-section-title">🎴 我的魔法石（背面）</div>
+            <div class="ab-section-title"><BBIcon name="cards" /> 我的魔法石（背面）</div>
             <div class="ab-my-hand">
               <span v-for="i in (state.me?.handCount || 0)" :key="i" class="ab-stone back">?</span>
               <span v-if="!state.me?.handCount" class="ab-dim">无石</span>
             </div>
             <div class="ab-my-meta">
-              <span>❤ 生命 {{ state.me?.hp }}</span>
+              <span><BBIcon name="heart" /> 生命 {{ state.me?.hp }}</span>
               <span>🦉 猫头鹰 {{ owlCount }}</span>
-              <span>⭐ 累计 {{ state.me?.scoreTotal }}</span>
+              <span><BBIcon name="star" /> 累计 {{ state.me?.scoreTotal }}</span>
             </div>
             <div v-if="owlCount" class="ab-my-owls">
-              <span class="ab-owl-title">🦉 秘密石（仅你可见）：</span>
+              <span class="ab-owl-title">秘密石（仅你可见）：</span>
               <span v-for="(s, i) in owlStones" :key="i" class="ab-owl-stone" :class="'s' + s" :title="spellTitle(s)">
                 {{ spellIcon(s) }} {{ s }}
               </span>
@@ -135,7 +135,7 @@
                   @click="askCast(s)"
                 >{{ s.icon }} {{ s.id }}号</button>
               </div>
-              <button v-if="state.me.canStop" class="ab-stop-btn" @click="doStop">🛑 结束施法</button>
+              <button v-if="state.me.canStop" class="ab-stop-btn" @click="doStop"><BBIcon name="stop" /> 结束施法</button>
             </div>
             <div v-else class="ab-actions waiting">
               <span v-if="state.phase === 'playing'">等待 {{ turnPlayerName }} 行动…</span>
@@ -146,7 +146,7 @@
 
         <!-- 事件记录 -->
         <div class="ab-log">
-          <div class="ab-section-title">📜 事件记录</div>
+          <div class="ab-section-title"><BBIcon name="list" /> 事件记录</div>
           <div class="ab-log-list">
             <div v-for="(t, i) in (state.log || []).slice(-12).reverse()" :key="i" class="ab-log-item">{{ t }}</div>
           </div>
@@ -239,31 +239,31 @@ onUnmounted(() => disconnect())
 </script>
 
 <style scoped>
-.abraca { width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(8px, 2vw, 16px); color: #ece7fb; box-sizing: border-box; }
+.abraca { width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(8px, 2vw, 16px); color: #edf1f0; box-sizing: border-box; }
 .ab-waiting, .ab-finished { text-align: center; padding: 40px 16px; }
 .ab-finish-icon { font-size: 60px; }
-.ab-countdown { font-size: 72px; font-weight: 800; color: #b39bff; margin: 16px 0; animation: pulse 0.5s infinite; }
+.ab-countdown { font-size: 72px; font-weight: 800; color: #9bcac3; margin: 16px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .ab-wait-text { color: #6b5f92; }
-.ab-winner { font-size: 26px; font-weight: 800; color: #e6c988; margin: 10px 0; }
+.ab-winner { font-size: 26px; font-weight: 800; color: #d8c59d; margin: 10px 0; }
 .ab-final-list { max-width: 360px; margin: 16px auto; }
 .ab-final-row { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #ffffff14; }
-.ab-final-row.me { color: #b39bff; }
+.ab-final-row.me { color: #9bcac3; }
 
-.ab-topbar { display: flex; align-items: center; gap: 16px; padding: 10px 14px; background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
-.ab-round { color: #b39bff; font-weight: 700; }
+.ab-topbar { display: flex; align-items: center; gap: 16px; padding: 10px 14px; background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+.ab-round { color: #9bcac3; font-weight: 700; }
 .ab-turn { flex: 1; }
-.ab-timer { font-weight: 700; color: #b39bff; }
+.ab-timer { font-weight: 700; color: #9bcac3; }
 .ab-timer.urgent { color: #ff4444; }
-.ab-net { font-size: 12px; color: #8f83b8; }
-.ab-net.on { color: #b39bff; }
+.ab-net { font-size: 12px; color: #a0aeac; }
+.ab-net.on { color: #9bcac3; }
 
-.ab-roundend { background: #1e1436; border: 1px solid #b39bff33; border-radius: 12px; padding: 18px; }
-.ab-roundend h3 { margin: 0 0 14px; color: #b39bff; }
+.ab-roundend { background: #1e1436; border: 1px solid #9bcac333; border-radius: 12px; padding: 18px; }
+.ab-roundend h3 { margin: 0 0 14px; color: #9bcac3; }
 .ab-result-table { display: flex; flex-direction: column; }
 .ab-result-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 8px; padding: 8px 6px; border-bottom: 1px solid #ffffff12; font-size: 14px; }
 .ab-result-row.head { color: #b3a6d6; font-size: 12px; }
-.ab-result-row.me { color: #b39bff; }
+.ab-result-row.me { color: #9bcac3; }
 .ab-result-row.out { opacity: 0.55; }
 .ab-result-row em { font-style: normal; color: #ff6b6b; font-size: 11px; margin-left: 6px; }
 .ab-next-hint { color: #b3a6d6; font-size: 13px; margin: 12px 0 0; }
@@ -280,17 +280,17 @@ onUnmounted(() => disconnect())
 .ab-opponents { grid-area: opp; }
 .ab-tower { grid-area: tower; }
 .ab-self { grid-area: self; }
-.ab-section-title { font-size: 14px; font-weight: 700; color: #b39bff; margin-bottom: 8px; }
+.ab-section-title { font-size: 14px; font-weight: 700; color: #9bcac3; margin-bottom: 8px; }
 
 .ab-opponents { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .ab-player { flex: 1 1 180px; min-width: 160px; max-width: 240px; }
-.ab-player { background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; padding: 10px; position: relative; }
-.ab-player.turn { border-color: #00c8ff; box-shadow: 0 0 0 1px #00c8ff55; }
-.ab-player.me { border-color: #b39bff66; }
+.ab-player { background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; padding: 10px; position: relative; }
+.ab-player.turn { border-color: #00c8ff; }
+.ab-player.me { border-color: #9bcac366; }
 .ab-player.out { opacity: 0.5; }
 .ab-p-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
 .ab-p-seat { color: #b3a6d6; font-size: 12px; }
-.ab-p-me-tag { font-size: 11px; color: #b39bff; border: 1px solid #b39bff66; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+.ab-p-me-tag { font-size: 11px; color: #9bcac3; border: 1px solid #9bcac366; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
 .ab-stone.back { background: #2a2a55; color: #b9b9e0; }
 .ab-p-stats { display: flex; gap: 10px; font-size: 12px; color: #cfc4ea; margin: 6px 0; }
 .ab-hp { color: #ff6b6b; }
@@ -299,18 +299,18 @@ onUnmounted(() => disconnect())
 
 .ab-stone { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; font-weight: 700; font-size: 13px; background: #2a2a55; color: #fff; border: 1px solid #ffffff22; }
 .ab-stone.small { width: 22px; height: 22px; font-size: 12px; }
-.ab-stone.back { background: linear-gradient(135deg, #3a2a55, #1a1030); color: #9a8ab5; }
+.ab-stone.back { background: #3a2a55; color: #9a8ab5; }
 .ab-stone.s1 { background: #c0392b; } .ab-stone.s2 { background: #8e44ad; } .ab-stone.s3 { background: #2980b9; } .ab-stone.s4 { background: #d35400; }
 .ab-stone.s5 { background: #f1c40f; color: #222; } .ab-stone.s6 { background: #16a085; } .ab-stone.s7 { background: #e67e22; } .ab-stone.s8 { background: #27ae60; }
 
-.ab-tower { background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
+.ab-tower { background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
 .ab-tower-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .ab-spell { background: #1e1436; border: 1px solid #ffffff14; border-radius: 8px; padding: 8px; }
 .ab-spell.disabled { opacity: 0.45; }
 .ab-spell-desc { font-size: 11px; color: #b3a6d6; line-height: 1.4; margin: 2px 0 4px; }
 .ab-spell-top { display: flex; justify-content: space-between; align-items: center; }
 .ab-spell-icon { font-size: 20px; }
-.ab-spell-id { color: #b39bff; font-weight: 800; }
+.ab-spell-id { color: #9bcac3; font-weight: 800; }
 .ab-spell-name { font-size: 13px; font-weight: 600; margin: 2px 0; }
 .ab-spell-stock { font-size: 11px; color: #b3a6d6; }
 .ab-spell-last { font-size: 11px; color: #cfc4ea; margin-top: 2px; }
@@ -319,36 +319,36 @@ onUnmounted(() => disconnect())
 .ab-recent-item { display: inline-block; margin-right: 10px; }
 .ab-dim { color: #6b5f92; }
 
-.ab-self { background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
+.ab-self { background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
 .ab-my-hand { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .ab-my-hand .ab-stone.back { width: 34px; height: 46px; font-size: 18px; }
 .ab-my-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #cfc4ea; margin-bottom: 10px; }
 .ab-my-owls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
 .ab-owl-title { font-size: 12px; color: #d8b25a; }
-.ab-owl-stone { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; border: 1px solid #e6c98855; background: #3a2a55; }
+.ab-owl-stone { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; border: 1px solid #d8c59d55; background: #3a2a55; }
 .ab-owl-stone.s1 { background: #c0392b; } .ab-owl-stone.s2 { background: #8e44ad; } .ab-owl-stone.s3 { background: #2980b9; } .ab-owl-stone.s4 { background: #d35400; }
 .ab-owl-stone.s5 { background: #f1c40f; color: #222; } .ab-owl-stone.s6 { background: #16a085; } .ab-owl-stone.s7 { background: #e67e22; } .ab-owl-stone.s8 { background: #27ae60; }
 .ab-actions { border-top: 1px solid #ffffff14; padding-top: 12px; }
-.ab-turn-hint { color: #b39bff; font-size: 13px; margin-bottom: 8px; }
+.ab-turn-hint { color: #9bcac3; font-size: 13px; margin-bottom: 8px; }
 .ab-cast-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-.ab-cast-btn { padding: 10px; border: 2px solid #b39bff33; border-radius: 8px; background: #17112a44; color: #ece7fb; cursor: pointer; font-size: 14px; }
-.ab-cast-btn:hover:not(.disabled) { border-color: #b39bff; }
+.ab-cast-btn { padding: 10px; border: 2px solid #9bcac333; border-radius: 8px; background: #17112a44; color: #edf1f0; cursor: pointer; font-size: 14px; }
+.ab-cast-btn:hover:not(.disabled) { border-color: #9bcac3; }
 .ab-cast-btn.disabled { opacity: 0.35; cursor: not-allowed; }
-.ab-stop-btn { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #e6c98866; border-radius: 8px; background: #e6c98822; color: #e6c988; cursor: pointer; font-weight: 600; }
+.ab-stop-btn { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #d8c59d66; border-radius: 8px; background: #d8c59d22; color: #d8c59d; cursor: pointer; font-weight: 600; }
 .ab-actions.waiting { color: #b3a6d6; font-size: 13px; }
 
-.ab-log { margin-top: 12px; background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
+.ab-log { margin-top: 12px; background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; padding: 12px; }
 .ab-log-list { max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #cfc4ea; }
 .ab-log-item { padding: 2px 0; border-bottom: 1px dashed #ffffff0e; }
 
 .ab-confirm-overlay { position: fixed; inset: 0; background: #000000aa; display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.ab-confirm { background: #1e1436; border: 1px solid #b39bff55; border-radius: 12px; padding: 20px; width: 340px; max-width: 90vw; }
-.ab-confirm h3 { margin: 0 0 8px; color: #b39bff; }
+.ab-confirm { background: #1e1436; border: 1px solid #9bcac355; border-radius: 12px; padding: 20px; width: 340px; max-width: 90vw; }
+.ab-confirm h3 { margin: 0 0 8px; color: #9bcac3; }
 .ab-confirm p { font-size: 14px; color: #cfcfe6; margin: 4px 0; }
 .ab-warn { color: #ff8866 !important; font-size: 12px !important; }
 .ab-confirm-actions { display: flex; gap: 10px; margin-top: 14px; }
-.ab-btn { flex: 1; padding: 10px; border: 1px solid #b39bff44; border-radius: 8px; background: transparent; color: #b39bff; cursor: pointer; }
-.ab-btn.primary { background: #b39bff22; border-color: #b39bff; }
+.ab-btn { flex: 1; padding: 10px; border: 1px solid #9bcac344; border-radius: 8px; background: transparent; color: #9bcac3; cursor: pointer; }
+.ab-btn.primary { background: #9bcac322; border-color: #9bcac3; }
 
 /* 中等屏幕：保持 塔 + 个人 两列，个人列略窄 */
 @media (max-width: 1024px) {

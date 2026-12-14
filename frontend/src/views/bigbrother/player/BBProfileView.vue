@@ -9,7 +9,7 @@
     <div class="profile-card wb-panel">
       <label class="profile-avatar-wrap" title="点击更换头像">
         <BBAvatar :name="user?.name || '?'" :avatar="user?.avatar" size="lg" />
-        <div class="avatar-overlay">📷</div>
+        <div class="avatar-overlay"><BBIcon name="camera" /></div>
         <input type="file" accept="image/*" hidden @change="onAvatarFile" />
       </label>
       <div class="profile-info">
@@ -140,38 +140,38 @@ async function handleDeleteAvatar() {
 <style scoped>
 .bb-profile { max-width: 600px; margin: 0 auto; }
 .page-header { margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.profile-card { background: linear-gradient(135deg, #1b1130, #2a1a4a); border: 1px solid #b39bff22; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.profile-card { background: #1c2022; border: 1px solid #9bcac322; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 .profile-avatar-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
 .avatar-overlay { position: absolute; inset: 0; border-radius: 50%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-size: 20px; opacity: 0; transition: opacity 0.2s; }
 .profile-avatar-wrap:hover .avatar-overlay { opacity: 1; }
 .profile-name { font-size: 20px; font-weight: 600; color: #fff; }
-.profile-code { font-size: 13px; color: #8f83b8; margin-top: 4px; }
+.profile-code { font-size: 13px; color: #a0aeac; margin-top: 4px; }
 .profile-status { margin-top: 8px; }
 .avatar-actions { margin-top: 8px; display: flex; gap: 8px; }
-.bb-btn-xs { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s; }
-.bb-btn-xs:hover { background: #b39bff22; }
+.bb-btn-xs { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s; }
+.bb-btn-xs:hover { background: #9bcac322; }
 .bb-btn-danger-xs { border-color: #ff4444; color: #ff4444; }
 .bb-btn-danger-xs:hover { background: #ff444422; }
 .status-tag { padding: 2px 10px; border-radius: 10px; font-size: 12px; }
-.status-tag.active { background: #b39bff22; color: #b39bff; }
+.status-tag.active { background: #9bcac322; color: #9bcac3; }
 .status-tag.evicted { background: #ff444422; color: #ff4444; }
-.status-tag.jury { background: #e6c98822; color: #e6c988; }
-.status-tag.f2 { background: #a855f722; color: #c084fc; }
-.info-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; }
-.info-section h3 { margin: 0 0 16px; font-size: 16px; color: #ece7fb; }
+.status-tag.jury { background: #d8c59d22; color: #d8c59d; }
+.status-tag.f2 { background: #535c5e22; color: #8f9a9b; }
+.info-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; }
+.info-section h3 { margin: 0 0 16px; font-size: 16px; color: #edf1f0; }
 .info-grid { display: flex; flex-direction: column; gap: 12px; }
-.info-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #b39bff11; }
+.info-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #9bcac311; }
 .info-item:last-child { border-bottom: none; }
-.info-label { font-size: 14px; color: #8f83b8; }
-.info-value { font-size: 14px; color: #ece7fb; font-weight: 500; }
-.info-value code { background: #b39bff15; color: #b39bff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.info-label { font-size: 14px; color: #a0aeac; }
+.info-value { font-size: 14px; color: #edf1f0; font-weight: 500; }
+.info-value code { background: #9bcac315; color: #9bcac3; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
 .password-section { margin-top: 20px; }
 .pwd-form { display: flex; flex-direction: column; gap: 12px; }
 .pwd-row { display: flex; flex-direction: column; gap: 6px; }
-.pwd-row label { font-size: 13px; color: #8f83b8; }
-.bb-input { background: #0a0a24; border: 1px solid #b39bff33; color: #ece7fb; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; }
+.pwd-row label { font-size: 13px; color: #a0aeac; }
+.bb-input { background: #131516; border: 1px solid #9bcac333; color: #edf1f0; padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; }
 .bb-input:disabled { opacity: 0.6; }
-.bb-input:focus { border-color: #b39bff; }
+.bb-input:focus { border-color: #9bcac3; }
 .pwd-form .bb-btn-xs { align-self: flex-start; }
 </style>

@@ -14,11 +14,11 @@
     <div class="veto-workspace">
       <div class="veto-workspace-main">
         <div v-if="veto?.status === 'used'" class="result-banner used">
-          <span class="result-icon">✅</span>
+          <span class="result-icon"><BBIcon name="check" /></span>
           <span>否决权已使用，{{ veto.usedOnPlayerName }} 已从提名名单中移除</span>
         </div>
         <div v-if="veto?.status === 'skipped'" class="result-banner skipped">
-          <span class="result-icon">⏭️</span>
+          <span class="result-icon"><BBIcon name="skip" /></span>
           <span>否决权未被使用，最终提名名单已确认</span>
         </div>
         <section class="veto-task wb-panel" aria-label="当前仪式环节">
@@ -44,7 +44,7 @@
           </div>
         <div v-if="isVetoHolder && canOperate" class="action-section wb-panel">
           <div class="action-header">
-            <span class="action-icon">⚡</span>
+            <span class="action-icon"><BBIcon name="bolt" /></span>
             <div class="action-header-text">
               <div class="action-title">是否使用否决权</div>
               <div class="action-subtitle">你可以选择使用否决权拯救一名被提名者，或跳过不使用</div>
@@ -52,10 +52,10 @@
           </div>
           <div class="action-buttons">
             <button class="bb-btn bb-btn-use" @click="showUseModal = true">
-              ✅ 使用否决权
+               使用否决权
             </button>
             <button class="bb-btn bb-btn-skip" @click="showSkipModal = true">
-              ⏭️ 不使用否决权
+              <BBIcon name="skip" /> 不使用否决权
             </button>
           </div>
         </div>
@@ -94,7 +94,7 @@
       </div>
       <aside class="veto-workspace-aside" aria-label="房客名单与仪式记录">
         <div v-if="veto" class="veto-card" :class="{ 'no-winner': !veto.winnerId }">
-          <div class="veto-icon">🛡️</div>
+          <div class="veto-icon"><BBIcon name="shield" /></div>
           <div class="veto-info">
             <div class="veto-label">否决权持有者</div>
             <div class="veto-winner">{{ veto.winnerName || '暂无' }}</div>
@@ -109,7 +109,7 @@
           <p>暂无否决权记录</p>
         </div>
         <div v-if="nomination" class="nomination-panel wb-panel">
-          <div class="nom-title">🎯 当前提名</div>
+          <div class="nom-title"><BBIcon name="target" /> 当前提名</div>
           <div class="nom-names">
             <span v-for="(name, i) in nomination.nomineeNames" :key="i" class="nom-tag">{{ name }}</span>
             <span v-if="!nomination.nomineeNames?.length" class="nom-empty">暂无提名</span>
@@ -117,7 +117,7 @@
         </div>
         <details v-if="veto && isVetoHolder && !isFuture && veto.ceremony?.started" class="veto-archive wb-panel" :open="!veto.ceremony?.closingSpoken">
           <summary>客厅发言记录</summary>
-          <CeremonyChat room-id="living_room" title="💬 POV 仪式记录（客厅）" empty-text="暂无发言" />
+          <CeremonyChat room-id="living_room" title="POV 仪式记录（客厅）" empty-text="暂无发言" />
         </details>
       </aside>
     </div>
@@ -357,45 +357,45 @@ onUnmounted(() => {
 <style scoped>
 .bb-veto-player { max-width: 600px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.history-tag { background: #88888822; color: #a99bd0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
-.future-tag { background: #44444422; color: #6b5f92; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.history-tag { background: #88888822; color: #a4afb0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
+.future-tag { background: #44444422; color: #6d7879; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
 
 .veto-card {
-  background: linear-gradient(135deg, #1b1130, #2a1a4a);
-  border: 1px solid #e6c988; border-radius: 12px;
+  background: #1c2022;
+  border: 1px solid #d8c59d; border-radius: 12px;
   padding: 24px; display: flex; align-items: center; gap: 20px;
   margin-bottom: 16px;
 }
-.veto-card.no-winner { border-color: #4a3d6e; }
-.veto-card.empty { border-color: #3a2f5c; }
-.veto-card.empty p { text-align: center; color: #6b5f92; width: 100%; margin: 0; }
+.veto-card.no-winner { border-color: #4a5556; }
+.veto-card.empty { border-color: #2e3031; }
+.veto-card.empty p { text-align: center; color: #6d7879; width: 100%; margin: 0; }
 .veto-icon { font-size: 48px; }
-.veto-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; }
-.veto-winner { font-size: 20px; font-weight: 700; color: #e6c988; }
-.veto-status { font-size: 13px; color: #a99bd0; margin-top: 4px; }
-.veto-saved { margin-top: 8px; font-size: 14px; color: #a99bd0; }
-.highlight { color: #b39bff; font-weight: 600; }
-.veto-removed { display: block; font-size: 12px; color: #b39bff; margin-top: 4px; }
+.veto-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
+.veto-winner { font-size: 20px; font-weight: 700; color: #d8c59d; }
+.veto-status { font-size: 13px; color: #a4afb0; margin-top: 4px; }
+.veto-saved { margin-top: 8px; font-size: 14px; color: #a4afb0; }
+.highlight { color: #9bcac3; font-weight: 600; }
+.veto-removed { display: block; font-size: 12px; color: #9bcac3; margin-top: 4px; }
 
 /* 提名信息 */
 .nomination-panel {
-  background: #1b1130; border: 1px solid #ff444433; border-radius: 10px;
+  background: #1c2022; border: 1px solid #ff444433; border-radius: 10px;
   padding: 16px 20px; margin-bottom: 16px;
 }
-.nom-title { font-size: 14px; font-weight: 600; color: #ece7fb; margin-bottom: 10px; }
+.nom-title { font-size: 14px; font-weight: 600; color: #edf1f0; margin-bottom: 10px; }
 .nom-names { display: flex; flex-wrap: wrap; gap: 8px; }
 .nom-tag {
   padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
   background: #ff444415; color: #ff4444; border: 1px solid #ff444433;
 }
-.nom-empty { font-size: 13px; color: #5c5182; }
+.nom-empty { font-size: 13px; color: #50595b; }
 
 /* 操作区 */
 .action-section {
-  background: linear-gradient(135deg, #1a1a0f, #221540);
-  border: 1px solid #e6c98844; border-radius: 12px;
+  background: #1a1a0f;
+  border: 1px solid #d8c59d44; border-radius: 12px;
   padding: 20px; margin-bottom: 16px;
 }
 .action-header {
@@ -403,8 +403,8 @@ onUnmounted(() => {
 }
 .action-icon { font-size: 24px; }
 .action-header-text { flex: 1; }
-.action-title { font-size: 15px; font-weight: 600; color: #ece7fb; }
-.action-subtitle { font-size: 12px; color: #8f83b8; margin-top: 4px; }
+.action-title { font-size: 15px; font-weight: 600; color: #edf1f0; }
+.action-subtitle { font-size: 12px; color: #a0aeac; margin-top: 4px; }
 .action-buttons { display: flex; gap: 12px; }
 
 /* 结果提示 */
@@ -413,36 +413,36 @@ onUnmounted(() => {
   padding: 12px 18px; border-radius: 10px;
   font-size: 14px; margin-bottom: 16px;
 }
-.result-banner.used { background: #b39bff10; border: 1px solid #b39bff44; color: #b39bff; }
-.result-banner.skipped { background: #e6c98810; border: 1px solid #e6c98844; color: #e6c988; }
+.result-banner.used { background: #9bcac310; border: 1px solid #9bcac344; color: #9bcac3; }
+.result-banner.skipped { background: #d8c59d10; border: 1px solid #d8c59d44; color: #d8c59d; }
 .result-icon { font-size: 18px; }
 
 /* 按钮 */
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px;
   transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
 }
-.bb-btn:hover:not(:disabled) { background: #b39bff22; }
+.bb-btn:hover:not(:disabled) { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
-.bb-btn-use { border-color: #b39bff44; color: #b39bff; }
-.bb-btn-use:hover { background: #b39bff22; }
-.bb-btn-skip { border-color: #e6c98844; color: #e6c988; }
-.bb-btn-skip:hover { background: #e6c98815; }
-.bb-btn-warning { border-color: #e6c98844; color: #e6c988; }
-.bb-btn-warning:hover { background: #e6c98815; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
+.bb-btn-use { border-color: #9bcac344; color: #9bcac3; }
+.bb-btn-use:hover { background: #9bcac322; }
+.bb-btn-skip { border-color: #d8c59d44; color: #d8c59d; }
+.bb-btn-skip:hover { background: #d8c59d15; }
+.bb-btn-warning { border-color: #d8c59d44; color: #d8c59d; }
+.bb-btn-warning:hover { background: #d8c59d15; }
 
 /* 弹窗 */
 .bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; width: 400px; max-width: 90vw; }
+.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; width: 400px; max-width: 90vw; }
 .skip-modal { width: 440px; max-width: 92vw; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
-.use-hint { color: #a99bd0; font-size: 14px; margin-bottom: 16px; }
-.skip-confirm-text { font-size: 14px; color: #e6c988; padding: 12px; background: #e6c98808; border: 1px solid #e6c98822; border-radius: 6px; }
+.use-hint { color: #a4afb0; font-size: 14px; margin-bottom: 16px; }
+.skip-confirm-text { font-size: 14px; color: #d8c59d; padding: 12px; background: #d8c59d08; border: 1px solid #d8c59d22; border-radius: 6px; }
 .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
 
 /* 被提名者选择 */
@@ -452,26 +452,26 @@ onUnmounted(() => {
   padding: 12px 16px; border: 1px solid #ffffff10; border-radius: 8px;
   cursor: pointer; transition: all 0.2s;
 }
-.nominee-option:hover { background: #ffffff08; border-color: #b39bff33; }
-.nominee-option.selected { background: #b39bff15; border-color: #b39bff; }
-.nominee-radio { accent-color: #b39bff; }
-.nominee-name { font-size: 14px; color: #ece7fb; font-weight: 500; }
-.no-nominees { text-align: center; color: #6b5f92; font-size: 13px; padding: 16px; }
-.draft-panel { background: #1b1130; border: 1px solid #4488ff44; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.nominee-option:hover { background: #ffffff08; border-color: #9bcac333; }
+.nominee-option.selected { background: #9bcac315; border-color: #9bcac3; }
+.nominee-radio { accent-color: #9bcac3; }
+.nominee-name { font-size: 14px; color: #edf1f0; font-weight: 500; }
+.no-nominees { text-align: center; color: #6d7879; font-size: 13px; padding: 16px; }
+.draft-panel { background: #1c2022; border: 1px solid #4488ff44; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
 .draft-field { margin-bottom: 12px; }
 .draft-field label { display: block; font-size: 13px; color: #7fb0ff; margin-bottom: 6px; }
-.draft-hint { color: #8f83b8; font-size: 12px; margin-left: 6px; }
-.draft-textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #0a0a24; border: 1px solid #4488ff44; border-radius: 8px; color: #ece7fb; font-size: 14px; line-height: 1.5; outline: none; resize: vertical; font-family: inherit; }
+.draft-hint { color: #a0aeac; font-size: 12px; margin-left: 6px; }
+.draft-textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #131516; border: 1px solid #4488ff44; border-radius: 8px; color: #edf1f0; font-size: 14px; line-height: 1.5; outline: none; resize: vertical; font-family: inherit; }
 .draft-actions { display: flex; align-items: center; gap: 12px; }
 .draft-saved-tip { color: #6ee7a8; font-size: 13px; }
-.ceremony-panel { background: #1b1130; border: 1px solid #e6c98844; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-.cer-title { font-size: 15px; font-weight: 700; color: #e6c988; margin-bottom: 10px; }
+.ceremony-panel { background: #1c2022; border: 1px solid #d8c59d44; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.cer-title { font-size: 15px; font-weight: 700; color: #d8c59d; margin-bottom: 10px; }
 .cer-msgs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.cer-msg { background: #211640; border-radius: 8px; padding: 8px 12px; font-size: 14px; color: #ddd; border-left: 3px solid #e6c98866; }
-.cer-sender { color: #e6c988; font-weight: 600; margin-right: 6px; }
-.cer-empty { color: #6b5f92; font-size: 13px; }
+.cer-msg { background: #1e2021; border-radius: 8px; padding: 8px 12px; font-size: 14px; color: #ddd; border-left: 3px solid #d8c59d66; }
+.cer-sender { color: #d8c59d; font-weight: 600; margin-right: 6px; }
+.cer-empty { color: #6d7879; font-size: 13px; }
 .cer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.cer-actions .bb-input { flex: 1; min-width: 180px; background: #0a0a24; border: 1px solid #e6c98844; color: #ece7fb; padding: 8px 12px; border-radius: 6px; outline: none; }
-.cer-done { color: #b39bff; font-size: 13px; }
-.cer-waiting { color: #b3a6d6; font-size: 14px; padding: 8px 0; }
+.cer-actions .bb-input { flex: 1; min-width: 180px; background: #131516; border: 1px solid #d8c59d44; color: #edf1f0; padding: 8px 12px; border-radius: 6px; outline: none; }
+.cer-done { color: #9bcac3; font-size: 13px; }
+.cer-waiting { color: #aeb9ba; font-size: 14px; padding: 8px 0; }
 </style>

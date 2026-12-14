@@ -192,14 +192,14 @@ onUnmounted(() => { clearInterval(timer); request++ })
 </script>
 
 <style scoped>
-.challenge-page { display:grid; gap:14px; max-width:950px; margin:0 auto; color:#f0eafa }
+.challenge-page { display:grid; gap:14px; max-width:950px; margin:0 auto; color:#ecf7f8 }
 header,.actions,form { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
 form,.actions { justify-content:flex-start }
 h1,h2,p { margin:0 }
 h1 {font-size:24px} h2 {font-size:19px}
-p { color:#d9cce9; line-height:1.6 }
-article { display:grid; gap:10px; padding:15px; background:#211833; border:1px solid #6b5883; border-radius:12px }
-button,select { padding:8px 12px; color:#f2ebff; background:#382b50; border:1px solid #a08aba; border-radius:7px }
+p { color:#d1dcdd; line-height:1.6 }
+article { display:grid; gap:10px; padding:15px; background:#1c1e1f; border:1px solid #565f61; border-radius:12px }
+button,select { padding:8px 12px; color:#ecf7f8; background:#2c2e2f; border:1px solid #95a0a1; border-radius:7px }
 button { width:fit-content; cursor:pointer } button:disabled { opacity:.5; cursor:default }
 select { margin-left:5px } .error { color:#ffb9bc } .result { color:#f2d594 }
 </style>

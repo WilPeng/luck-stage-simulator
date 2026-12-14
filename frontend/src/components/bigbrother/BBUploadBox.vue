@@ -7,7 +7,7 @@
     @drop.prevent="onDrop"
   >
     <input type="file" :accept="accept" hidden :disabled="busy" @change="onChange" />
-    <span class="ub-icon">{{ busy ? '⏳' : icon }}</span>
+    <span class="ub-icon"><BBIcon :name="busy ? 'clock' : icon" /></span>
     <span class="ub-label">{{ busy ? busyText : label }}</span>
     <span v-if="hint && !busy" class="ub-hint">{{ hint }}</span>
   </label>
@@ -61,17 +61,17 @@ function onDrop(e: DragEvent) {
   justify-content: center;
   gap: 6px;
   padding: 22px 16px;
-  border: 2px dashed #b39bff55;
+  border: 2px dashed #9bcac355;
   border-radius: 12px;
-  background: #17112a;
-  color: #e0d7ff;
+  background: #17191a;
+  color: #dbe6e7;
   cursor: pointer;
   transition: all 0.2s;
   text-align: center;
 }
-.bb-upload-box:hover, .bb-upload-box.dragging { border-color: #b39bff; background: #b39bff10; }
+.bb-upload-box:hover, .bb-upload-box.dragging { border-color: #9bcac3; background: #9bcac310; }
 .bb-upload-box.busy { opacity: 0.7; cursor: progress; }
 .ub-icon { font-size: 28px; }
-.ub-label { font-size: 14px; font-weight: 600; color: #b39bff; }
-.ub-hint { font-size: 12px; color: #b3a6d6; }
+.ub-label { font-size: 14px; font-weight: 600; color: #9bcac3; }
+.ub-hint { font-size: 12px; color: #aeb9ba; }
 </style>

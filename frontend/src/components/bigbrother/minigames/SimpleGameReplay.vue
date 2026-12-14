@@ -94,7 +94,7 @@
         <div v-if="selectedBoard" class="sgr-board-card">
           <div class="sgr-board-title">
             {{ selectedBoard.playerName }} · {{ selectedBoard.path?.length ? '第 '+moveStep+' 步' : '结束盘面' }}
-            <span class="sgr-board-meta">{{ selectedBoard.solved ? '✅ 已完成' : '未完成' }} · {{ selectedBoard.moves }} 步</span>
+            <span class="sgr-board-meta">{{ selectedBoard.solved ? '已完成' : '未完成' }} · {{ selectedBoard.moves }} 步</span>
           </div>
           <input v-if="selectedBoard.path?.length" v-model.number="moveStep" type="range" aria-label="查看移动步数" min="0" :max="selectedBoard.path.length">
           <div class="sgr-board">
@@ -169,7 +169,7 @@ function cellClass(cell: any) {
 </script>
 
 <style scoped>
-.arena { background: linear-gradient(145deg, #182849, #11182b); padding: 20px; }
+.arena { background: #182849; padding: 20px; }
 .arena-note { color: #aebedc; font-size: 13px; line-height: 1.6; }
 .arena-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .arena-tabs button { color: #dce8ff; background: #ffffff0b; border: 1px solid #ffffff24; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
@@ -178,26 +178,25 @@ function cellClass(cell: any) {
 .spot-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
 .spot-grid div { aspect-ratio: 1; border: 1px solid #ffffff33; }
 .spot-grid div.mark { outline: 2px solid white; outline-offset: -3px; }
-.spot-grid div.answer { box-shadow: inset 0 0 0 3px #f4ba35; }
 .dice-players { display: flex; flex-wrap: wrap; gap: 10px; }
 .dice-player { padding: 14px; border-radius: 10px; background: #ffffff0c; color: #e9efff; min-width: 130px; }
 .dice-faces, .sequence-cards { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 .dice-faces span, .sequence-cards span { display: grid; place-items: center; min-width: 38px; height: 38px; border-radius: 6px; background: #f5f1e7; color: #202744; font-size: 22px; font-weight: bold; }
 .sg-replay { display: flex; flex-direction: column; gap: 14px; }
-.sgr-rules { background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 8px; padding: 12px 14px; }
-.sgr-title { font-size: 15px; font-weight: 700; color: #ece7fb; }
+.sgr-rules { background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 8px; padding: 12px 14px; }
+.sgr-title { font-size: 15px; font-weight: 700; color: #edf1f0; }
 .sgr-desc { font-size: 13px; color: #b9c6e6; line-height: 1.6; margin-top: 4px; }
 .sgr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.sgr-tag { font-size: 12px; color: #c9a6ff; background: #b39bff18; border: 1px solid #b39bff33; border-radius: 6px; padding: 2px 8px; }
+.sgr-tag { font-size: 12px; color: #c9a6ff; background: #9bcac318; border: 1px solid #9bcac333; border-radius: 6px; padding: 2px 8px; }
 .sgr-section { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
-.sgr-section-title { font-size: 13px; color: #b39bff; font-weight: 700; margin-bottom: 10px; }
+.sgr-section-title { font-size: 13px; color: #9bcac3; font-weight: 700; margin-bottom: 10px; }
 .sgr-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .sgr-card { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 8px; padding: 9px 11px; }
 .sgr-card-head { display: flex; align-items: center; gap: 8px; }
 .sgr-rank { width: 16px; font-size: 12px; color: #7d6fa6; }
-.sgr-name { flex: 1; font-size: 14px; color: #ece7fb; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sgr-score { font-size: 15px; font-weight: 800; color: #e6c988; }
-.sgr-status { font-size: 11px; color: #8f83b8; }
+.sgr-name { flex: 1; font-size: 14px; color: #edf1f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sgr-score { font-size: 15px; font-weight: 800; color: #d8c59d; }
+.sgr-status { font-size: 11px; color: #a0aeac; }
 .sgr-status.ok { color: #7ee0a0; }
 .sgr-status.bad { color: #ff6b6b; }
 .sgr-details { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: #cfc4ea; }
@@ -212,16 +211,16 @@ function cellClass(cell: any) {
 .sgr-boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .sgr-board-card { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 8px; padding: 8px; }
 .sgr-board-title { font-size: 12px; color: #cfc4ea; font-weight: 600; margin-bottom: 6px; }
-.sgr-board-meta { font-size: 11px; color: #8f83b8; font-weight: 400; margin-left: 4px; }
+.sgr-board-meta { font-size: 11px; color: #a0aeac; font-weight: 400; margin-left: 4px; }
 .sgr-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-.sgr-board.solved .sgr-cell { border-color: #b39bff; }
+.sgr-board.solved .sgr-cell { border-color: #9bcac3; }
 .sgr-cell {
   aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
   background: #1c1533; border: 1px solid #ffffff14; border-radius: 4px;
   font-size: 11px; color: #e0d7ff; font-weight: 600;
 }
 .sgr-cell.blank { background: #0f0a1c; border-style: dashed; }
-.sgr-cell.correct { color: #c9a6ff; border-color: #b39bff44; }
+.sgr-cell.correct { color: #c9a6ff; border-color: #9bcac344; }
 @media (max-width: 640px) {
   .sgr-players { grid-template-columns: 1fr; }
 }

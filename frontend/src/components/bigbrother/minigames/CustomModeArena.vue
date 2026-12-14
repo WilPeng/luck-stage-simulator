@@ -5,9 +5,9 @@
       <span v-if="state.tiebreak" class="tb-tag">数字加时题</span>
       <span v-else-if="state.totalQuestions" class="q-progress">第 {{ questionNo }} / {{ state.totalQuestions }} 题</span>
       <span v-if="mode === 'race-score'" class="tb-tag">目标 {{ state.raceTarget }} 分</span>
-      <span v-if="mode === 'lives-build' && state.my" class="tb-tag">我的生命 {{ state.my.lives }} ❤️</span>
-      <span v-if="timerActive" class="arena-timer" :class="{ urgent: remain <= 5 }">⏱ {{ remain }}s</span>
-      <span v-if="revealActive" class="arena-timer reveal">⏳ {{ state.tiebreak ? '公示' : '下一题' }} {{ revealRemain }}s</span>
+      <span v-if="mode === 'lives-build' && state.my" class="tb-tag">我的生命 {{ state.my.lives }} <BBIcon name="heart" /></span>
+      <span v-if="timerActive" class="arena-timer" :class="{ urgent: remain <= 5 }"><BBIcon name="clock" /> {{ remain }}s</span>
+      <span v-if="revealActive" class="arena-timer reveal"><BBIcon name="clock" /> {{ state.tiebreak ? '公示' : '下一题' }} {{ revealRemain }}s</span>
     </div>
 
     <div class="players-strip">
@@ -27,11 +27,11 @@
     </div>
 
     <div v-if="mode === 'duel' && state.current && state.phase !== 'announcing'" class="duel-banner">
-      ⚔ {{ nameOf(state.current[0]) }} vs {{ nameOf(state.current[1]) }}
+      <BBIcon name="scales" /> {{ nameOf(state.current[0]) }} vs {{ nameOf(state.current[1]) }}
     </div>
 
     <div v-if="mode === 'duel' && state.phase === 'announcing' && state.current" class="duel-announce">
-      <div class="da-label">⚔ 本轮 PK 公示</div>
+      <div class="da-label"><BBIcon name="scales" /> 本轮 PK 公示</div>
       <div class="da-versus">
         {{ nameOf(state.current[0]) }}
         <span class="da-vs">VS</span>
@@ -98,7 +98,7 @@
     </div>
 
     <div v-if="state.finished" class="arena-finished">
-      🏆 {{ nameOf(state.winner) }} 获胜！
+      <BBIcon name="trophy" /> {{ nameOf(state.winner) }} 获胜！
     </div>
 
     <template v-else-if="state.phase === 'picking' && state.my && state.my.canPick">
@@ -378,73 +378,73 @@ function submitMatch() {
 <style scoped>
 .mode-arena { display: flex; flex-direction: column; gap: 12px; }
 .arena-header { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #a99bd0; }
-.mode-name { color: #b39bff; font-weight: 600; }
+.mode-name { color: #9bcac3; font-weight: 600; }
 .q-progress { color: #b3a6d6; }
-.tb-tag { background: #e6c98822; color: #e6c988; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
-.arena-timer { margin-left: auto; font-weight: 700; color: #b39bff; }
+.tb-tag { background: #d8c59d22; color: #d8c59d; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.arena-timer { margin-left: auto; font-weight: 700; color: #9bcac3; }
 .arena-timer.urgent { color: #ff4444; }
 .arena-timer.reveal { color: #7fd8ff; }
 .players-strip { display: flex; flex-wrap: wrap; gap: 8px; }
-.p-chip { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid #ffffff18; background: #1b1130; font-size: 13px; color: #ddd; }
-.p-chip.me { border-color: #b39bff66; }
-.p-chip.turn { border-color: #00c8ff; box-shadow: 0 0 0 1px #00c8ff55; }
+.p-chip { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid #ffffff18; background: #1c2022; font-size: 13px; color: #ddd; }
+.p-chip.me { border-color: #9bcac366; }
+.p-chip.turn { border-color: #00c8ff; }
 .p-chip.out { opacity: 0.45; text-decoration: line-through; }
-.p-score { color: #e6c988; font-size: 12px; }
+.p-score { color: #d8c59d; font-size: 12px; }
 .p-lives { font-size: 12px; letter-spacing: -1px; }
 .p-gain { color: #7ee0a0; font-size: 12px; font-weight: 700; }
-.p-dot { color: #b39bff; font-size: 11px; }
+.p-dot { color: #9bcac3; font-size: 11px; }
 .p-out { color: #ff4444; font-size: 11px; }
 .race-order { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
-.race-order-item { background: #ffffff0a; border: 1px solid #e6c98833; border-radius: 999px; padding: 2px 10px; font-size: 12px; color: #f0e2b6; }
+.race-order-item { background: #ffffff0a; border: 1px solid #d8c59d33; border-radius: 999px; padding: 2px 10px; font-size: 12px; color: #f0e2b6; }
 .race-order-empty { color: #b3a6d6; font-size: 12px; }
 .build-area { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; }
-.build-value { font-size: 54px; font-weight: 800; color: #b39bff; line-height: 1; text-shadow: 0 0 24px #b39bff55; }
+.build-value { font-size: 54px; font-weight: 800; color: #9bcac3; line-height: 1; }
 .build-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.build-btn { min-width: 74px; padding: 14px 18px; font-size: 20px; font-weight: 700; color: #e2d9ff; background: linear-gradient(160deg, #2e1e52, #1a1233); border: 2px solid #ffffff1c; border-radius: 12px; cursor: pointer; }
-.build-btn:hover { border-color: #b39bff; color: #b39bff; }
+.build-btn { min-width: 74px; padding: 14px 18px; font-size: 20px; font-weight: 700; color: #e2d9ff; background: #2e1e52; border: 2px solid #ffffff1c; border-radius: 12px; cursor: pointer; }
+.build-btn:hover { border-color: #9bcac3; color: #9bcac3; }
 .build-actions { display: flex; gap: 12px; width: 100%; justify-content: center; }
 .build-clear { padding: 12px 20px; border: 1px solid #ffffff22; border-radius: 8px; background: #ffffff08; color: #b3a6d6; font-size: 15px; cursor: pointer; }
-.build-hint { font-size: 12px; color: #8f83b8; text-align: center; margin: 0; }
+.build-hint { font-size: 12px; color: #a0aeac; text-align: center; margin: 0; }
 .action-msg { text-align: center; font-size: 14px; padding: 8px; border-radius: 8px; }
 .action-msg.correct { color: #7ee0a0; background: #7ee0a014; border: 1px solid #7ee0a033; }
 .action-msg.wrong { color: #ff8f8f; background: #ff444414; border: 1px solid #ff444433; }
 .duel-banner { text-align: center; font-size: 16px; color: #00c8ff; background: #00c8ff14; border: 1px solid #00c8ff33; border-radius: 8px; padding: 8px; }
 .duel-announce { text-align: center; padding: 18px; border: 1px solid #00c8ff55; background: #00c8ff12; border-radius: 12px; }
 .da-label { font-size: 13px; color: #7fd8ff; letter-spacing: 1px; }
-.da-versus { margin: 10px 0; font-size: 24px; font-weight: 800; color: #ece7fb; }
+.da-versus { margin: 10px 0; font-size: 24px; font-weight: 800; color: #edf1f0; }
 .da-vs { color: #00c8ff; font-size: 15px; margin: 0 10px; }
-.da-timer { font-size: 14px; color: #e6c988; }
-.round-result { text-align: center; font-size: 14px; color: #e6c988; background: #e6c98814; border: 1px solid #e6c98833; border-radius: 8px; padding: 8px; }
-.round-result strong { color: #b39bff; }
+.da-timer { font-size: 14px; color: #d8c59d; }
+.round-result { text-align: center; font-size: 14px; color: #d8c59d; background: #d8c59d14; border: 1px solid #d8c59d33; border-radius: 8px; padding: 8px; }
+.round-result strong { color: #9bcac3; }
 .lives-lost-list { display: flex; flex-direction: column; gap: 4px; }
 .lives-lost-row { color: #ffb4b4; }
 .tb-reveal { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.tb-reveal-title { color: #e6c988; font-weight: 700; }
+.tb-reveal-title { color: #d8c59d; font-weight: 700; }
 .tb-answer-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.tb-answer-item { background: #ffffff0a; border: 1px solid #b39bff33; border-radius: 999px; padding: 3px 12px; font-size: 13px; color: #dcd3f5; }
-.tb-answer-item strong { color: #b39bff; }
+.tb-answer-item { background: #ffffff0a; border: 1px solid #9bcac333; border-radius: 999px; padding: 3px 12px; font-size: 13px; color: #dcd3f5; }
+.tb-answer-item strong { color: #9bcac3; }
 .tb-target-line { margin-top: 4px; font-size: 15px; color: #7ee0a0; }
 .tb-target-line strong { color: #7ee0a0; }
-.arena-finished { text-align: center; font-size: 22px; font-weight: 700; color: #b39bff; padding: 24px 0; }
-.pick-hint { color: #ece7fb; font-size: 15px; }
-.pick-countdown { text-align: center; color: #e6c988; font-size: 13px; }
+.arena-finished { text-align: center; font-size: 22px; font-weight: 700; color: #9bcac3; padding: 24px 0; }
+.pick-hint { color: #edf1f0; font-size: 15px; }
+.pick-countdown { text-align: center; color: #d8c59d; font-size: 13px; }
 .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pick-btn { padding: 14px; border: 2px solid #ff444455; border-radius: 8px; background: #ff444411; color: #ff8888; font-size: 15px; cursor: pointer; }
 .pick-btn:hover { background: #ff444433; }
-.duel-pick-btn { display: flex; align-items: center; justify-content: center; gap: 6px; border-color: #b39bff55; background: #b39bff11; color: #e0d7ff; }
-.duel-pick-btn:hover { background: #b39bff22; }
-.duel-pick-btn.selected { border-color: #b39bff; background: #b39bff33; color: #fff; }
+.duel-pick-btn { display: flex; align-items: center; justify-content: center; gap: 6px; border-color: #9bcac355; background: #9bcac311; color: #e0d7ff; }
+.duel-pick-btn:hover { background: #9bcac322; }
+.duel-pick-btn.selected { border-color: #9bcac3; background: #9bcac333; color: #fff; }
 .pick-check { color: #7ee0a0; font-weight: 700; }
-.q-text { font-size: 20px; color: #ece7fb; line-height: 1.5; }
-.points-hint { font-size: 12px; color: #e6c988; }
+.q-text { font-size: 20px; color: #edf1f0; line-height: 1.5; }
+.points-hint { font-size: 12px; color: #d8c59d; }
 .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.option-btn { padding: 14px 16px; border: 2px solid #b39bff33; border-radius: 8px; background: #17112a44; color: #ece7fb; font-size: 15px; cursor: pointer; text-align: left; }
-.option-btn:hover { border-color: #b39bff66; }
-.option-btn.selected { border-color: #b39bff; background: #b39bff22; }
+.option-btn { padding: 14px 16px; border: 2px solid #9bcac333; border-radius: 8px; background: #17112a44; color: #edf1f0; font-size: 15px; cursor: pointer; text-align: left; }
+.option-btn:hover { border-color: #9bcac366; }
+.option-btn.selected { border-color: #9bcac3; background: #9bcac322; }
 .answer-input { display: flex; gap: 8px; }
-.bb-input { flex: 1; padding: 12px 16px; background: #17112a; border: 1px solid #b39bff33; border-radius: 8px; color: #ece7fb; font-size: 16px; outline: none; box-sizing: border-box; }
-.bb-input:focus { border-color: #b39bff; }
-.submit-btn { padding: 12px 20px; border: 1px solid #b39bff66; border-radius: 8px; background: #b39bff22; color: #b39bff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.bb-input { flex: 1; padding: 12px 16px; background: #17112a; border: 1px solid #9bcac333; border-radius: 8px; color: #edf1f0; font-size: 16px; outline: none; box-sizing: border-box; }
+.bb-input:focus { border-color: #9bcac3; }
+.submit-btn { padding: 12px 20px; border: 1px solid #9bcac366; border-radius: 8px; background: #9bcac322; color: #9bcac3; font-size: 15px; font-weight: 600; cursor: pointer; }
 .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .waiting-msg { text-align: center; color: #b3a6d6; font-size: 14px; padding: 16px 0; }
 @media (max-width: 480px) {

@@ -1,7 +1,7 @@
 <template>
   <div class="minigame jigsaw">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🧩</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>拼图结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🧩</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>拼图</h2>
       <p>把打乱的 5×5 拼图还原成完整图片，点击「提交」；提交错误将锁定 15 秒。第一个拼对者获胜！</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -38,7 +38,7 @@
         </div>
 
         <div v-if="cooling" class="cooldown-panel">
-          <div class="cool-icon">❌</div>
+          <div class="cool-icon"><BBIcon name="close" /></div>
           <p class="cool-title">提交错误，暂时锁定</p>
           <p class="cool-timer">{{ cooldownRemaining }}s 后可继续操作</p>
         </div>
@@ -147,26 +147,26 @@ onUnmounted(() => {
 .jigsaw { max-width: 560px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 14px; margin-bottom: 12px; }
-.game-header .hint { color: #e6c988; }
+.game-header .hint { color: #d8c59d; }
 .board-wrap { position: relative; display: inline-block; }
 .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; width: min(420px, 82vw); aspect-ratio: 1/1; background: #000; border-radius: 8px; overflow: hidden; }
-.cell { position: relative; aspect-ratio: 1/1; background-repeat: no-repeat; cursor: pointer; outline: 0 solid #b39bff; transition: outline-width 0.1s; display: flex; align-items: center; justify-content: center; }
-.cell.selected { outline: 3px solid #e6c988; outline-offset: -3px; z-index: 2; }
+.cell { position: relative; aspect-ratio: 1/1; background-repeat: no-repeat; cursor: pointer; outline: 0 solid #9bcac3; transition: outline-width 0.1s; display: flex; align-items: center; justify-content: center; }
+.cell.selected { outline: 3px solid #d8c59d; outline-offset: -3px; z-index: 2; }
 .cell-num { color: #ffffffcc; font-weight: 700; font-size: 18px; }
 .cooldown-panel { position: absolute; inset: 0; background: #000000cc; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .cool-icon { font-size: 52px; }
 .cool-title { color: #ff6b6b; font-size: 18px; margin: 12px 0 6px; }
-.cool-timer { color: #e6c988; font-size: 20px; font-weight: 700; }
-.submit-btn { margin-top: 18px; padding: 12px 40px; font-size: 16px; font-weight: 700; color: #b39bff; background: #b39bff22; border: 2px solid #b39bff; border-radius: 10px; cursor: pointer; }
+.cool-timer { color: #d8c59d; font-size: 20px; font-weight: 700; }
+.submit-btn { margin-top: 18px; padding: 12px 40px; font-size: 16px; font-weight: 700; color: #9bcac3; background: #9bcac322; border: 2px solid #9bcac3; border-radius: 10px; cursor: pointer; }
 .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .jigsaw { padding: 12px; }
   .countdown-big { font-size: 52px; }

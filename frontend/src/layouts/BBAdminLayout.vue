@@ -3,15 +3,15 @@
     <header class="bb-header">
       <div class="header-content">
         <div class="logo-section">
-          <span class="logo-icon">📹</span>
+          <span class="logo-icon"><BBIcon name="camera" /></span>
           <span class="logo-text">Big Brother 管理</span>
         </div>
         <div class="header-info">
-          <span class="stage-tag">{{ stageDisplay }}</span>
+          <span class="header-stage">{{ stageDisplay }}</span>
           <span class="user-name">{{ authStore.currentUser?.name }}</span>
-          <button class="bb-btn bb-btn-sm bb-btn-summon" @click="summonPlayers">📢 召集</button>
-          <button class="bb-btn bb-btn-sm" @click="openBroadcast">📣 广播</button>
-          <button class="bb-btn bb-btn-sm" @click="openBroadcastHistory">📜 广播记录</button>
+          <button class="bb-btn bb-btn-sm bb-btn-summon" @click="summonPlayers"><BBIcon name="megaphone" /> 召集</button>
+          <button class="bb-btn bb-btn-sm" @click="openBroadcast"><BBIcon name="megaphone" /> 广播</button>
+          <button class="bb-btn bb-btn-sm" @click="openBroadcastHistory"><BBIcon name="list" /> 广播记录</button>
           <button class="bb-btn bb-btn-sm" @click="handleLogout">退出</button>
         </div>
         <button class="mobile-menu-btn" type="button" aria-controls="bb-sider" :aria-expanded="mobileMenuOpen" aria-label="切换导航菜单" @click="mobileMenuOpen = !mobileMenuOpen">
@@ -28,7 +28,7 @@
             <button type="button" v-for="item in fixedItems" :key="item.path"
               class="nav-item" :class="{ active: $route.path === item.path }"
               @click="navigateTo(item.path)">
-              <span class="nav-icon">{{ item.icon }}</span>
+              <span class="nav-icon"><BBIcon :name="item.icon" /></span>
               <span class="nav-text">{{ item.text }}</span>
             </button>
           </div>
@@ -38,7 +38,7 @@
             <button type="button" v-for="item in stageItems" :key="item.text"
               class="nav-item" :class="{ active: item.path !== '#' && $route.path.startsWith(item.path) }"
               @click="item.click ? nextStage() : navigateTo(item.path)">
-              <span class="nav-icon">{{ item.icon }}</span>
+              <span class="nav-icon"><BBIcon :name="item.icon" /></span>
               <span class="nav-text">{{ item.text }}</span>
             </button>
           </div>
@@ -48,7 +48,7 @@
             <button type="button" v-for="item in otherItems" :key="item.text"
               class="nav-item" :class="{ active: item.path !== '#' && $route.path.startsWith(item.path) }"
               @click="item.click ? nextStage() : navigateTo(item.path)">
-              <span class="nav-icon">{{ item.icon }}</span>
+              <span class="nav-icon"><BBIcon :name="item.icon" /></span>
               <span class="nav-text">{{ item.text }}</span>
             </button>
           </div>
@@ -65,9 +65,9 @@
                 class="nav-item sub-item" :disabled="!it.clickable"
                 :class="{ active: it.twistId ? route.path === it.path : isStageActive(grp.round, it.stage), disabled: !it.clickable }"
                 @click="navigateTo(it.path)">
-                <span class="nav-icon">{{ it.icon }}</span>
+                <span class="nav-icon"><BBIcon :name="it.icon" /></span>
                 <span class="nav-text">{{ it.stageName }}</span>
-                <span class="stage-status-dot" :class="it.status"></span>
+                <span v-if="it.status === 'current'" class="nav-stage-current">当前</span>
               </button>
             </div>
           </div>
@@ -85,7 +85,7 @@
       <div v-if="broadcastOpen" class="bb-modal-overlay" @click.self="broadcastOpen = false">
         <div class="bb-modal">
           <div class="bb-modal-header">
-            <h3>📣 管理员广播</h3>
+            <h3>管理员广播</h3>
             <button class="close-btn" @click="broadcastOpen = false">✕</button>
           </div>
           <div class="bb-modal-body">
@@ -100,7 +100,7 @@
               <label>目标房间</label>
               <select v-model="broadcastRoom" class="bb-select">
                 <option value="">选择房间…</option>
-                <option v-for="r in broadcastRooms" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
+                <option v-for="r in broadcastRooms" :key="r.id" :value="r.id"> {{ r.name }}</option>
               </select>
             </div>
             <div class="form-group">
@@ -146,7 +146,7 @@
       <div v-if="broadcastHistoryOpen" class="bb-modal-overlay" @click.self="broadcastHistoryOpen = false">
         <div class="bb-modal">
           <div class="bb-modal-header">
-            <h3>📜 广播通知记录</h3>
+            <h3>广播通知记录</h3>
             <button class="close-btn" @click="broadcastHistoryOpen = false">✕</button>
           </div>
           <div class="bb-modal-body">
@@ -155,7 +155,7 @@
                 class="bb-btn bb-btn-danger bb-btn-sm"
                 :disabled="!broadcastHistory.length || broadcastHistoryLoading"
                 @click="clearBroadcastHistory"
-              >🗑 清空全部</button>
+              ><BBIcon name="trash" /> 清空全部</button>
             </div>
             <div class="bh-list">
               <div v-for="b in broadcastHistory" :key="b.id" class="bh-item">
@@ -521,22 +521,16 @@ onUnmounted(() => {
 <style scoped>
 .bb-admin-layout {
   min-height: 100vh;
-  color: #ece7fb;
+  color: #edf1f0;
   font-family: var(--bb-font-body, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif);
-  background:
-    radial-gradient(1100px 620px at 82% 0%, rgba(120, 66, 150, 0.3) 0%, transparent 60%),
-    radial-gradient(900px 520px at 4% 100%, rgba(120, 60, 60, 0.22) 0%, transparent 62%),
-    linear-gradient(160deg, #170d28 0%, #241630 48%, #120a1a 100%);
-  background-attachment: fixed;
+  background: var(--bb-bg);
 }
 .bb-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: 60px;
-  background: linear-gradient(135deg, rgba(46, 28, 62, 0.96) 0%, rgba(24, 14, 36, 0.96) 100%);
-  border-bottom: 1px solid rgba(230, 201, 136, 0.26);
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
+  background: rgba(34, 36, 37, 0.96);
+  border-bottom: 1px solid var(--bb-border);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -555,40 +549,29 @@ onUnmounted(() => {
 }
 .logo-icon { font-size: 22px; }
 .logo-text {
-  font-family: var(--bb-font-display, 'Cinzel', Georgia, serif);
+  font-family: var(--bb-font-body);
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 1.2px;
-  background: linear-gradient(90deg, #f6efdb, #e6c988 55%, #d1a25e);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--bb-text-primary);
 }
 .header-info {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.stage-tag {
-  background: rgba(230, 201, 136, 0.12);
-  color: #e6c988;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  border: 1px solid rgba(230, 201, 136, 0.35);
-}
-.user-name { font-size: 14px; color: #b3a6d6; }
+.header-stage { color: var(--bb-text-secondary); font-size: 13px; }
+.user-name { font-size: 14px; color: #aeb9ba; }
 .bb-btn {
   background: transparent;
-  border: 1px solid #b39bff44;
-  color: #b39bff;
+  border: 1px solid #9bcac344;
+  color: #9bcac3;
   padding: 6px 16px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
   transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn:hover { background: #9bcac322; }
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
@@ -600,7 +583,7 @@ onUnmounted(() => {
 }
 .mobile-menu-btn span {
   width: 22px; height: 2px;
-  background: #b39bff;
+  background: #9bcac3;
   border-radius: 2px;
 }
 .layout-body {
@@ -613,25 +596,23 @@ onUnmounted(() => {
   position: sticky;
   top: 60px;
   align-self: flex-start;
-  background: rgba(26, 15, 36, 0.8);
-  border-right: 1px solid rgba(230, 201, 136, 0.16);
-  backdrop-filter: blur(10px);
+  background: rgba(22, 24, 25, 0.8);
+  border-right: 1px solid var(--bb-border);
   overflow-y: auto;
   overscroll-behavior: contain;
   transition: transform 0.3s;
 }
 .bb-sider::-webkit-scrollbar { width: 8px; }
-.bb-sider::-webkit-scrollbar-track { background: #120a22; }
-.bb-sider::-webkit-scrollbar-thumb { background: #b39bff44; border-radius: 4px; }
-.bb-sider::-webkit-scrollbar-thumb:hover { background: #b39bff77; }
+.bb-sider::-webkit-scrollbar-track { background: #121516; }
+.bb-sider::-webkit-scrollbar-thumb { background: #9bcac344; border-radius: 4px; }
+.bb-sider::-webkit-scrollbar-thumb:hover { background: #9bcac377; }
 .sider-nav { padding: 12px 0; }
 .nav-section { margin-bottom: 8px; }
 .nav-section-title {
   padding: 8px 16px 4px;
   font-size: 11px;
-  color: #6b5f92;
+  color: #6d7879;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
 .nav-section-header {
   display: flex;
@@ -639,11 +620,11 @@ onUnmounted(() => {
   padding: 8px 16px;
   cursor: pointer;
   font-size: 13px;
-  color: #a99bd0;
+  color: #a4afb0;
   transition: all 0.2s;
 }
-.nav-section-header:hover { color: #b39bff; }
-.nav-section-header.current { color: #e6c988; }
+.nav-section-header:hover { color: #9bcac3; }
+.nav-section-header.current { color: #d8c59d; }
 .collapse-icon {
   font-size: 10px;
   margin-right: 6px;
@@ -652,27 +633,27 @@ onUnmounted(() => {
 .collapse-icon.collapsed { transform: rotate(-90deg); }
 .section-title { flex: 1; }
 .section-status { font-size: 11px; }
-.section-status.completed { color: #b39bff; }
-.section-status.current { color: #e6c988; }
-.section-status.future { color: #5c5182; }
+.section-status.completed { color: #9bcac3; }
+.section-status.current { color: #d8c59d; }
+.section-status.future { color: #50595b; }
 .nav-item {
   display: flex;
   align-items: center;
   padding: 10px 16px;
   cursor: pointer;
   font-size: 13px;
-  color: #a99bd0;
+  color: #a4afb0;
   transition: all 0.2s;
   border-left: 3px solid transparent;
 }
 .nav-item:hover {
-  background: #b39bff08;
-  color: #ece7fb;
+  background: #9bcac308;
+  color: #edf1f0;
 }
 .nav-item.active {
-  background: rgba(230, 201, 136, 0.1);
+  background: rgba(216, 197, 157, 0.1);
   color: #e9d3a0;
-  border-left-color: #e6c988;
+  border-left-color: #d8c59d;
 }
 .nav-item.disabled {
   opacity: 0.35;
@@ -681,17 +662,7 @@ onUnmounted(() => {
 .nav-item.sub-item { padding-left: 32px; font-size: 12px; }
 .nav-icon { margin-right: 8px; font-size: 14px; width: 20px; text-align: center; }
 .nav-text { flex: 1; }
-.stage-status-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-}
-.stage-status-dot.completed { background: #b39bff; }
-.stage-status-dot.current { background: #e6c988; animation: pulse 2s infinite; }
-.stage-status-dot.future { background: #3a2f5c; }
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
+.nav-stage-current { margin-inline-start: auto; color: var(--bb-text-secondary); font-size: 11px; }
 .bb-main {
   flex: 1;
   padding: 24px;
@@ -704,28 +675,27 @@ onUnmounted(() => {
   display: flex; align-items: center; justify-content: center; z-index: 2000;
 }
 .bb-modal {
-  background: #2a1a4a; border: 1px solid #b39bff44;
+  background: #2c3234; border: 1px solid #9bcac344;
   border-radius: 12px; width: 420px; max-width: 92vw;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 .bb-modal-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 16px 20px; border-bottom: 1px solid #b39bff22;
+  padding: 16px 20px; border-bottom: 1px solid #9bcac322;
 }
-.bb-modal-header h3 { margin: 0; color: #e6c988; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal-header h3 { margin: 0; color: #d8c59d; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 .form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; color: #a99bd0; margin-bottom: 6px; }
+.form-group label { display: block; font-size: 13px; color: #a4afb0; margin-bottom: 6px; }
 .bb-select, .bb-input {
   width: 100%; box-sizing: border-box;
-  background: #1b1130; border: 1px solid #b39bff33; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac333; color: #edf1f0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none;
   font-family: inherit; resize: vertical;
 }
-.bb-select:focus, .bb-input:focus { border-color: #b39bff; }
+.bb-select:focus, .bb-input:focus { border-color: #9bcac3; }
 .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .bb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* 广播记录 */
@@ -745,10 +715,10 @@ onUnmounted(() => {
 .bb-btn-sm { padding: 4px 10px; font-size: 12px; }
 .bb-btn-danger { border-color: #ff444466; color: #ff6b6b; }
 .bb-btn-danger:hover { background: #ff444422; }
-.bh-message { font-size: 13px; color: #ece7fb; margin-top: 3px; line-height: 1.45; word-break: break-word; }
-.bh-room { color: #e6c988; }
-.bh-from { font-size: 11px; color: #6b5f92; margin-top: 4px; text-align: right; }
-.bh-empty { color: #6b5f92; font-size: 13px; text-align: center; padding: 24px 0; }
+.bh-message { font-size: 13px; color: #edf1f0; margin-top: 3px; line-height: 1.45; word-break: break-word; }
+.bh-room { color: #d8c59d; }
+.bh-from { font-size: 11px; color: #6d7879; margin-top: 4px; text-align: right; }
+.bh-empty { color: #6d7879; font-size: 13px; text-align: center; padding: 24px 0; }
 
 @media (max-width: 768px) {
   .mobile-menu-btn { display: flex; }
@@ -762,7 +732,7 @@ onUnmounted(() => {
   .bb-main { padding: 16px; }
   .header-content { padding: 0 12px; }
   .header-info { gap: 6px; }
-  .header-info .stage-tag,
+  .header-info .header-stage,
   .header-info .user-name { display: none; }
   .header-info .bb-btn { padding: 6px 9px; font-size: 12px; white-space: nowrap; }
   .logo-text { font-size: 15px; }

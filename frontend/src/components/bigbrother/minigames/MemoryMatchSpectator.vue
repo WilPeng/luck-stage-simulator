@@ -1,7 +1,7 @@
 <template>
   <div class="mm-spectator">
     <div class="mm-head">
-      <span class="mm-title">🃏 全体选手牌面</span>
+      <span class="mm-title"><BBIcon name="cards" /> 全体选手牌面</span>
       <span class="mm-meta">4×4 · {{ totalPairs }} 对</span>
     </div>
 
@@ -35,7 +35,7 @@
 
         <div class="mm-p-foot">
           <span>步数 {{ p.moves }}</span>
-          <span v-if="p.done" class="mm-done">✅ {{ fmtDur(p.durationMs) }}</span>
+          <span v-if="p.done" class="mm-done"><BBIcon name="check" /> {{ fmtDur(p.durationMs) }}</span>
           <span v-else class="mm-playing">进行中</span>
         </div>
       </div>
@@ -66,33 +66,33 @@ function fmtDur(ms: number | null) {
 
 <style scoped>
 .mm-spectator {
-  background: #120a22;
-  border: 1px solid #b39bff22;
+  background: #121516;
+  border: 1px solid #9bcac322;
   border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
 }
 .mm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.mm-title { font-size: 14px; font-weight: 700; color: #b39bff; }
-.mm-meta { font-size: 12px; color: #8f83b8; }
+.mm-title { font-size: 14px; font-weight: 700; color: #9bcac3; }
+.mm-meta { font-size: 12px; color: #a0aeac; }
 .mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
 .mm-player { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 10px; padding: 9px; }
-.mm-player.done { border-color: #e6c988; background: #e6c9880e; }
+.mm-player.done { border-color: #d8c59d; background: #d8c59d0e; }
 .mm-p-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; min-width: 0; }
-.mm-name { flex: 1; font-size: 12.5px; color: #ece7fb; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mm-pairs { font-size: 12px; color: #e6c988; font-weight: 700; }
+.mm-name { flex: 1; font-size: 12.5px; color: #edf1f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-pairs { font-size: 12px; color: #d8c59d; font-weight: 700; }
 .mm-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
 .mm-card {
   aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  border-radius: 5px; background: #1c1533; border: 1px solid #b39bff44;
+  border-radius: 5px; background: #1c1533; border: 1px solid #9bcac344;
 }
 .mm-card.hidden { background: #241a42; border-color: #ffffff10; }
 .mm-card.hidden .mm-card-emoji { opacity: 0.22; filter: grayscale(0.6); }
-.mm-card.flipped { border-color: #00c8ff; box-shadow: 0 0 8px #00c8ff44; }
-.mm-card.matched { background: #b39bff14; border-color: #b39bff; opacity: 0.85; }
+.mm-card.flipped { border-color: #00c8ff; }
+.mm-card.matched { background: #9bcac314; border-color: #9bcac3; opacity: 0.85; }
 .mm-card-emoji { font-size: 17px; }
-.mm-p-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 11px; color: #8f83b8; }
-.mm-done { color: #e6c988; font-weight: 700; }
+.mm-p-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 11px; color: #a0aeac; }
+.mm-done { color: #d8c59d; font-weight: 700; }
 .mm-playing { color: #7fb0ff; }
 .mm-empty { color: #6b5f92; font-size: 13px; padding: 20px; grid-column: 1 / -1; text-align: center; }
 @media (max-width: 560px) {

@@ -1,7 +1,7 @@
 <template>
   <div class="minigame missing-number">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🔢</div>
+      <div class="game-icon"><BBIcon name="list" /></div>
       <h2>比赛结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || '无胜者' }}</span>
@@ -10,7 +10,7 @@
     </div>
 
     <div v-else-if="!gameStarted" class="game-waiting">
-      <div class="game-icon">🔢</div>
+      <div class="game-icon"><BBIcon name="list" /></div>
       <h2>找出遗失的数字</h2>
       <p>7×7 矩阵里有 1-50 中的 49 个数字，只缺少 1 个。在下方填写缺少的数字，只能提交一次。最先答对者获胜；无人答对时最接近者获胜。</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
@@ -36,7 +36,7 @@
           </button>
         </template>
         <div v-else class="submitted">
-          <p class="submitted-title">已答对：<strong>{{ mine.myValue }}</strong> ✅</p>
+          <p class="submitted-title">已答对：<strong>{{ mine.myValue }}</strong> <BBIcon name="check" /></p>
           <p class="submitted-hint">等待其他选手或时间结束…</p>
         </div>
       </div>
@@ -106,25 +106,25 @@ onUnmounted(() => {
 .missing-number { max-width: 620px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { color: #a99bd0; font-size: 15px; margin-bottom: 14px; font-weight: 600; }
 .matrix { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: min(420px, 86vw); margin: 0 auto 20px; }
-.mcell { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; background: #14213a; border: 1px solid #b39bff22; border-radius: 6px; color: #e0d7ff; font-size: clamp(12px, 3vw, 18px); font-weight: 600; }
+.mcell { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; background: #14213a; border: 1px solid #9bcac322; border-radius: 6px; color: #e0d7ff; font-size: clamp(12px, 3vw, 18px); font-weight: 600; }
 .answer-area { display: flex; gap: 10px; justify-content: center; align-items: center; }
-.ans-input { width: 150px; padding: 12px 14px; font-size: 18px; text-align: center; background: #17112a; border: 1px solid #b39bff44; border-radius: 8px; color: #ece7fb; outline: none; }
-.ans-input:focus { border-color: #b39bff; }
-.submit-btn { padding: 12px 28px; font-size: 16px; font-weight: 700; color: #b39bff; background: #b39bff22; border: 2px solid #b39bff; border-radius: 10px; cursor: pointer; }
+.ans-input { width: 150px; padding: 12px 14px; font-size: 18px; text-align: center; background: #17112a; border: 1px solid #9bcac344; border-radius: 8px; color: #edf1f0; outline: none; }
+.ans-input:focus { border-color: #9bcac3; }
+.submit-btn { padding: 12px 28px; font-size: 16px; font-weight: 700; color: #9bcac3; background: #9bcac322; border: 2px solid #9bcac3; border-radius: 10px; cursor: pointer; }
 .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.submitted { color: #b39bff; }
+.submitted { color: #9bcac3; }
 .submitted-title { margin: 0 0 6px; }
-.submitted-hint { color: #8f83b8; margin: 0; }
+.submitted-hint { color: #a0aeac; margin: 0; }
 .cool-hint { color: #ff6b6b; margin-top: 10px; font-size: 14px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 @media (max-width: 480px) {
   .missing-number { padding: 12px; }
   .countdown-big { font-size: 52px; }

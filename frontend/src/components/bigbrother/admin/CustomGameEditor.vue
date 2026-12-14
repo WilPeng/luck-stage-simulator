@@ -59,7 +59,7 @@
           <h3>比赛内容附件（可选）</h3>
           <div class="form-row">
             <div v-if="form.media && form.media.url" class="media-preview">
-              <span>{{ form.media.kind === 'video' ? '🎬' : '🎵' }} {{ form.media.name || form.media.url }}</span>
+              <span><BBIcon :name="form.media.kind === 'video' ? 'camera' : 'music'" /> {{ form.media.name || form.media.url }}</span>
               <button class="mini-btn" @click="form.media = null">移除</button>
             </div>
             <BBUploadBox v-else accept="audio/*,video/*" icon="🎵🎬" label="点击或拖拽上传音乐 / 视频" hint="支持 MP3 / MP4 等" :busy="uploadingMedia" @file="onMediaFile" />
@@ -285,7 +285,7 @@
             <div class="form-row">
               <label>题目媒体（视频 / 音频，可选）</label>
               <div v-if="q.media && q.media.url" class="media-preview">
-                <span>{{ q.media.kind === 'video' ? '🎬' : '🎵' }} {{ q.media.name || q.media.url }}</span>
+                <span><BBIcon :name="q.media.kind === 'video' ? 'camera' : 'music'" /> {{ q.media.name || q.media.url }}</span>
                 <button type="button" class="mini-btn" @click="q.media = null">移除</button>
               </div>
               <BBUploadBox
@@ -665,51 +665,51 @@ async function save() {
 
 <style scoped>
 .editor-overlay { position: fixed; inset: 0; background: #00000088; z-index: 1000; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow-y: auto; }
-.editor-panel { background: #111a14; border: 1px solid #b39bff33; border-radius: 12px; width: 760px; max-width: 100%; box-shadow: 0 8px 32px #00000066; }
-.editor-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #b39bff22; }
-.editor-header h2 { margin: 0; font-size: 20px; color: #ece7fb; }
-.close-btn { background: none; border: none; color: #6b5f92; font-size: 20px; cursor: pointer; padding: 4px 8px; }
+.editor-panel { background: #111a14; border: 1px solid #9bcac333; border-radius: 12px; width: 760px; max-width: 100%; }
+.editor-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #9bcac322; }
+.editor-header h2 { margin: 0; font-size: 20px; color: #edf1f0; }
+.close-btn { background: none; border: none; color: #6d7879; font-size: 20px; cursor: pointer; padding: 4px 8px; }
 .close-btn:hover { color: #ff4444; }
 .editor-body { padding: 20px 24px; max-height: 65vh; overflow-y: auto; }
 .form-section { margin-bottom: 24px; }
-.form-section h3 { font-size: 15px; color: #b39bff; margin: 0 0 12px 0; font-weight: 600; }
+.form-section h3 { font-size: 15px; color: #9bcac3; margin: 0 0 12px 0; font-weight: 600; }
 .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .section-header h3 { margin: 0; }
 .form-row { margin-bottom: 12px; }
-.form-row label { display: block; font-size: 13px; color: #8f83b8; margin-bottom: 4px; }
+.form-row label { display: block; font-size: 13px; color: #a0aeac; margin-bottom: 4px; }
 .form-row-inline { display: flex; gap: 16px; }
 .form-row-inline .form-row { flex: 1; }
 .hint-line { color: #9becc6; font-size: 12px; margin: 2px 0 8px; line-height: 1.5; }
-.media-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #17112a; border: 1px solid #b39bff44; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #e0d7ff; word-break: break-all; }
-.mini-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 12px; }
-.radio-inline { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #bdb3dd; cursor: pointer; }
-.radio-inline input { accent-color: #b39bff; }
-.bb-input { width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #b39bff33; border-radius: 6px; color: #ece7fb; font-size: 14px; outline: none; box-sizing: border-box; }
-.bb-input:focus { border-color: #b39bff; }
+.media-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #17191a; border: 1px solid #9bcac344; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #dbe6e7; word-break: break-all; }
+.mini-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 12px; }
+.radio-inline { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #bac5c6; cursor: pointer; }
+.radio-inline input { accent-color: #9bcac3; }
+.bb-input { width: 100%; padding: 8px 12px; background: #17191a; border: 1px solid #9bcac333; border-radius: 6px; color: #edf1f0; font-size: 14px; outline: none; box-sizing: border-box; }
+.bb-input:focus { border-color: #9bcac3; }
 select.bb-input { cursor: pointer; }
 textarea.bb-input { resize: vertical; font-family: inherit; }
-.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding: 6px; border: 1px solid #b39bff22; border-radius: 6px; }
-.emoji-btn { width: 36px; height: 36px; font-size: 20px; border: 2px solid #b39bff22; border-radius: 6px; background: transparent; cursor: pointer; transition: all 0.15s; }
-.emoji-btn:hover { border-color: #b39bff66; }
-.emoji-btn.active { border-color: #b39bff; background: #b39bff22; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding: 6px; border: 1px solid #9bcac322; border-radius: 6px; }
+.emoji-btn { width: 36px; height: 36px; font-size: 20px; border: 2px solid #9bcac322; border-radius: 6px; background: transparent; cursor: pointer; transition: all 0.15s; }
+.emoji-btn:hover { border-color: #9bcac366; }
+.emoji-btn.active { border-color: #9bcac3; background: #9bcac322; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-primary { border-color: #b39bff; background: #b39bff22; }
-.bb-btn-xs { padding: 4px 12px; font-size: 12px; border-radius: 4px; border: 1px solid #b39bff33; background: transparent; color: #b39bff; cursor: pointer; }
-.bb-btn-xs:hover { background: #b39bff22; }
-.btn-add { border-color: #b39bff66; }
-.empty-hint { color: #6b5f92; font-size: 13px; padding: 12px 0; }
-.question-card { border: 1px solid #b39bff22; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #17112a22; }
+.bb-btn-primary { border-color: #9bcac3; background: #9bcac322; }
+.bb-btn-xs { padding: 4px 12px; font-size: 12px; border-radius: 4px; border: 1px solid #9bcac333; background: transparent; color: #9bcac3; cursor: pointer; }
+.bb-btn-xs:hover { background: #9bcac322; }
+.btn-add { border-color: #9bcac366; }
+.empty-hint { color: #6d7879; font-size: 13px; padding: 12px 0; }
+.question-card { border: 1px solid #9bcac322; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #17191a22; }
 .match-editor { display: flex; flex-direction: column; gap: 8px; }
 .match-edit-row { display: flex; align-items: center; gap: 8px; }
 .match-edit-row .bb-input { flex: 1; min-width: 0; }
-.match-arrow { color: #b39bff; flex-shrink: 0; }
+.match-arrow { color: #9bcac3; flex-shrink: 0; }
 .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.q-num { font-size: 13px; font-weight: 700; color: #b39bff; }
+.q-num { font-size: 13px; font-weight: 700; color: #9bcac3; }
 .q-actions { display: flex; gap: 4px; }
-.q-btn { width: 24px; height: 24px; border: 1px solid #b39bff33; border-radius: 4px; background: transparent; color: #8f83b8; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.q-btn:hover { border-color: #b39bff66; color: #b39bff; }
+.q-btn { width: 24px; height: 24px; border: 1px solid #9bcac333; border-radius: 4px; background: transparent; color: #a0aeac; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.q-btn:hover { border-color: #9bcac366; color: #9bcac3; }
 .q-btn-del:hover { border-color: #ff444466; color: #ff4444; }
-.editor-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #b39bff22; }
+.editor-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #9bcac322; }
 </style>

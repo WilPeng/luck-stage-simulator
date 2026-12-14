@@ -49,7 +49,7 @@
             <td v-if="showLives">{{ p.lives }}</td>
             <td>{{ p.correctCount }}</td>
             <td :class="p.alive ? 'cmr-ok' : 'cmr-bad'">
-              {{ isWinner(p) ? '🏆 获胜' : (p.alive ? '存活' : '出局') }}
+              {{ isWinner(p) ? '获胜' : (p.alive ? '存活' : '出局') }}
             </td>
           </tr>
         </tbody>
@@ -83,7 +83,7 @@
               <td class="cmr-name">{{ p.playerName }}</td>
               <td class="cmr-answer">{{ fmtAnswer(p.answer) }}</td>
               <td :class="p.correct ? 'cmr-ok' : (p.answer == null ? 'cmr-dim' : 'cmr-bad')">
-                {{ p.correct ? '✅ 正确' : (p.answer == null ? '未作答' : '❌ 错误') }}
+                {{ p.correct ? '正确' : (p.answer == null ? '未作答' : '错误') }}
               </td>
               <td v-if="showRoundPoints" class="cmr-score">{{ p.roundPoints ? '+' + p.roundPoints : '-' }}</td>
               <td v-if="showLives">{{ p.lives }}</td>
@@ -172,28 +172,28 @@ function roundOutcome(r: any): string {
 
 <style scoped>
 .cm-replay { display: flex; flex-direction: column; gap: 14px; }
-.cmr-rules { background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 8px; padding: 12px 14px; }
-.cmr-title { font-size: 15px; font-weight: 700; color: #ece7fb; margin-bottom: 4px; }
+.cmr-rules { background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 8px; padding: 12px 14px; }
+.cmr-title { font-size: 15px; font-weight: 700; color: #edf1f0; margin-bottom: 4px; }
 .cmr-desc { font-size: 13px; color: #b9c6e6; line-height: 1.6; }
 .cmr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.cmr-tag { font-size: 12px; color: #c9a6ff; background: #b39bff18; border: 1px solid #b39bff33; border-radius: 6px; padding: 2px 8px; }
+.cmr-tag { font-size: 12px; color: #c9a6ff; background: #9bcac318; border: 1px solid #9bcac333; border-radius: 6px; padding: 2px 8px; }
 .cmr-section { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
-.cmr-section-title { font-size: 13px; color: #b39bff; font-weight: 700; margin-bottom: 10px; }
+.cmr-section-title { font-size: 13px; color: #9bcac3; font-weight: 700; margin-bottom: 10px; }
 .cmr-questions { display: flex; flex-direction: column; gap: 6px; }
 .cmr-q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #ddd; padding: 6px 8px; background: #ffffff05; border-radius: 6px; }
-.cmr-q-no { color: #b39bff; font-weight: 700; }
+.cmr-q-no { color: #9bcac3; font-weight: 700; }
 .cmr-q-text { flex: 1; min-width: 180px; }
 .cmr-q-text, .cmr-round-q { white-space: pre-line; overflow-wrap: anywhere; }
-.cmr-q-ans { color: #e6c988; font-size: 12px; }
+.cmr-q-ans { color: #d8c59d; font-size: 12px; }
 .cmr-q-ans.dim { color: #6b5f92; }
 .cmr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .cmr-table th, .cmr-table td { border: 1px solid #ffffff12; padding: 6px 9px; text-align: center; color: #cfc4ea; }
 .cmr-table th { background: #ffffff08; color: #b9c6e6; font-weight: 600; }
-.cmr-table tr.winner td { background: #e6c98810; }
+.cmr-table tr.winner td { background: #d8c59d10; }
 .cmr-table tr.eliminated td { background: #ff444408; opacity: 0.75; }
 .cmr-table.compact th, .cmr-table.compact td { padding: 4px 8px; font-size: 12px; }
-.cmr-name { text-align: left; color: #ece7fb; white-space: nowrap; }
-.cmr-score { color: #e6c988; font-weight: 700; }
+.cmr-name { text-align: left; color: #edf1f0; white-space: nowrap; }
+.cmr-score { color: #d8c59d; font-weight: 700; }
 .cmr-answer { color: #e0d7ff; max-width: 180px; word-break: break-word; }
 .cmr-ok { color: #7ee0a0; }
 .cmr-bad { color: #ff6b6b; }
@@ -201,9 +201,9 @@ function roundOutcome(r: any): string {
 .cmr-round { margin-bottom: 14px; }
 .cmr-round:last-child { margin-bottom: 0; }
 .cmr-round-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
-.cmr-round-no { color: #b39bff; font-weight: 700; }
-.cmr-round-q { color: #ece7fb; flex: 1; min-width: 180px; }
-.cmr-round-ans { color: #e6c988; font-size: 12px; }
+.cmr-round-no { color: #9bcac3; font-weight: 700; }
+.cmr-round-q { color: #edf1f0; flex: 1; min-width: 180px; }
+.cmr-round-ans { color: #d8c59d; font-size: 12px; }
 .cmr-outcome { margin-top: 6px; font-size: 12px; color: #c9a6ff; }
 .cmr-empty { color: #6b5f92; font-size: 13px; padding: 16px; text-align: center; }
 </style>

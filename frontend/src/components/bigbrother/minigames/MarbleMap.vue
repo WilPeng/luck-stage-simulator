@@ -2,10 +2,6 @@
   <div class="marble-map" :class="{ compact }">
     <svg class="mm-svg" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="xMidYMid meet" role="img" aria-label="弹珠得分地图">
       <defs>
-        <radialGradient :id="glowId" cx="50%" cy="100%" r="80%">
-          <stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#0c0820" stop-opacity="0" />
-        </radialGradient>
         <filter :id="shadowId" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="0.6" stdDeviation="0.9" flood-color="#000" flood-opacity="0.55" />
         </filter>
@@ -18,7 +14,6 @@
       <rect :x="0" :y="0" :width="width" :height="height" class="mm-bg" />
       <rect :x="0" :y="0" :width="width" :height="height" :fill="`url(#${oobPatternId})`" />
       <rect :x="inner.x" :y="inner.y" :width="inner.w" :height="inner.h" class="mm-inner-bg" />
-      <rect :x="0" :y="0" :width="width" :height="height" :fill="`url(#${glowId})`" />
       <text :x="width / 2" :y="inner.y / 2 + 1" class="mm-oob-label">出界区 · 0 分</text>
 
       <!-- 不规则区域 -->
@@ -100,7 +95,6 @@ const props = withDefaults(defineProps<{
 })
 
 const uid = Math.random().toString(36).slice(2, 9)
-const glowId = computed(() => `mm-glow-${uid}`)
 const shadowId = computed(() => `mm-shadow-${uid}`)
 const oobPatternId = computed(() => `mm-oob-${uid}`)
 
@@ -162,9 +156,8 @@ const arrowHead = computed(() => {
   aspect-ratio: 1 / 1;
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 100%, #241a44 0%, #120d24 55%, #0a0716 100%);
-  border: 1px solid #b39bff33;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65), 0 8px 30px rgba(0, 0, 0, 0.35);
+  background: #0a0716;
+  border: 1px solid #9bcac333;
 }
 .mm-svg { display: block; width: 100%; height: 100%; }
 .mm-bg { fill: #0e0a1e; }
@@ -200,7 +193,7 @@ const arrowHead = computed(() => {
   user-select: none;
 }
 .mm-throw-label {
-  fill: #120a22;
+  fill: #121516;
   font-size: 1.65px;
   font-weight: 900;
   text-anchor: middle;
@@ -210,7 +203,6 @@ const arrowHead = computed(() => {
 }
 .mm-miss { stroke: #ff4444; stroke-width: 0.8; }
 .mm-origin-halo { fill: #ffd16622; }
-.mm-origin { fill: #ffd166; stroke: #120a22; stroke-width: 0.4; }
-.mm-aim { filter: drop-shadow(0 0 1.2px rgba(255, 209, 102, 0.7)); }
+.mm-origin { fill: #ffd166; stroke: #121516; stroke-width: 0.4; }
 .marble-map.compact { border-radius: 10px; }
 </style>

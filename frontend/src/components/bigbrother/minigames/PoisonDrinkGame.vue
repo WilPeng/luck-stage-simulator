@@ -1,7 +1,7 @@
 <template>
   <div class="minigame poison-drink">
     <div v-if="finished" class="game-finished">
-      <div class="game-icon">🍷</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>毒酒游戏结束！</h2>
       <div class="winner-info">
         <span class="winner-name">{{ winner?.playerName || winnerNameFallback || '无胜者' }}</span>
@@ -23,7 +23,7 @@
     </div>
 
     <div v-else-if="!started" class="game-waiting">
-      <div class="game-icon">🍷</div>
+      <div class="game-icon"><BBIcon name="game" /></div>
       <h2>毒酒</h2>
       <p>每位玩家初始 <strong>3 点生命</strong>。比赛开始前先按<strong>随机顺序自由选座</strong>，选定后座位固定；随后随机产生庄家。</p>
       <p>每轮根据存活人数生成同样数量的酒杯，其中随机 <strong>1 ~ N-1 杯有毒</strong>；毒酒具体位置仅庄家知道，但所有玩家都能看到本轮毒酒数量。</p>
@@ -40,7 +40,7 @@
         <span v-if="phase !== 'seat'" class="dealer-tag">庄家：{{ dealerName }}</span>
         <span v-if="phase !== 'seat'" class="poison-tag" title="本轮毒酒数量（位置未知）">☠️ 毒酒 {{ state.poisonCount || 0 }} 杯</span>
         <span class="phase-tag" :class="phase">{{ phaseLabel }}</span>
-        <span class="timer" :class="{ urgent: secondsLeft <= 5 }">⏱ {{ secondsLeft }}s</span>
+        <span class="timer" :class="{ urgent: secondsLeft <= 5 }"><BBIcon name="clock" /> {{ secondsLeft }}s</span>
       </div>
 
       <!-- 选座转盘：直接在转盘外圈点击座位 -->
@@ -66,7 +66,7 @@
           </button>
         </div>
         <div class="turn-banner" :class="{ mine: state.my?.canPickSeat }">
-          <template v-if="state.my?.canPickSeat">🎯 轮到你选座，请点击转盘上的空座位</template>
+          <template v-if="state.my?.canPickSeat"><BBIcon name="target" /> 轮到你选座，请点击转盘上的空座位</template>
           <template v-else-if="state.currentSeatChooserId">等待 {{ nameOf(state.currentSeatChooserId) }} 选座…</template>
           <template v-else>正在进入下一阶段…</template>
         </div>
@@ -104,7 +104,7 @@
             }"
             :style="seatMarkerStyle(i)"
           >
-            <div class="seat-name">{{ p.playerName }}<span v-if="p.isDealer" class="seat-crown">👑</span></div>
+            <div class="seat-name">{{ p.playerName }}<span v-if="p.isDealer" class="seat-crown"><BBIcon name="crown" /></span></div>
             <div class="seat-hp">{{ '❤️'.repeat(Math.max(0, p.hp)) || '💀' }}</div>
             <div v-if="cupAtSeat(i)" class="seat-cup" :class="{ poison: poisonVisible && cupAtSeat(i)?.poison }">
               <span>{{ cupAtSeat(i)?.emoji }}</span>
@@ -115,7 +115,7 @@
           </div>
         </div>
         <div v-if="state.phase === 'rotate'" class="turn-banner" :class="{ mine: state.my?.isMyTurn }">
-          <template v-if="state.my?.isMyTurn">🎯 轮到你选择转盘操作</template>
+          <template v-if="state.my?.isMyTurn"><BBIcon name="target" /> 轮到你选择转盘操作</template>
           <template v-else-if="state.currentActorId">等待 {{ nameOf(state.currentActorId) }} 选择…</template>
           <template v-else>正在结算…</template>
         </div>
@@ -135,7 +135,7 @@
           >
             <div class="p-top">
               <span class="p-name">{{ p.playerName }}</span>
-              <span v-if="p.isDealer" class="crown" title="庄家">👑</span>
+              <span v-if="p.isDealer" class="crown" title="庄家"><BBIcon name="crown" /></span>
             </div>
             <div class="p-hp">{{ '❤️'.repeat(Math.max(0, p.hp)) || '💀' }}</div>
             <div v-if="p.cup" class="p-cup">
@@ -168,7 +168,7 @@
       <!-- 分配阶段 -->
       <div v-if="state.phase === 'assign'" class="phase-area">
         <template v-if="state.my?.canAssign">
-          <div class="section-title">你是庄家：分配酒杯（☠️ 为毒酒，仅你可见）</div>
+          <div class="section-title">你是庄家：分配酒杯（ 为毒酒，仅你可见）</div>
           <div class="cup-pool">
             <div v-for="c in state.dealerCups || []" :key="c.id" class="cup-chip" :class="{ poison: c.poison }">
               <span class="cup-emoji">{{ c.emoji }}</span>
@@ -486,30 +486,27 @@ onUnmounted(() => {
 .poison-drink { max-width: 760px; margin: 0 auto; padding: 20px; }
 .game-waiting, .game-finished { text-align: center; padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #ece7fb; margin: 0 0 8px; }
-p { color: #8f83b8; font-size: 14px; line-height: 1.7; margin: 4px 0; }
-p strong { color: #b39bff; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #b39bff; margin: 20px 0; animation: pulse 0.5s infinite; }
+h2 { color: #edf1f0; margin: 0 0 8px; }
+p { color: #a0aeac; font-size: 14px; line-height: 1.7; margin: 4px 0; }
+p strong { color: #9bcac3; }
+.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 .waiting-text { color: #6b5f92; margin-top: 12px; }
 .game-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #a99bd0; font-size: 14px; margin-bottom: 14px; }
-.dealer-tag { color: #e6c988; }
+.dealer-tag { color: #d8c59d; }
 .poison-tag { color: #ff8f8f; }
-.phase-tag { padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #b39bff1a; color: #b39bff; }
-.phase-tag.seat { background: #e6c9881a; color: #e6c988; }
+.phase-tag { padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #9bcac31a; color: #9bcac3; }
+.phase-tag.seat { background: #d8c59d1a; color: #d8c59d; }
 .phase-tag.rotate { background: #00c8ff1a; color: #7fd8ff; }
-.phase-tag.reveal { background: #e6c9881a; color: #e6c988; }
+.phase-tag.reveal { background: #d8c59d1a; color: #d8c59d; }
 .timer { margin-left: auto; font-weight: 700; }
 .timer.urgent { color: #ff4444; }
 .turntable-wrap { margin: 0 auto 18px; max-width: 560px; }
 .turntable { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin: 0 auto; }
 .wheel-disc {
   position: absolute; inset: 16%; border-radius: 50%;
-  border: 3px solid #b39bff55;
-  background:
-    repeating-conic-gradient(from 0deg, #241640 0deg 12deg, #1a1030 12deg 24deg),
-    radial-gradient(circle at 50% 45%, #2b1b50, #10081f);
-  box-shadow: inset 0 0 46px #00000099, 0 0 32px #b39bff22;
+  border: 3px solid #9bcac355;
+  background: var(--bb-panel);
   transition: transform 0.65s cubic-bezier(0.22, 0.85, 0.25, 1);
   z-index: 1;
 }
@@ -518,33 +515,32 @@ p strong { color: #b39bff; }
   position: absolute; left: 50%; top: 3%; transform: translateX(-50%);
   width: 42px; height: 42px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 22px; background: #24163f; border: 1px solid #b39bff66;
-  box-shadow: 0 2px 10px #00000088;
+  font-size: 22px; background: #24163f; border: 1px solid #9bcac366;
 }
-.wheel-cup.poison { border-color: #ff4444; background: #3a1620; box-shadow: 0 0 16px #ff444488; }
+.wheel-cup.poison { border-color: #ff4444; background: #3a1620; }
 .wheel-cup.empty { opacity: 0.22; }
 .wheel-hub {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: 26%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #3a2568, #140b26);
-  border: 2px solid #b39bff66;
+  background: #140b26;
+  border: 2px solid #9bcac366;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  z-index: 2; box-shadow: 0 0 26px #b39bff33;
+  z-index: 2;
 }
 .hub-label { font-size: 11px; color: #a99bd0; }
-.hub-value { font-size: 18px; font-weight: 800; color: #e6c988; }
+.hub-value { font-size: 18px; font-weight: 800; color: #d8c59d; }
 .seat-marker {
   position: absolute; transform: translate(-50%, -50%);
   width: 92px; padding: 4px 6px; border-radius: 9px;
-  background: #1b1130ee; border: 1px solid #ffffff18;
+  background: #1c2022ee; border: 1px solid #ffffff18;
   text-align: center; z-index: 3;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
-.seat-marker.me { border-color: #b39bff88; }
-.seat-marker.dealer { border-color: #e6c98877; }
-.seat-marker.turn { border-color: #00c8ff; box-shadow: 0 0 0 2px #00c8ff44, 0 0 18px #00c8ff55; }
+.seat-marker.me { border-color: #9bcac388; }
+.seat-marker.dealer { border-color: #d8c59d77; }
+.seat-marker.turn { border-color: #00c8ff; }
 .seat-marker.dead { opacity: 0.85; border-color: #ff444488; background: #2a1420ee; }
-.seat-name { font-size: 11px; color: #ece7fb; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seat-name { font-size: 11px; color: #edf1f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seat-out { margin-top: 2px; font-size: 10px; color: #ff6b6b; font-weight: 700; }
 .seat-crown { margin-left: 2px; }
 .seat-hp { font-size: 10px; letter-spacing: -1px; }
@@ -558,17 +554,17 @@ p strong { color: #b39bff; }
 .players-toggle {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
   padding: 9px 14px; border-radius: 9px; cursor: pointer;
-  background: #1b1130; border: 1px solid #ffffff14; color: #b3a6d6; font-size: 13px;
+  background: #1c2022; border: 1px solid #ffffff14; color: #b3a6d6; font-size: 13px;
 }
-.players-toggle:hover { border-color: #b39bff44; color: #e0d7ff; }
-.toggle-arrow { transition: transform 0.2s; color: #8f83b8; }
+.players-toggle:hover { border-color: #9bcac344; color: #e0d7ff; }
+.toggle-arrow { transition: transform 0.2s; color: #a0aeac; }
 .toggle-arrow.open { transform: rotate(180deg); }
 .players-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; margin-bottom: 4px; }
-.p-card { position: relative; background: #1b1130; border: 1px solid #ffffff14; border-radius: 10px; padding: 10px 12px; color: #ddd; }
-.p-card.me { border-color: #b39bff88; box-shadow: 0 0 0 1px #b39bff33; }
+.p-card { position: relative; background: #1c2022; border: 1px solid #ffffff14; border-radius: 10px; padding: 10px 12px; color: #ddd; }
+.p-card.me { border-color: #9bcac388; }
 .p-card.dead { opacity: 0.45; }
-.p-card.dealer { border-color: #e6c98866; }
-.p-card.acting { border-color: #00c8ff; box-shadow: 0 0 0 1px #00c8ff55, 0 0 16px #00c8ff33; }
+.p-card.dealer { border-color: #d8c59d66; }
+.p-card.acting { border-color: #00c8ff; }
 .p-top { display: flex; align-items: center; gap: 6px; }
 .p-name { flex: 1; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crown { font-size: 14px; }
@@ -580,34 +576,34 @@ p strong { color: #b39bff; }
 .p-rot.acting { color: #00c8ff; font-weight: 700; }
 .p-dead { margin-top: 6px; font-size: 12px; color: #ff6b6b; }
 .rotation-history { margin-top: 12px; border-top: 1px dashed #ffffff14; padding-top: 10px; }
-.history-title { font-size: 12px; color: #8f83b8; margin-bottom: 6px; }
+.history-title { font-size: 12px; color: #a0aeac; margin-bottom: 6px; }
 .history-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .history-item { font-size: 12px; color: #cfc4ea; background: #ffffff08; border: 1px solid #ffffff12; border-radius: 999px; padding: 3px 9px; }
-.history-item b { color: #e6c988; font-weight: 600; }
-.history-item.auto { border-color: #e6c98844; color: #e6c988; }
+.history-item b { color: #d8c59d; font-weight: 600; }
+.history-item.auto { border-color: #d8c59d44; color: #d8c59d; }
 .history-item em { font-style: normal; font-size: 11px; opacity: 0.8; margin-left: 4px; }
-.turn-rule { text-align: center; font-size: 11px; color: #8f83b8; margin: -2px 0 8px; }
-.phase-area { background: #17112a; border: 1px solid #b39bff22; border-radius: 12px; padding: 16px; }
-.section-title { font-size: 14px; font-weight: 600; color: #e6c988; margin-bottom: 12px; }
+.turn-rule { text-align: center; font-size: 11px; color: #a0aeac; margin: -2px 0 8px; }
+.phase-area { background: #17112a; border: 1px solid #9bcac322; border-radius: 12px; padding: 16px; }
+.section-title { font-size: 14px; font-weight: 600; color: #d8c59d; margin-bottom: 12px; }
 .seat-turntable .wheel-disc { opacity: 0.75; }
 .seat-pick {
   position: absolute; transform: translate(-50%, -50%);
   width: 88px; min-height: 58px; padding: 6px 6px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border-radius: 10px; background: #1b1130ee; border: 1px solid #ffffff18;
+  border-radius: 10px; background: #1c2022ee; border: 1px solid #ffffff18;
   color: #b3a6d6; z-index: 3; cursor: not-allowed;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s;
 }
-.seat-pick.selectable { cursor: pointer; border-color: #b39bff66; background: #b39bff14; color: #e0d7ff; }
-.seat-pick.selectable:hover { border-color: #b39bff; box-shadow: 0 0 18px #b39bff55; }
+.seat-pick.selectable { cursor: pointer; border-color: #9bcac366; background: #9bcac314; color: #e0d7ff; }
+.seat-pick.selectable:hover { border-color: #9bcac3; }
 .seat-pick.taken { background: #ffffff0a; color: #cfc4ea; }
-.seat-pick.mine { border-color: #00c8ff77; box-shadow: 0 0 0 1px #00c8ff33; }
-.seat-pick-no { font-size: 10px; color: #8f83b8; }
+.seat-pick.mine { border-color: #00c8ff77; }
+.seat-pick-no { font-size: 10px; color: #a0aeac; }
 .seat-pick-name { font-size: 13px; font-weight: 700; color: #e0d7ff; max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seat-pick.mine .seat-pick-name { color: #7fd8ff; }
 .seat-pick-empty { font-size: 11px; color: #6b5f92; }
 .seat-order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
-.seat-order-label { font-size: 12px; color: #8f83b8; }
+.seat-order-label { font-size: 12px; color: #a0aeac; }
 .seat-order-item { font-size: 12px; color: #cfc4ea; background: #ffffff08; border: 1px solid #ffffff12; border-radius: 999px; padding: 2px 9px; }
 .seat-order-item.done { opacity: 0.5; text-decoration: line-through; }
 .seat-order-item.current { color: #00c8ff; border-color: #00c8ff66; background: #00c8ff14; font-weight: 700; }
@@ -618,22 +614,22 @@ p strong { color: #b39bff; }
 .assign-list { display: flex; flex-direction: column; gap: 8px; }
 .assign-row { display: flex; align-items: center; gap: 10px; }
 .assign-name { width: 120px; font-size: 14px; color: #e0d7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bb-select { flex: 1; padding: 8px 12px; background: #0f0a1c; border: 1px solid #b39bff44; border-radius: 6px; color: #ece7fb; font-size: 13px; outline: none; }
+.bb-select { flex: 1; padding: 8px 12px; background: #0f0a1c; border: 1px solid #9bcac344; border-radius: 6px; color: #edf1f0; font-size: 13px; outline: none; }
 .assign-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .my-cup { font-size: 15px; color: #e0d7ff; margin-bottom: 14px; }
 .rotate-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.rotate-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 10px; border: 2px solid #ffffff1c; border-radius: 12px; background: linear-gradient(160deg, #2e1e52, #1a1233); color: #e2d9ff; font-size: 16px; font-weight: 700; cursor: pointer; }
-.rotate-btn:hover { border-color: #b39bff; color: #b39bff; }
+.rotate-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 10px; border: 2px solid #ffffff1c; border-radius: 12px; background: #2e1e52; color: #e2d9ff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.rotate-btn:hover { border-color: #9bcac3; color: #9bcac3; }
 .rotate-btn small { font-size: 12px; font-weight: 400; color: #a99bd0; }
 .submit-count, .waiting-msg { text-align: center; color: #b3a6d6; font-size: 14px; padding: 10px 0; }
 .poison-count-hint { text-align: center; color: #ff8f8f; font-size: 13px; padding: 2px 0 8px; }
 .reveal-list { display: flex; flex-direction: column; gap: 8px; }
 .reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; background: #ffffff06; border: 1px solid #ffffff12; border-radius: 8px; font-size: 13px; color: #ddd; }
-.reveal-row.me { border-color: #b39bff66; }
+.reveal-row.me { border-color: #9bcac366; }
 .reveal-row.poison { border-color: #ff444466; background: #ff444410; }
 .reveal-row.out { opacity: 0.65; }
 .rr-name { font-weight: 600; min-width: 70px; }
@@ -641,22 +637,22 @@ p strong { color: #b39bff; }
 .rr-tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; }
 .rr-tag.bad { color: #ff6b6b; background: #ff44441a; }
 .rr-tag.good { color: #7ee0a0; background: #7ee0a01a; }
-.rr-hp { color: #e6c988; }
+.rr-hp { color: #d8c59d; }
 .rr-rot { color: #7fd8ff; font-size: 12px; }
 .rr-out { color: #ff6b6b; margin-left: auto; }
 .next-hint { text-align: center; color: #6b5f92; font-size: 12px; margin-top: 12px; }
 .error-msg { margin-top: 12px; text-align: center; color: #ff6b6b; background: #ff444414; border: 1px solid #ff444433; border-radius: 8px; padding: 8px; font-size: 13px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #e6c988; }
-.winner-label { display: block; font-size: 14px; color: #e6c988; margin-top: 4px; }
+.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
+.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
 .final-board { max-width: 420px; margin: 24px auto 0; display: flex; flex-direction: column; gap: 6px; }
 .final-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: #ffffff08; border: 1px solid #ffffff10; color: #cfc4ea; font-size: 14px; }
-.final-row.me { border-color: #b39bff55; }
-.final-row.top { border-color: #e6c98866; background: #e6c98810; color: #e6c988; }
+.final-row.me { border-color: #9bcac355; }
+.final-row.top { border-color: #d8c59d66; background: #d8c59d10; color: #d8c59d; }
 .rank-no { width: 20px; color: #7d6fa6; }
-.final-row.top .rank-no { color: #e6c988; }
+.final-row.top .rank-no { color: #d8c59d; }
 .rank-name { flex: 1; text-align: left; }
 .rank-hp { font-size: 12px; letter-spacing: 1px; }
-.rank-status { font-size: 12px; color: #8f83b8; width: 36px; text-align: right; }
+.rank-status { font-size: 12px; color: #a0aeac; width: 36px; text-align: right; }
 @media (max-width: 560px) {
   .seat-marker { width: 74px; padding: 3px 4px; }
   .seat-pick { width: 72px; min-height: 52px; padding: 4px; }

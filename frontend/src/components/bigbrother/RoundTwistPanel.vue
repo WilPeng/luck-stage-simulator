@@ -259,13 +259,13 @@ useBbRefresh(reload,
 </script>
 
 <style scoped>
-.round-twists { display:grid; gap:10px; margin-bottom:14px; color:#eee7fa }
-article { background:#261c3b; border:1px solid #bba0f269; border-radius:10px; padding:14px }
+.round-twists { display:grid; gap:10px; margin-bottom:14px; color:#eaf5f6 }
+article { background:#1f2122; border:1px solid #a9b4b569; border-radius:10px; padding:14px }
 h3,p { margin:0 0 7px }
-p { color:#d8cee6; font-size:13px; line-height:1.5 }
+p { color:#d3dedf; font-size:13px; line-height:1.5 }
 .state { color:#f4d79c }
 form { display:flex; flex-wrap:wrap; gap:7px }
-select,button,input { border:1px solid #8e75ad; color:#faf2ff; background:#34254c; padding:7px; border-radius:6px; max-width:100% }
+select,button,input { border:1px solid #818c8d; color:#faf2ff; background:#282a2b; padding:7px; border-radius:6px; max-width:100% }
 button { cursor:pointer }
 button:disabled { cursor:default; opacity:.5 }
 .error { color:#ffb9bd }

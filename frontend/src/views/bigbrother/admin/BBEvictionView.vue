@@ -22,7 +22,7 @@
 
     <!-- 投票管理：为每位房客投票 -->
     <div v-if="activeHouseguests.length > 0 && nomination" class="vote-manage-section">
-      <h3>🗳️ 为房客投票</h3>
+      <h3>为房客投票</h3>
       <div class="vote-grid">
         <div v-for="h in activeHouseguests" :key="h.id" class="vote-row"
           :class="{ voted: getVote(h.id), isHoh: h.id === currentHohId, isNominee: nomineeIds.includes(h.id) }">
@@ -53,7 +53,7 @@
     </div>
 
     <div v-if="lastEviction" class="eviction-result-card">
-      <div class="result-icon">🚪</div>
+      <div class="result-icon"><BBIcon name="door" /></div>
       <div class="result-info">
         <div class="result-label">最新淘汰结果</div>
         <div class="result-name">{{ lastEviction.evictedName }}</div>
@@ -63,18 +63,18 @@
 
     <!-- Twist 提示 -->
     <div v-if="twistInfo && (twistInfo.isTripleEviction || twistInfo.isKarmicPawnship)" class="twist-info-bar">
-      <span v-if="twistInfo.isTripleEviction" class="twist-item triple">🔱 三重献祭：本轮将淘汰得票最高的 2 人</span>
-      <span v-if="twistInfo.isKarmicPawnship" class="twist-item karmic">⚖️ 因果报应：被提名但未被淘汰的幸存者将自动成为下轮 HOH</span>
+      <span v-if="twistInfo.isTripleEviction" class="twist-item triple">三重献祭：本轮将淘汰得票最高的 2 人</span>
+      <span v-if="twistInfo.isKarmicPawnship" class="twist-item karmic"><BBIcon name="scales" /> 因果报应：被提名但未被淘汰的幸存者将自动成为下轮 HOH</span>
     </div>
 
     <div class="action-section">
       <h3>操作</h3>
       <div v-if="twistInfo?.isTripleEviction" class="twist-action-hint">
-        🔱 三重献祭生效中：宣布结果后将淘汰得票最高的 2 名被提名人
+         三重献祭生效中：宣布结果后将淘汰得票最高的 2 名被提名人
       </div>
       <div class="action-buttons">
         <button class="bb-btn bb-btn-danger" @click="announceResult" :disabled="voteData.total === 0">
-          🚪 宣布淘汰结果{{ twistInfo?.isTripleEviction ? '（双淘汰）' : '' }}
+          <BBIcon name="door" /> 宣布淘汰结果{{ twistInfo?.isTripleEviction ? '（双淘汰）' : '' }}
         </button>
       </div>
     </div>
@@ -210,57 +210,57 @@ onMounted(fetchData)
 <style scoped>
 .bb-eviction-admin { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
 .stats-row { display: flex; gap: 16px; margin-bottom: 20px; }
-.stat-card { flex: 1; background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 16px; text-align: center; }
+.stat-card { flex: 1; background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 16px; text-align: center; }
 .stat-value { font-size: 28px; font-weight: 700; color: #fff; }
-.stat-label { font-size: 12px; color: #8f83b8; margin-top: 4px; }
+.stat-label { font-size: 12px; color: #a0aeac; margin-top: 4px; }
 
-.vote-manage-section { background: #1b1130; border: 1px solid #e6c98822; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.vote-manage-section h3 { margin: 0 0 16px; font-size: 16px; color: #ece7fb; }
+.vote-manage-section { background: #1c2022; border: 1px solid #d8c59d22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.vote-manage-section h3 { margin: 0 0 16px; font-size: 16px; color: #edf1f0; }
 .vote-grid { display: flex; flex-direction: column; gap: 8px; }
-.vote-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #2a1a4a; border-radius: 8px; border: 1px solid #b39bff11; }
-.vote-row.voted { border-color: #b39bff44; }
-.vote-row.isHoh { border-color: #e6c98844; background: #2e2a0f; }
+.vote-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #2c3234; border-radius: 8px; border: 1px solid #9bcac311; }
+.vote-row.voted { border-color: #9bcac344; }
+.vote-row.isHoh { border-color: #d8c59d44; background: #2e2a0f; }
 .vote-row.isNominee { border-color: #ff444444; background: #2a0f22; opacity: 0.85; }
 .voter-info { flex: 1; min-width: 0; }
 .voter-name { font-size: 14px; color: #fff; font-weight: 500; }
-.hoh-tag { display: inline-block; margin-left: 8px; font-size: 10px; color: #e6c988; background: #e6c98822; padding: 1px 8px; border-radius: 6px; }
+.hoh-tag { display: inline-block; margin-left: 8px; font-size: 10px; color: #d8c59d; background: #d8c59d22; padding: 1px 8px; border-radius: 6px; }
 .nominee-tag { display: inline-block; margin-left: 8px; font-size: 10px; color: #ff4444; background: #ff444422; padding: 1px 8px; border-radius: 6px; }
 .voter-vote { width: 120px; text-align: center; }
-.voted-target { color: #b39bff; font-size: 13px; }
-.not-voted { color: #6b5f92; font-size: 12px; }
+.voted-target { color: #9bcac3; font-size: 13px; }
+.not-voted { color: #6d7879; font-size: 12px; }
 .nominee-skip { color: #ff4444; }
 .voter-action { width: 160px; }
-.bb-select-sm { width: 100%; padding: 6px 8px; background: #1b1130; border: 1px solid #4a3d6e; border-radius: 6px; color: #fff; font-size: 12px; }
-.bb-select-sm:focus { border-color: #e6c988; outline: none; }
-.bb-select-sm option { background: #1b1130; color: #fff; }
+.bb-select-sm { width: 100%; padding: 6px 8px; background: #1c2022; border: 1px solid #4a5556; border-radius: 6px; color: #fff; font-size: 12px; }
+.bb-select-sm:focus { border-color: #d8c59d; outline: none; }
+.bb-select-sm option { background: #1c2022; color: #fff; }
 
-.twist-info-bar { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
-.twist-item { font-size: 13px; color: #a99bd0; }
+.twist-info-bar { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.twist-item { font-size: 13px; color: #a4afb0; }
 .twist-item.triple { color: #e74c3c; }
-.twist-item.karmic { color: #b39bff; }
+.twist-item.karmic { color: #9bcac3; }
 .twist-action-hint { padding: 10px 14px; background: #e74c3c11; border: 1px solid #e74c3c33; border-radius: 8px; font-size: 13px; color: #e74c3c; margin-bottom: 12px; }
-.eviction-result-card { background: linear-gradient(135deg, #2a0f22, #3e1a1a); border: 1px solid #ff4444; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.eviction-result-card { background: #2a0f22; border: 1px solid #ff4444; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 .result-icon { font-size: 48px; }
-.result-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; }
+.result-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
 .result-name { font-size: 22px; font-weight: 700; color: #ff4444; }
-.result-votes { font-size: 14px; color: #a99bd0; margin-top: 4px; }
-.action-section { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.result-votes { font-size: 14px; color: #a4afb0; margin-top: 4px; }
+.action-section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.action-section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .action-buttons { display: flex; gap: 12px; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .bb-btn-danger { border-color: #ff4444; color: #ff4444; }
 .bb-btn-danger:hover { background: #ff444422; }
-.votes-section h3, .history-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 12px; }
+.votes-section h3, .history-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 12px; }
 .votes-section { margin-bottom: 20px; }
 .bb-table { width: 100%; border-collapse: collapse; }
-.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #b39bff11; font-size: 14px; color: #cfc4ea; }
-.bb-table th { color: #8f83b8; font-size: 12px; text-transform: uppercase; }
-.highlight { color: #e6c988; font-weight: 500; }
-.time { font-size: 12px; color: #6b5f92; }
-.empty-cell { text-align: center; color: #6b5f92; padding: 32px; }
+.bb-table th, .bb-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid #9bcac311; font-size: 14px; color: #cad5d6; }
+.bb-table th { color: #a0aeac; font-size: 12px; text-transform: uppercase; }
+.highlight { color: #d8c59d; font-weight: 500; }
+.time { font-size: 12px; color: #6d7879; }
+.empty-cell { text-align: center; color: #6d7879; padding: 32px; }
 </style>

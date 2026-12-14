@@ -58,9 +58,9 @@ onMounted(fetchData)
 <style scoped>
 .bb-logs { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #b39bff22; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn-xs { padding: 4px 12px; font-size: 12px; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .audit-log-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -68,11 +68,11 @@ onMounted(fetchData)
 .audit-log-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 13px; }
 .audit-log-meta time { color: var(--wb-label); font-variant-numeric: tabular-nums; }
 .audit-log-user { color: #f2e9fa; font-weight: 600; }
-.log-type { background: #b39bff15; color: #b39bff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.log-type { background: #9bcac315; color: #9bcac3; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
 .audit-log-detail { margin: 0; color: var(--wb-label); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .empty-state { text-align: center; color: var(--wb-label); padding: 32px 15px; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
-.page-info { font-size: 13px; color: #8f83b8; }
+.page-info { font-size: 13px; color: #a0aeac; }
 @container workspace (min-width: 680px) {
   .audit-log-entry { grid-template-columns: minmax(185px, 1fr) minmax(0, 2.2fr); }
 }

@@ -14,7 +14,7 @@
             <option value="twist">变数挑战</option>
             <option value="finale">终局</option>
           </select>
-          <button class="bb-btn" @click="loadList">🔄 刷新</button>
+          <button class="bb-btn" @click="loadList"><BBIcon name="refresh" /> 刷新</button>
           <button v-if="!readonly && selectedIds.length" class="bb-btn bb-btn-danger" @click="batchDelete">批量删除（{{ selectedIds.length }}）</button>
         </div>
       </div>
@@ -46,7 +46,7 @@
             <div class="ri-meta">
               {{ fmtDate(r.startedAt) }} · {{ r.participants?.length || 0 }}人 · {{ r.eventCount }} 事件
             </div>
-            <div class="ri-winner" v-if="r.winner">🏆 {{ r.winner.playerName }}</div>
+            <div class="ri-winner" v-if="r.winner"><BBIcon name="trophy" /> {{ r.winner.playerName }}</div>
             <div class="ri-winner none" v-else-if="r.status !== 'playing'">无胜者</div>
           </div>
         </div>
@@ -103,9 +103,9 @@
             <div class="replay-transport" aria-label="回放控制">
               <div class="dg-title">明牌回放（{{ snapIndex + 1 }} / {{ snapshots.length }}）</div>
               <div class="snap-controls">
-                <button class="bb-btn" :disabled="snapIndex <= 0" @click="snapIndex--">◀ 上一手</button>
+                <button class="bb-btn" :disabled="snapIndex <= 0" @click="snapIndex--">上一手</button>
                 <input aria-label="选择比赛节点" class="snap-range" type="range" :min="0" :max="snapshots.length - 1" v-model.number="snapIndex" />
-                <button class="bb-btn" :disabled="snapIndex >= snapshots.length - 1" @click="snapIndex++">下一手 ▶</button>
+                <button class="bb-btn" :disabled="snapIndex >= snapshots.length - 1" @click="snapIndex++">下一手 <BBIcon name="play" /></button>
               </div>
               <label v-if="isAbracaSnap || isJigsawSnap">视角
                 <select v-model="viewpoint" class="bb-input"><option value="">赛后全局</option><option v-for="p in detail.participants" :key="p.playerId" :value="p.playerId">{{ p.playerName }}</option></select>
@@ -130,10 +130,10 @@
                   <BBAvatar :name="p.name" size="sm" />
                   <b>{{ p.name }}</b>
                   <span class="ab-seat">#{{ (p.seat ?? 0) + 1 }}</span>
-                  <span v-if="p.isTurn" class="ab-turn">🎯 行动</span>
+                  <span v-if="p.isTurn" class="ab-turn"><BBIcon name="target" /> 行动</span>
                   <span v-if="!p.alive" class="ab-dead">出局</span>
                 </div>
-                <div class="ab-p-stats">❤ {{ p.hp }}/{{ p.maxHp }} · 🦉 {{ p.owls?.length || 0 }} · ⭐ {{ p.scoreTotal }}</div>
+                <div class="ab-p-stats"><BBIcon name="heart" /> {{ p.hp }}/{{ p.maxHp }} · 🦉 {{ p.owls?.length || 0 }} · <BBIcon name="star" /> {{ p.scoreTotal }}</div>
                 <div class="ab-p-hand">
                   <span v-for="(c, i) in p.hand" :key="i" class="ab-card">{{ viewpoint === p.playerId ? '？' : c }}</span>
                   <span v-if="!p.hand || !p.hand.length" class="ab-none">无牌</span>
@@ -196,7 +196,7 @@
                 <div class="gen-p-head">
                   <BBAvatar :name="p.name" size="sm" />
                   <b>{{ p.name }}</b>
-                  <span v-if="p.isTurn" class="ab-turn">🎯</span>
+                  <span v-if="p.isTurn" class="ab-turn"><BBIcon name="target" /></span>
                   <span v-if="p.alive === false" class="ab-dead">出局</span>
                 </div>
                 <div class="gen-fields">
@@ -205,7 +205,7 @@
               </div>
             </div>
 
-            <pre v-else class="tl-data">{{ pretty(curSnap?.data) }}</pre>
+            <p v-else class="empty-hint">此时刻无可显示的局面。</p>
           </div>
 
           <!-- 专属复盘：真实答案 / 回合详情 -->
@@ -232,7 +232,7 @@
               <div v-if="meta.board" class="hgv-replay-final">
                 <div class="snap-sub">
                   最终全屋态势
-                  <span v-if="meta.board.winnerName"> · 🏆 {{ meta.board.winnerName }}</span>
+                  <span v-if="meta.board.winnerName"> · <BBIcon name="trophy" /> {{ meta.board.winnerName }}</span>
                   · 破坏度 {{ meta.board.destruction || 0 }}%
                 </div>
                 <HideAndGoVetoSpectator replay :board="meta.board" />
@@ -501,7 +501,7 @@
                         <td>{{ p.noAnswer ? '未作答' : p.label }}</td>
                         <td>{{ p.timeMs == null ? '-' : (p.timeMs / 1000).toFixed(2) + 's' }}</td>
                         <td>
-                          <span v-if="r.winnerId === p.playerId" class="mc ok">🏆 获胜</span>
+                          <span v-if="r.winnerId === p.playerId" class="mc ok"><BBIcon name="trophy" /> 获胜</span>
                           <span v-else-if="p.eliminated || !p.aliveAfter" class="mc bad">出局</span>
                           <span v-else class="mc ok">存活</span>
                         </td>
@@ -554,7 +554,7 @@
           </div>
 
           <template v-if="section === 'events'">
-          <label class="event-player">选手 <select v-model="focusedPlayer" @change="expanded = {}">
+          <label class="event-player">选手 <select v-model="focusedPlayer">
             <option value="">全部选手</option>
             <option v-for="p in detail.participants || []" :key="p.playerId" :value="p.playerId">{{ p.playerName }}</option>
           </select></label>
@@ -590,12 +590,19 @@
               </span>
             </div>
             <div class="timeline">
-              <div v-for="(e, i) in filteredEvents" :key="i" class="tl-row" :class="e.type">
+              <div v-for="(e, i) in displayedEvents" :key="i" class="tl-row" :class="e.type">
                 <span class="tl-time">{{ fmtTime(e.t) }}</span>
                 <span class="tl-delta">+{{ delta(e.t) }}s</span>
                 <span class="tl-text">{{ e.playerName ? `[${e.playerName}] ` : '' }}{{ e.text }}</span>
-                <button v-if="e.data" class="tl-more" @click="toggle(i)">{{ expanded[i] ? '收起' : '详情' }}</button>
-                <pre v-if="expanded[i]" class="tl-data">{{ pretty(e.data) }}</pre>
+                <details v-if="e.details.length" class="minigame-event-details">
+                  <summary>操作详情</summary>
+                  <dl>
+                    <div v-for="field in e.details" :key="field.key">
+                      <dt>{{ field.label }}</dt>
+                      <dd>{{ field.value }}</dd>
+                    </div>
+                  </dl>
+                </details>
               </div>
               <div v-if="!filteredEvents.length" class="empty-hint">暂无事件</div>
             </div>
@@ -608,6 +615,7 @@
 </template>
 
 <script setup lang="ts">
+import { minigameEventDetails } from '../../../utils/minigameEventDetails'
 import { sanitizeRichText } from '../../../utils/richText'
 import { ref, computed, onMounted } from 'vue'
 import { bbGetMinigameReplays, bbGetMinigameReplay, bbDeleteMinigameReplay, bbBatchDeleteMinigameReplays } from '../../../services/bbApi'
@@ -641,7 +649,6 @@ const interactiveMeta = ['memory-match','quick-math','minority','poker17','missi
 const boardGame = computed(() => ['poker17','jigsaw','abraca','hide-and-go-veto','poison-drink','marble-score'].includes(meta.value?.type || detail.value?.minigameId))
 const skillScene = computed(() => ['click-speed','balance-bar','reaction','swing-pointer'].includes(meta.value?.type))
 const roundScene = computed(() => ['german-heart','number-divination','stay-or-fold','catch-mistress','otev','describe-guess','custom','custom-mode','power-challenge'].includes(meta.value?.type))
-const expanded = ref<Record<number, boolean>>({})
 const selectedIds = ref<string[]>([])
 
 const eventFilters = [
@@ -695,13 +702,28 @@ function toggleAll(e: Event) {
   selectedIds.value = checked ? list.value.map(r => r.id) : []
 }
 
+interface ReplayEvent {
+  t: number
+  type: string
+  text: string
+  playerId?: string
+  playerName?: string
+  data?: unknown
+}
+
 const filteredEvents = computed(() => {
-  const evs = (detail.value?.events || []).filter((e: any) => !focusedPlayer.value || e.playerId === focusedPlayer.value)
+  const events: ReplayEvent[] = detail.value?.events || []
+  const evs = events.filter(e => !focusedPlayer.value || e.playerId === focusedPlayer.value)
   if (eventFilter.value === 'all') return evs
-  if (eventFilter.value === 'finish') return evs.filter((e: any) => e.type === 'finish' || e.type === 'game_end' || e.type === 'game_stop')
-  if (eventFilter.value === 'answer') return evs.filter((e: any) => e.type === 'answer' || e.type === 'choose')
-  return evs.filter((e: any) => e.type === eventFilter.value)
+  if (eventFilter.value === 'finish') return evs.filter(e => e.type === 'finish' || e.type === 'game_end' || e.type === 'game_stop')
+  if (eventFilter.value === 'answer') return evs.filter(e => e.type === 'answer' || e.type === 'choose')
+  return evs.filter(e => e.type === eventFilter.value)
 })
+
+const displayedEvents = computed(() => filteredEvents.value.map(event => ({
+  ...event,
+  details: minigameEventDetails(event.data)
+})))
 
 const focusedPlayer = ref('')
 const winnerIds = computed(() => [
@@ -721,7 +743,6 @@ const replayStates = computed(() => Object.fromEntries((detail.value?.participan
 })))
 function inspectReplayPlayer(id: string) {
   focusedPlayer.value = id
-  expanded.value = {}
   eventFilter.value = 'all'
   section.value = 'events'
 }
@@ -918,8 +939,6 @@ function delta(t: number) {
   const start = detail.value?.startedAt ? new Date(detail.value.startedAt).getTime() : t
   return ((t - start) / 1000).toFixed(1)
 }
-function pretty(d: any) { try { return JSON.stringify(d, null, 2) } catch { return String(d) } }
-function toggle(i: number) { expanded.value = { ...expanded.value, [i]: !expanded.value[i] } }
 
 async function loadList() {
   try {
@@ -938,7 +957,6 @@ async function openReplay(id: string) {
       : await bbGetMinigameReplay(id)
     if (requestNumber !== current) return
     detail.value = replay
-    expanded.value = {}
     markedCells.value = []
     snapIndex.value = mathQuestion.value = voteRound.value = 0
     viewpoint.value = ''
@@ -969,138 +987,136 @@ onMounted(loadList)
 </script>
 
 <style scoped>
-.event-player {display:flex;gap:8px;align-items:center;margin-bottom:10px}.event-player select {background:#251b37;color:#e6d8fa;border:1px solid #7e6b9a;border-radius:6px;padding:6px}
+.event-player {display:flex;gap:8px;align-items:center;margin-bottom:10px}.event-player select {background:#1e2021;color:#dce7e8;border:1px solid #788384;border-radius:6px;padding:6px}
 .poker-felt {padding:24px 12px;text-align:center;background:#17453a;border:2px solid #679984;border-radius:44px;color:#fff}
 .back-list {display:none}
 
 .scene-tabs {display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
-.scene-tabs button {padding:9px 16px;background:#201a32;border:1px solid #554965;border-radius:8px;color:#d4cce4;cursor:pointer}
-.scene-tabs button[aria-pressed=true] {background:#3c3254;border-color:#c8a8f2;color:white}
+.scene-tabs button {padding:9px 16px;background:#1d1f20;border:1px solid #485153;border-radius:8px;color:#d1dcdd;cursor:pointer}
+.scene-tabs button[aria-pressed=true] {background:#313334;border-color:#b0bbbc;color:white}
 .detail-panel {min-width:0;overflow-wrap:anywhere}.dg-block {overflow-x:auto}
-.math-arena { background: linear-gradient(145deg, #17294b, #10182a); border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; margin-bottom: 14px; text-align: center; }
+.math-arena { background: #17294b; border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; margin-bottom: 14px; text-align: center; }
 .math-caption { color: #a9bbdb; font-size: 13px; }
 .math-expression { color: #fff; font-size: clamp(30px, 6vw, 54px); font-weight: 800; padding: 24px 0; }
 .math-nav { display: flex; justify-content: center; gap: 10px; }
-.math-answer { color: #e6c988; margin: 16px 0; }
+.math-answer { color: #d8c59d; margin: 16px 0; }
 .math-players { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .math-player { display: flex; flex-direction: column; gap: 5px; background: #ffffff0c; border-radius: 8px; padding: 10px 16px; color: #dce7ff; }
-.vote-arena { background: linear-gradient(145deg, #272047, #10182a); border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
+.vote-arena { background: #242627; border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
 .vote-question { color: white; font-size: 22px; font-weight: 700; padding: 20px; }
 .vote-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0; }
-.vote-option { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #a894ed66; border-radius: 10px; color: #eee8ff; min-width: 140px; }
-.missing-arena { background: linear-gradient(145deg, #17294b, #10182a); border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+.vote-option { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #9ea9aa66; border-radius: 10px; color: #ebf6f7; min-width: 140px; }
+.missing-arena { background: #17294b; border: 1px solid #ffffff20; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
 .missing-label { color: #b9c6e6; font-size: 13px; margin-bottom: 12px; }
 .missing-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 420px; margin: auto; }
-.missing-grid button[aria-pressed=true] {background:#544865;color:#ffde91}.missing-grid button {cursor:pointer; display: grid; place-items: center; aspect-ratio: 1; background: #253b62; border: 1px solid #6681ab55; border-radius: 6px; font-weight: 700; color: #f3f6ff; }
+.missing-grid button[aria-pressed=true] {background:#475052;color:#ffde91}.missing-grid button {cursor:pointer; display: grid; place-items: center; aspect-ratio: 1; background: #253b62; border: 1px solid #6681ab55; border-radius: 6px; font-weight: 700; color: #f3f6ff; }
 .mg-replay { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
 .filters { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
-.bb-input { padding: 8px 12px; background: #120a22; border: 1px solid #b39bff33; border-radius: 6px; color: #ece7fb; font-size: 13px; }
+.bb-input { padding: 8px 12px; background: #121516; border: 1px solid #9bcac333; border-radius: 6px; color: #edf1f0; font-size: 13px; }
 .replay-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
-.list-panel { background: #1b1130; border: 1px solid #b39bff22; border-radius: 12px; padding: 12px; max-height: 82vh; overflow-y: auto; }
+.list-panel { background: #1c2022; border: 1px solid #9bcac322; border-radius: 12px; padding: 12px; max-height: 82vh; overflow-y: auto; }
 .list-tools { margin-bottom: 8px; }
-.sel-all { font-size: 12px; color: #a99bd0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.sel-all { font-size: 12px; color: #a4afb0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .replay-item { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid #ffffff10; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s; }
 .replay-item:hover { border-color: #4488ff66; }
 .replay-item.active { border-color: #4488ff; background: #4488ff12; }
 .item-check { padding-top: 2px; }
 .item-main { flex: 1; min-width: 0; }
 .ri-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.ri-name { font-size: 13px; color: #ece7fb; font-weight: 600; }
+.ri-name { font-size: 13px; color: #edf1f0; font-weight: 600; }
 .ri-type { font-size: 11px; color: #4488ff; }
-.ri-meta { font-size: 12px; color: #b3a6d6; }
-.ri-winner { font-size: 12px; color: #e6c988; margin-top: 4px; }
-.ri-winner.none { color: #6b5f92; }
-.detail-panel { background: #1b1130; border: 1px solid #b39bff22; border-radius: 12px; padding: 18px; min-width: 0; }
+.ri-meta { font-size: 12px; color: #aeb9ba; }
+.ri-winner { font-size: 12px; color: #d8c59d; margin-top: 4px; }
+.ri-winner.none { color: #6d7879; }
+.detail-panel { background: #1c2022; border: 1px solid #9bcac322; border-radius: 12px; padding: 18px; min-width: 0; }
 .detail-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
-.dh-title { font-size: 18px; font-weight: 700; color: #ece7fb; }
-.dh-sub { font-size: 13px; color: #b3a6d6; margin-top: 4px; }
+.dh-title { font-size: 18px; font-weight: 700; color: #edf1f0; }
+.dh-sub { font-size: 13px; color: #aeb9ba; margin-top: 4px; }
 .dg-block { margin-bottom: 18px; }
-.dg-title { font-size: 14px; color: #b39bff; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.game-rule { font-size: 13px; color: #b9c6e6; line-height: 1.7; padding: 10px 12px; background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 6px; }
+.dg-title { font-size: 14px; color: #9bcac3; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.game-rule { font-size: 13px; color: #b9c6e6; line-height: 1.7; padding: 10px 12px; background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 6px; }
 .player-logs { display: flex; flex-direction: column; gap: 12px; }
 .plog { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 10px 12px; }
 .plog-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.plog-name { font-size: 14px; color: #ece7fb; font-weight: 600; }
-.plog-count { font-size: 12px; color: #b3a6d6; margin-left: auto; }
+.plog-name { font-size: 14px; color: #edf1f0; font-weight: 600; }
+.plog-count { font-size: 12px; color: #aeb9ba; margin-left: auto; }
 .plog-rows { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
 .plog-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 4px 8px; background: #ffffff05; border-radius: 6px; flex-wrap: wrap; }
 .plog-row.eliminate { background: #ff444414; }
 .plog-time { color: #4488ff; font-variant-numeric: tabular-nums; min-width: 48px; }
 .plog-action { color: #ddd; }
-.plog-value { color: #e6e6ff; }
-.plog-result.ok { color: #b39bff; }
+.plog-value { color: #e9f4f5; }
+.plog-result.ok { color: #9bcac3; }
 .plog-result.bad { color: #ff6b6b; }
 .ev-filters { display: flex; gap: 6px; }
-.ev-filter { background: transparent; border: 1px solid #ffffff22; color: #a99bd0; border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
-.ev-filter.active { border-color: #b39bff; color: #b39bff; }
+.ev-filter { background: transparent; border: 1px solid #ffffff22; color: #a4afb0; border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.ev-filter.active { border-color: #9bcac3; color: #9bcac3; }
 .timeline { display: flex; flex-direction: column; gap: 4px; max-height: 50vh; overflow-y: auto; }
 .tl-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #ffffff05; border-radius: 6px; font-size: 13px; flex-wrap: wrap; }
 .tl-row.eliminate { background: #ff444414; }
-.tl-row.finish, .tl-row.game_end, .tl-row.game_stop { background: #e6c98814; }
+.tl-row.finish, .tl-row.game_end, .tl-row.game_stop { background: #d8c59d14; }
 .tl-row.round { background: #4488ff12; }
-.tl-time { color: #6b5f92; font-size: 11px; font-variant-numeric: tabular-nums; }
+.tl-time { color: #6d7879; font-size: 11px; font-variant-numeric: tabular-nums; }
 .tl-delta { color: #4488ff; font-size: 11px; font-variant-numeric: tabular-nums; min-width: 48px; }
 .tl-text { color: #ddd; flex: 1; }
-.tl-more { background: transparent; border: 1px solid #ffffff22; color: #a99bd0; border-radius: 4px; padding: 1px 8px; font-size: 11px; cursor: pointer; }
-.tl-data { flex-basis: 100%; margin: 4px 0 0; padding: 8px; background: #120a22; border-radius: 6px; color: #b9c6e6; font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
-.empty-hint { color: #6b5f92; font-size: 13px; padding: 24px 0; text-align: center; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.bb-btn:hover { background: #b39bff22; }
+.empty-hint { color: #6d7879; font-size: 13px; padding: 24px 0; text-align: center; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn-danger { border-color: #ff444466; color: #ff4444; }
 .bb-btn-danger:hover { background: #ff444422; }
 .golden-answers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .ga-item { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 6px; padding: 4px 10px; font-size: 13px; color: #ddd; }
-.ga-item strong { color: #b39bff; }
+.ga-item strong { color: #9bcac3; }
 .reveal-big { font-size: 15px; color: #ddd; margin-bottom: 12px; }
-.reveal-big strong { color: #e6c988; font-size: 20px; }
+.reveal-big strong { color: #d8c59d; font-size: 20px; }
 .meta-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.meta-table th, .meta-table td { border: 1px solid #ffffff12; padding: 6px 10px; text-align: center; color: #cfc4ea; }
+.meta-table th, .meta-table td { border: 1px solid #ffffff12; padding: 6px 10px; text-align: center; color: #cad5d6; }
 .meta-table th { background: #ffffff08; color: #b9c6e6; font-weight: 600; }
-.mc-name { text-align: left; color: #ece7fb; white-space: nowrap; }
-.mc.ok { color: #b39bff; }
+.mc-name { text-align: left; color: #edf1f0; white-space: nowrap; }
+.mc.ok { color: #9bcac3; }
 .mc.bad { color: #ff6b6b; }
 .mq-text { text-align: left; max-width: 320px; }
-.mq-ans { color: #b39bff; }
+.mq-ans { color: #9bcac3; }
 .race-list { display: flex; flex-direction: column; gap: 12px; }
 .race-item { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 10px 12px; }
 .race-head { font-size: 14px; color: #ddd; margin-bottom: 8px; }
-.race-head strong { color: #e6c988; }
+.race-head strong { color: #d8c59d; }
 .race-clues { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
 .race-clue { font-size: 12.5px; color: #b9c6e6; }
 .spell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .spell-card { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 10px; padding: 10px 12px; }
-.spell-title { font-size: 14px; color: #ece7fb; font-weight: 600; }
-.spell-desc { font-size: 12px; color: #b3a6d6; margin: 4px 0; line-height: 1.4; }
+.spell-title { font-size: 14px; color: #edf1f0; font-weight: 600; }
+.spell-desc { font-size: 12px; color: #aeb9ba; margin: 4px 0; line-height: 1.4; }
 .spell-stock { font-size: 12px; color: #b9c6e6; }
 .snap-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-.snap-range { flex: 1; accent-color: #b39bff; }
+.snap-range { flex: 1; accent-color: #9bcac3; }
 .snap-label { font-size: 13px; color: #b9c6e6; margin-bottom: 10px; }
 .snap-sub { font-size: 13px; color: #ddd; margin-bottom: 8px; }
 .hgv-replay-snap { margin-bottom: 12px; }
 .hgv-replay-final { margin-bottom: 14px; }
 .ab-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
 .ab-p { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 10px; padding: 10px 12px; }
-.ab-p.turn { border-color: #b39bff; background: #b39bff12; }
+.ab-p.turn { border-color: #9bcac3; background: #9bcac312; }
 .ab-p.dead { opacity: 0.5; }
-.ab-p-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #ece7fb; }
-.ab-turn { margin-left: auto; font-size: 11px; color: #b39bff; }
+.ab-p-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #edf1f0; }
+.ab-turn { margin-left: auto; font-size: 11px; color: #9bcac3; }
 .ab-dead { margin-left: auto; font-size: 11px; color: #ff6b6b; }
 .ab-p-stats { font-size: 12px; color: #b9c6e6; margin: 6px 0; }
 .ab-p-hand { display: flex; flex-wrap: wrap; gap: 6px; }
-.ab-card { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 36px; background: #2a1a4a; border: 1px solid #b39bff55; border-radius: 5px; color: #ece7fb; font-weight: 700; font-size: 14px; }
-.ab-none { color: #6b5f92; font-size: 12px; }
+.ab-card { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 36px; background: #2c3234; border: 1px solid #9bcac355; border-radius: 5px; color: #edf1f0; font-weight: 700; font-size: 14px; }
+.ab-none { color: #6d7879; font-size: 12px; }
 .ab-tower { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.ab-tower-item { font-size: 12px; color: #e0d7ff; background: #ffffff08; border-radius: 6px; padding: 2px 8px; }
-.ab-seat { color: #b3a6d6; font-size: 11px; }
+.ab-tower-item { font-size: 12px; color: #dbe6e7; background: #ffffff08; border-radius: 6px; padding: 2px 8px; }
+.ab-seat { color: #aeb9ba; font-size: 11px; }
 .gen-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .gen-p { background: #ffffff06; border: 1px solid #ffffff12; border-radius: 10px; padding: 10px 12px; }
-.gen-p.turn { border-color: #b39bff; background: #b39bff12; }
+.gen-p.turn { border-color: #9bcac3; background: #9bcac312; }
 .gen-p.dead { opacity: 0.55; }
-.gen-p-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 14px; color: #ece7fb; }
-.gen-fields { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #e0d7ff; }
-.gen-f b { color: #b3a6d6; font-weight: 500; }
+.gen-p-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 14px; color: #edf1f0; }
+.gen-fields { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #dbe6e7; }
+.gen-f b { color: #aeb9ba; font-weight: 500; }
 @media (max-width: 760px) {
   .replay-layout { grid-template-columns: 1fr; }
   .list-panel { max-height: 40vh; }

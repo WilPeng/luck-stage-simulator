@@ -5,7 +5,7 @@
         <div class="mgs-modal">
           <div class="mgs-header">
             <div class="mgs-header-left">
-              <span class="mgs-header-icon">🎮</span>
+              <span class="mgs-header-icon"><BBIcon name="game" /></span>
               <h3>{{ title }}</h3>
             </div>
             <button class="mgs-close" @click="close" aria-label="关闭">✕</button>
@@ -16,7 +16,7 @@
             </template>
             <div v-else class="mgs-options">
               <div class="opt-title">
-                {{ pendingGame.icon }} {{ pendingGame.name }} · 配置
+                <BBIcon :name="pendingGame.icon" /> {{ pendingGame.name }} · 配置
               </div>
 
               <!-- 拼图：上传 1:1 图片 -->
@@ -264,11 +264,11 @@
                   </label>
                   <label class="opt-label">OTEV 形象
                     <select v-model="options.otveAvatar" class="opt-number">
-                      <option value="🐐">🐐 山羊</option>
-                      <option value="🦎">🦎 变色龙</option>
-                      <option value="🐷">🐷 猪</option>
-                      <option value="👽">👽 外星人</option>
-                      <option value="🕊️">🕊️ 鸽子</option>
+                      <option value="🐐">山羊</option>
+                      <option value="🦎">变色龙</option>
+                      <option value="🐷">猪</option>
+                      <option value="👽">外星人</option>
+                      <option value="🕊️">鸽子</option>
                     </select>
                   </label>
                 </div>
@@ -286,7 +286,7 @@
                   <div class="opt-subtitle">OTEV 之歌（可选）</div>
                   <p class="opt-hint">上传后会在 OTEV 唱歌阶段播放；不传也能正常游玩。</p>
                   <div v-if="options.audioUrl" class="opt-media-preview">
-                    <span>🎵 {{ options.audioName || options.audioUrl }}</span>
+                    <span><BBIcon name="music" /> {{ options.audioName || options.audioUrl }}</span>
                     <button class="opt-remove" type="button" @click="removeAudio">移除</button>
                   </div>
                   <BBUploadBox v-else accept="audio/*" icon="🎵" label="点击或拖拽上传 OTEV 之歌"
@@ -572,7 +572,6 @@ function parseMinorityQuestions(raw: any): { text: string; options: [string, str
   justify-content: center;
   padding: 24px;
   background: rgba(4, 6, 20, 0.72);
-  backdrop-filter: blur(6px);
 }
 
 .mgs-modal {
@@ -580,17 +579,10 @@ function parseMinorityQuestions(raw: any): { text: string; options: [string, str
   max-height: 88vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(165deg, #17173a 0%, #0d0d24 100%);
-  border: 1px solid #b39bff33;
+  background: #17173a;
+  border: 1px solid #9bcac333;
   border-radius: 18px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 50px rgba(179, 155, 255, 0.06);
   overflow: hidden;
-  animation: mgs-pop 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-@keyframes mgs-pop {
-  from { opacity: 0; transform: translateY(14px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .mgs-header {
@@ -599,7 +591,7 @@ function parseMinorityQuestions(raw: any): { text: string; options: [string, str
   justify-content: space-between;
   padding: 20px 28px;
   border-bottom: 1px solid #ffffff12;
-  background: linear-gradient(180deg, #1c1c44 0%, transparent 100%);
+  background: #1c1c44;
   flex-shrink: 0;
 }
 
@@ -656,11 +648,11 @@ function parseMinorityQuestions(raw: any): { text: string; options: [string, str
   background: transparent;
 }
 .mgs-body::-webkit-scrollbar-thumb {
-  background: #b39bff33;
+  background: #9bcac333;
   border-radius: 4px;
 }
 .mgs-body::-webkit-scrollbar-thumb:hover {
-  background: #b39bff55;
+  background: #9bcac355;
 }
 
 .mgs-fade-enter-active,
@@ -676,36 +668,36 @@ function parseMinorityQuestions(raw: any): { text: string; options: [string, str
 .opt-title { font-size: 16px; font-weight: 700; color: #eaeaff; }
 .opt-hint { font-size: 13px; color: #b3a6d6; line-height: 1.6; margin: 0; }
 .opt-file { color: #cfc4ea; font-size: 13px; }
-.opt-loading { color: #b39bff; font-size: 13px; }
+.opt-loading { color: #9bcac3; font-size: 13px; }
 .opt-error { color: #ff6b6b; font-size: 13px; margin: 0; }
 .opt-preview { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.opt-preview img { width: 220px; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid #b39bff55; }
-.opt-reupload { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.opt-preview img { width: 220px; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid #9bcac355; }
+.opt-reupload { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
 .opt-label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #bdb3dd; }
-.opt-block { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: #ffffff08; border: 1px solid #b39bff33; border-radius: 10px; }
+.opt-block { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: #ffffff08; border: 1px solid #9bcac333; border-radius: 10px; }
 .opt-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #ddd; cursor: pointer; user-select: none; }
-.opt-check input { width: 16px; height: 16px; accent-color: #b39bff; }
+.opt-check input { width: 16px; height: 16px; accent-color: #9bcac3; }
 .opt-subtitle { font-size: 13px; color: #bdb3dd; font-weight: 600; }
-.opt-media-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #17112a; border: 1px solid #b39bff44; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #e0d7ff; word-break: break-all; }
+.opt-media-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #17112a; border: 1px solid #9bcac344; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #e0d7ff; word-break: break-all; }
 .opt-radio-row { display: flex; gap: 18px; flex-wrap: wrap; }
 .opt-row { display: flex; flex-wrap: wrap; gap: 16px; }
-.opt-number { width: 140px; max-width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #b39bff44; border-radius: 6px; color: #ece7fb; }
-.opt-textarea { width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #b39bff44; border-radius: 6px; color: #ece7fb; font-family: inherit; font-size: 13px; resize: vertical; box-sizing: border-box; }
+.opt-number { width: 140px; max-width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #9bcac344; border-radius: 6px; color: #edf1f0; }
+.opt-textarea { width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #9bcac344; border-radius: 6px; color: #edf1f0; font-family: inherit; font-size: 13px; resize: vertical; box-sizing: border-box; }
 .opt-questions { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
-.opt-question-row { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #ffffff06; border: 1px solid #b39bff22; border-radius: 8px; }
+.opt-question-row { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #ffffff06; border: 1px solid #9bcac322; border-radius: 8px; }
 .opt-question-head { display: flex; align-items: center; justify-content: space-between; }
-.opt-question-no { font-size: 12px; color: #b39bff; font-weight: 600; }
+.opt-question-no { font-size: 12px; color: #9bcac3; font-weight: 600; }
 .opt-question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.opt-input { width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #b39bff44; border-radius: 6px; color: #ece7fb; font-family: inherit; font-size: 13px; box-sizing: border-box; }
-.opt-input:focus { outline: none; border-color: #b39bff; }
+.opt-input { width: 100%; padding: 8px 12px; background: #17112a; border: 1px solid #9bcac344; border-radius: 6px; color: #edf1f0; font-family: inherit; font-size: 13px; box-sizing: border-box; }
+.opt-input:focus { outline: none; border-color: #9bcac3; }
 .opt-remove { background: transparent; border: none; color: #ff6b6b; font-size: 12px; cursor: pointer; padding: 2px 6px; }
 .opt-remove:hover { text-decoration: underline; }
-.opt-add { align-self: flex-start; background: transparent; border: 1px dashed #b39bff66; color: #b39bff; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.opt-add:hover { background: #b39bff11; }
+.opt-add { align-self: flex-start; background: transparent; border: 1px dashed #9bcac366; color: #9bcac3; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.opt-add:hover { background: #9bcac311; }
 .opt-actions { display: flex; gap: 12px; margin-top: 8px; }
-.opt-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 8px 20px; border-radius: 6px; cursor: pointer; }
+.opt-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; }
 .opt-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.opt-primary { border-color: #b39bff; background: #b39bff22; }
+.opt-primary { border-color: #9bcac3; background: #9bcac322; }
 
 @media (max-width: 640px) {
   .mgs-overlay { padding: 0; }

@@ -4,8 +4,8 @@
       <button type="button" title="加粗" @mousedown.prevent="cmd('bold')"><b>B</b></button>
       <button type="button" title="斜体" @mousedown.prevent="cmd('italic')"><i>I</i></button>
       <button type="button" title="下划线" @mousedown.prevent="cmd('underline')"><u>U</u></button>
-      <button type="button" title="插入链接" @mousedown.prevent="insertLink">🔗 链接</button>
-      <button type="button" title="插入图片" @mousedown.prevent="pickImage">🖼 图片</button>
+      <button type="button" title="插入链接" @mousedown.prevent="insertLink"><BBIcon name="link" /> 链接</button>
+      <button type="button" title="插入图片" @mousedown.prevent="pickImage"><BBIcon name="image" /> 图片</button>
       <input ref="fileInput" type="file" accept="image/*" class="rt-file" @change="onFile" />
       <span v-if="uploading" class="rt-uploading">图片上传中…</span>
     </div>
@@ -88,13 +88,13 @@ watch(() => props.modelValue, (v) => {
 </script>
 
 <style scoped>
-.rt-editor { border: 1px solid #b39bff33; border-radius: 8px; overflow: hidden; background: #17112a; }
-.rt-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid #b39bff22; flex-wrap: wrap; }
-.rt-toolbar button { background: transparent; border: 1px solid #b39bff33; border-radius: 4px; color: #cfc4ea; padding: 3px 10px; cursor: pointer; font-size: 13px; }
-.rt-toolbar button:hover { border-color: #b39bff66; color: #b39bff; }
+.rt-editor { border: 1px solid #9bcac333; border-radius: 8px; overflow: hidden; background: #17191a; }
+.rt-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid #9bcac322; flex-wrap: wrap; }
+.rt-toolbar button { background: transparent; border: 1px solid #9bcac333; border-radius: 4px; color: #cad5d6; padding: 3px 10px; cursor: pointer; font-size: 13px; }
+.rt-toolbar button:hover { border-color: #9bcac366; color: #9bcac3; }
 .rt-file { display: none; }
-.rt-uploading { color: #b39bff; font-size: 12px; }
-.rt-content { min-height: 70px; max-height: 220px; overflow-y: auto; padding: 10px 12px; color: #ece7fb; font-size: 14px; line-height: 1.5; outline: none; }
+.rt-uploading { color: #9bcac3; font-size: 12px; }
+.rt-content { min-height: 70px; max-height: 220px; overflow-y: auto; padding: 10px 12px; color: #edf1f0; font-size: 14px; line-height: 1.5; outline: none; }
 .rt-content:empty::before { content: attr(data-placeholder); color: #557; }
 .rt-content :deep(img) { max-width: 100%; border-radius: 6px; margin: 6px 0; }
 .rt-content :deep(a) { color: #4ea1ff; }

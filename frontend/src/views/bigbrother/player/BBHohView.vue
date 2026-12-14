@@ -54,7 +54,7 @@
 
       <!-- 上一轮 HOH 不能连任 -->
       <div v-else-if="isPrevHoh" class="hoh-card prev-hoh">
-        <div class="hoh-crown">👑</div>
+        <div class="hoh-crown"><BBIcon name="crown" /></div>
         <div class="hoh-body">
           <div class="hoh-label">不能连任</div>
           <div class="hoh-hint">你上一轮是 HOH，不能参加本轮 HOH 竞争，请等待 HOH 竞争结果。</div>
@@ -63,7 +63,7 @@
 
       <!-- 等待中 -->
       <div v-else class="hoh-card pending">
-        <div class="hoh-crown">👑</div>
+        <div class="hoh-crown"><BBIcon name="crown" /></div>
         <div class="hoh-body">
           <div class="hoh-label">HOH 竞争尚未进行</div>
           <div class="hoh-hint">等待管理员开启 HOH 竞争</div>
@@ -285,29 +285,29 @@ onUnmounted(() => {
 <style scoped>
 .bb-hoh-player { max-width: 600px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #b39bff44; }
-.history-tag { background: #88888822; color: #a99bd0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
-.future-tag { background: #44444422; color: #6b5f92; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
-.minigame-section { margin-bottom: 20px; background: #1b1130; border: 1px solid #b39bff22; border-radius: 12px; overflow: hidden; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.history-tag { background: #88888822; color: #a4afb0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
+.future-tag { background: #44444422; color: #6d7879; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
+.minigame-section { margin-bottom: 20px; background: #1c2022; border: 1px solid #9bcac322; border-radius: 12px; overflow: hidden; }
 .hoh-announcement { animation: fadeIn 0.4s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.hoh-card { background: linear-gradient(135deg, #1b1130, #2a1a4a); border: 1px solid #4a3d6e; border-radius: 16px; padding: 32px 24px; display: flex; align-items: center; gap: 20px; }
-.hoh-card.is-me { border-color: #b39bff; background: linear-gradient(135deg, #0a1a0a, #1e1636); box-shadow: 0 0 20px rgba(179, 155, 255, 0.1); }
-.hoh-card.pending { border-color: #4a3d6e; }
-.hoh-card.prev-hoh { border-color: #e6c98844; opacity: 0.8; }
+.hoh-card { background: #1c2022; border: 1px solid #4a5556; border-radius: 16px; padding: 32px 24px; display: flex; align-items: center; gap: 20px; }
+.hoh-card.is-me { border-color: #9bcac3; background: #0a1a0a; box-shadow: 0 0 20px rgba(155, 202, 195, 0.1); }
+.hoh-card.pending { border-color: #4a5556; }
+.hoh-card.prev-hoh { border-color: #d8c59d44; opacity: 0.8; }
 .hoh-crown { font-size: 56px; flex-shrink: 0; }
 .hoh-body { flex: 1; }
-.hoh-label { font-size: 12px; color: #8f83b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.hoh-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
 .hoh-name { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-.hoh-card:not(.is-me) .hoh-name { color: #e6c988; }
-.hoh-card.is-me .hoh-name { color: #b39bff; }
-.me-badge { background: #b39bff; color: #000; padding: 2px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+.hoh-card:not(.is-me) .hoh-name { color: #d8c59d; }
+.hoh-card.is-me .hoh-name { color: #9bcac3; }
+.me-badge { background: #9bcac3; color: #000; padding: 2px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
 .hoh-desc { font-size: 14px; line-height: 1.6; }
-.hoh-card:not(.is-me) .hoh-desc { color: #a99bd0; }
-.hoh-card.is-me .hoh-desc { color: #b39bffcc; }
-.hoh-hint { color: #6b5f92; font-size: 14px; margin-top: 8px; }
-.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #8f83b8; font-size: 14px; }
-.loading-spinner { width: 32px; height: 32px; border: 3px solid #b39bff22; border-top-color: #b39bff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.hoh-card:not(.is-me) .hoh-desc { color: #a4afb0; }
+.hoh-card.is-me .hoh-desc { color: #9bcac3cc; }
+.hoh-hint { color: #6d7879; font-size: 14px; margin-top: 8px; }
+.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #a0aeac; font-size: 14px; }
+.loading-spinner { width: 32px; height: 32px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 </style>

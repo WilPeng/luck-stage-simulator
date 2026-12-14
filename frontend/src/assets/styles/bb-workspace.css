@@ -1,8 +1,8 @@
 /* Shared workspace chrome and route-level layout. Keep game boards and exported tables isolated. */
 :is(.bb-admin-layout, .bb-player-layout) {
   --workspace-gutter: clamp(16px, 2vw, 32px);
-  --workspace-surface: #211633;
-  --workspace-line: #b39bff32;
+  --workspace-surface: #1b1d1e;
+  --workspace-line: var(--bb-border);
   --workspace-header-height: 60px;
 }
 
@@ -38,7 +38,7 @@
 }
 
 :is(.app-container, .bb-modal-overlay) :focus-visible {
-  outline: 2px solid #e6d2a5;
+  outline: 2px solid var(--bb-accent);
   outline-offset: 2px;
 }
 
@@ -51,10 +51,11 @@
   gap: 10px 16px;
   min-width: 0;
   margin-block-end: clamp(16px, 2.2vw, 28px);
-  padding: clamp(14px, 2.1vw, 24px);
-  border: 1px solid var(--workspace-line);
-  border-radius: 14px;
-  background: linear-gradient(115deg, #322144, var(--workspace-surface) 64%);
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .app-container .bb-main > * > :is(.page-header, .welcome-section) h1 {
@@ -90,10 +91,11 @@
 .bb-main .bb-dashboard .progress-section,
 .bb-main .bb-dashboard .quick-actions,
 .bb-main .bb-home > .action-section {
-  padding: clamp(14px, 2vw, 22px);
-  border: 1px solid var(--workspace-line);
-  border-radius: 14px;
-  background: var(--workspace-surface);
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .bb-dashboard .round-overview {
@@ -126,7 +128,7 @@
 
 .bb-main .bb-home .stage-link {
   border: 1px solid var(--workspace-line);
-  background-color: #b39bff0d;
+  background-color: #9bcac30d;
   font-family: inherit;
   text-align: start;
 }
@@ -200,7 +202,7 @@
   font-family: inherit;
 }
 .bb-chat-logs button.rl-item { width: 100%; text-align: start; }
-.bb-chat-logs button.rl-item.active { background: #b39bff22; }
+.bb-chat-logs button.rl-item.active { background: #9bcac322; }
 .bb-chat-logs button.load-more { display: block; width: 100%; }
 .bb-chat-logs button.seen { display: block; color: var(--bb-text-secondary); padding-block: 4px; }
 .bb-chat-logs .seen-detail { max-width: 100%; }
@@ -242,13 +244,6 @@
 .bb-main .bb-house .map-wrap { flex-shrink: 0; }
 .bb-main .bb-house :is(.invite-row, .hoh-sleep-row),
 .bb-main .bb-house .comove-row { flex-wrap: wrap; }
-
-/* 登录卡保留原有主题，统一表单触控间距与聚焦状态。 */
-.app-container .login-page .field:focus-within {
-  border-color: var(--bb-gold);
-}
-.app-container .login-page .field input { min-width: 0; }
-.app-container .login-page .eye { padding: 9px; }
 
 @media (max-width: 900px) {
   :is(.bb-admin-layout, .bb-player-layout) .header-info { gap: 6px; min-width: 0; }
@@ -298,7 +293,7 @@
     top: var(--workspace-header-height);
     height: calc(100dvh - var(--workspace-header-height));
     visibility: hidden;
-    background: #1d132e;
+    background: #191b1c;
   }
 
   .app-container :is(.bb-admin-layout, .bb-player-layout) :is(.bb-sider, .bb-sidebar).open {
@@ -311,7 +306,7 @@
     inset: var(--workspace-header-height) 0 0;
     z-index: 98;
     border: 0;
-    background: #080411aa;
+    background: #0f1112aa;
   }
 
   .app-container .bb-player-layout > .restricted-banner {
@@ -347,7 +342,7 @@
   padding: 14px;
   border: 1px solid var(--workspace-line);
   border-radius: 10px;
-  background: #120a224d;
+  background: #1215164d;
 }
 .bb-main .bb-endgame .round-step .step-head { flex-wrap: wrap; }
 .bb-main .bb-eviction-admin :is(.stats-row, .vote-row, .action-buttons),
@@ -378,7 +373,7 @@
   font-family: inherit;
   text-align: start;
 }
-.bb-admin-layout button.nav-item:hover { background: #b39bff0f; }
+.bb-admin-layout button.nav-item:hover { background: #9bcac30f; }
 .bb-admin-layout button.nav-item.active {
   border-left-color: var(--bb-gold);
   background: var(--bb-accent-soft);
@@ -440,10 +435,10 @@
 
 /* Nomination workspace */
 .bb-main > :is(.bb-nomination-admin, .bb-nomination-player):has(> .nomination-masthead) {
-  --nom-panel: #1b1625;
-  --nom-row: #231c30;
-  --nom-line: #b39bff29;
-  --nom-gold: #f3d49b;
+  --nom-panel: #1b1d1e;
+  --nom-row: #1f2122;
+  --nom-line: #9bcac329;
+  --nom-gold: #d8c59d;
   display: grid;
   gap: 14px;
   max-width: 1120px;
@@ -455,23 +450,21 @@
   align-items: end;
   justify-content: space-between;
   gap: 12px 20px;
-  padding: clamp(16px, 3vw, 28px);
-  border: 1px solid var(--nom-line);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #32243a, #20192c 75%);
+  padding-block-end: 16px;
+  border-bottom: 1px solid var(--bb-border);
 }
 .bb-main .nomination-masthead h1 {
   margin-top: 4px;
   font-size: clamp(27px, 4vw, 42px);
   line-height: 1.15;
 }
-.nomination-round { color: var(--nom-gold); font-size: 13px; }
-.nomination-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-.nomination-badges span, .nomination-vote-progress {
+.nomination-round { color: var(--bb-text-secondary); font-size: 13px; }
+.nomination-context { color: var(--bb-text-secondary); font-size: 13px; }
+.nomination-vote-progress {
   padding: 5px 10px;
   border: 1px solid var(--nom-line);
   border-radius: 99px;
-  background: #0d081a55;
+  background: #11131455;
   color: var(--bb-text-primary);
   font-size: 13px;
 }
@@ -495,7 +488,7 @@
   border: 1px solid var(--nom-line);
   border-radius: 16px;
 }
-.nomination-masthead ~ .nomination-card { border-color: #f3d49b55; }
+.nomination-masthead ~ .nomination-card { border-color: #d8c59d55; }
 .nomination-card-head {
   display: flex;
   align-items: baseline;

@@ -100,7 +100,7 @@
               </template>
               <td class="msr-total" :style="{ color: row.color }">{{ row.score }}</td>
               <td class="msr-result" :class="row.isWinner ? 'ok' : (row.status === '淘汰' ? 'bad' : '')">
-                {{ row.isWinner ? '🏆 获胜' : row.status }}
+                {{ row.isWinner ? '获胜' : row.status }}
               </td>
             </tr>
           </tbody>
@@ -279,10 +279,10 @@ function statusClass(s: string) {
 
 <style scoped>
 .msr { display: flex; flex-direction: column; gap: 14px; }
-.msr-head { background: #b39bff0e; border-left: 3px solid #b39bff; border-radius: 8px; padding: 12px 14px; }
-.msr-title { font-size: 15px; font-weight: 700; color: #ece7fb; }
+.msr-head { background: #9bcac30e; border-left: 3px solid #9bcac3; border-radius: 8px; padding: 12px 14px; }
+.msr-title { font-size: 15px; font-weight: 700; color: #edf1f0; }
 .msr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.msr-tag { font-size: 12px; color: #c9a6ff; background: #b39bff18; border: 1px solid #b39bff33; border-radius: 6px; padding: 2px 8px; }
+.msr-tag { font-size: 12px; color: #c9a6ff; background: #9bcac318; border: 1px solid #9bcac333; border-radius: 6px; padding: 2px 8px; }
 .msr-desc { font-size: 13px; color: #b9c6e6; line-height: 1.6; margin-top: 8px; }
 .msr-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr); gap: 14px; align-items: start; }
 .msr-map { min-width: 0; position: relative; }
@@ -290,19 +290,19 @@ function statusClass(s: string) {
   position: absolute; top: 8px; left: 8px; z-index: 2;
   font-size: 10.5px; color: #d9d2f2; background: rgba(10, 7, 22, 0.74);
   border: 1px solid #ffffff14; border-radius: 6px; padding: 3px 7px;
-  pointer-events: none; backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 .msr-round-filter { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-.msr-filter-label { font-size: 11px; color: #8f83b8; }
+.msr-filter-label { font-size: 11px; color: #a0aeac; }
 .msr-filter-btn {
   font-size: 11px; color: #b9a9e6; background: #ffffff06; border: 1px solid #ffffff14;
   border-radius: 6px; padding: 3px 8px; cursor: pointer; transition: all 0.15s;
 }
-.msr-filter-btn:hover { border-color: #b39bff66; }
-.msr-filter-btn.active { color: #120a22; background: #b39bff; border-color: #b39bff; font-weight: 700; }
+.msr-filter-btn:hover { border-color: #9bcac366; }
+.msr-filter-btn.active { color: #121516; background: #9bcac3; border-color: #9bcac3; font-weight: 700; }
 .msr-filter-hint { font-size: 10.5px; color: #7d6fa6; margin-top: 5px; line-height: 1.5; }
 .msr-legend { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 11px 12px; }
-.msr-legend-title { font-size: 12px; color: #b39bff; font-weight: 700; margin-bottom: 7px; }
+.msr-legend-title { font-size: 12px; color: #9bcac3; font-weight: 700; margin-bottom: 7px; }
 .msr-cells { display: flex; flex-wrap: wrap; gap: 5px; max-height: 200px; overflow-y: auto; }
 .msr-cell { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #cfc4ea; background: #ffffff06; border-radius: 5px; padding: 2px 6px; }
 .msr-cell i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
@@ -312,13 +312,13 @@ function statusClass(s: string) {
 .mp-seat { font-size: 10px; color: #7d6fa6; font-variant-numeric: tabular-nums; }
 .mp-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-score { font-weight: 800; }
-.mp-status { font-size: 11px; color: #8f83b8; }
+.mp-status { font-size: 11px; color: #a0aeac; }
 .mp-status.ok { color: #7ee0a0; }
 .mp-status.bad { color: #ff6b6b; }
 .msr-block { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 10px; padding: 12px; }
-.msr-block-title { font-size: 13px; color: #b39bff; font-weight: 700; margin-bottom: 10px; }
+.msr-block-title { font-size: 13px; color: #9bcac3; font-weight: 700; margin-bottom: 10px; }
 .msr-note { margin-left: 8px; font-size: 11px; color: #7d6fa6; font-weight: 400; }
-.msr-tie { font-size: 12.5px; color: #e6c988; background: #e6c98810; border: 1px solid #e6c98833; border-radius: 7px; padding: 7px 10px; margin-bottom: 10px; }
+.msr-tie { font-size: 12.5px; color: #d8c59d; background: #d8c59d10; border: 1px solid #d8c59d33; border-radius: 7px; padding: 7px 10px; margin-bottom: 10px; }
 .msr-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
 .msr-table-wrap { overflow-x: auto; }
 .msr-table th, .msr-table td { border-bottom: 1px solid #ffffff12; border-right: 1px solid #ffffff0c; padding: 6px 8px; text-align: center; color: #cfc4ea; white-space: nowrap; }
@@ -335,18 +335,18 @@ function statusClass(s: string) {
 .msr-table th.col-player { z-index: 2; }
 .player-cell { display: flex; align-items: center; gap: 6px; }
 .msr-score-cell { font-weight: 700; font-variant-numeric: tabular-nums; }
-.msr-score-cell.empty { color: #4a3d6e; }
+.msr-score-cell.empty { color: #4a5556; }
 .msr-total { font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
-.msr-result { font-size: 11.5px; color: #8f83b8; }
+.msr-result { font-size: 11.5px; color: #a0aeac; }
 .msr-result.ok { color: #7ee0a0; font-weight: 700; }
 .msr-result.bad { color: #ff6b6b; }
 .msr-rounds { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
 .msr-round { background: #ffffff05; border: 1px solid #ffffff10; border-radius: 8px; padding: 8px 10px; }
-.msr-round-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: #ece7fb; font-weight: 700; margin-bottom: 6px; }
+.msr-round-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: #edf1f0; font-weight: 700; margin-bottom: 6px; }
 .msr-round-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .msr-win { color: #7ee0a0; font-weight: 500; }
 .msr-out { color: #ff8a8a; font-weight: 500; }
-.msr-out em { font-style: normal; color: #b39bff; font-size: 11px; }
+.msr-out em { font-style: normal; color: #9bcac3; font-size: 11px; }
 .msr-throws { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; }
 .msr-throw { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #cfc4ea; background: #ffffff04; border-radius: 5px; border-left: 2px solid transparent; padding: 4px 6px; }
 .msr-throw.out { color: #ff8a8a; background: #ff444410; }

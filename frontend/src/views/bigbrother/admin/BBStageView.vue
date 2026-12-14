@@ -90,16 +90,16 @@
         <span class="jury-size-hint">（赛季开始前设置，最后 {{ finalSize }} 人进入决赛不淘汰，再往前 {{ jurySize }} 个淘汰者为陪审团）</span>
       </div>
       <p class="auto-gen-hint">
-        💡 淘汰者名次和陪审团状态会根据在线房客数（{{ totalHouseguests }}人<template v-if="walkedCount">，已扣除 {{ walkedCount }} 名退赛</template>）、Jury人数（{{ jurySize }}人）和Final人数（{{ finalSize }}人）自动计算
+        <BBIcon name="bolt" /> 淘汰者名次和陪审团状态会根据在线房客数（{{ totalHouseguests }}人<template v-if="walkedCount">，已扣除 {{ walkedCount }} 名退赛</template>）、Jury人数（{{ jurySize }}人）和Final人数（{{ finalSize }}人）自动计算
       </p>
 
       <!-- 终局轮次预告 -->
       <div v-if="final3Round > 0" class="final3-hint" :class="{ warning: isCurrentRoundFinal3 }">
-        🏁 按当前配置，普通淘汰将在<strong>第 {{ final3Round - 1 }} 周</strong>结束，存活来到 3 人；随后进入<strong>第 {{ final3Round }} 周 F3 终局</strong>（三轮小游戏 → FHOH 带走 1 人进 FTC），第 {{ championRound }} 周由陪审团进行冠军投票。
+        <BBIcon name="flag" /> 按当前配置，普通淘汰将在<strong>第 {{ final3Round - 1 }} 周</strong>结束，存活来到 3 人；随后进入<strong>第 {{ final3Round }} 周 F3 终局</strong>（三轮小游戏 → FHOH 带走 1 人进 FTC），第 {{ championRound }} 周由陪审团进行冠军投票。
         <span v-if="isCurrentRoundFinal3">（当前即终局！）</span>
       </div>
       <div v-else class="final3-hint faint">
-        🏁 配置淘汰轮后，将自动进入终局轮（F3：三轮小游戏决出 FHOH → 冠军投票）。
+        <BBIcon name="flag" /> 配置淘汰轮后，将自动进入终局轮（F3：三轮小游戏决出 FHOH → 冠军投票）。
       </div>
 
       <div class="config-table-wrapper">
@@ -117,12 +117,12 @@
               :class="{ locked: isRoundLocked(cfg.round) }">
               <td class="col-round">
                 <span class="round-label">第{{ cfg.round }}周</span>
-                <span v-if="isRoundLocked(cfg.round)" class="lock-icon">🔒</span>
+                <span v-if="isRoundLocked(cfg.round)" class="lock-icon"><BBIcon name="lock" /></span>
               </td>
               <td class="col-twist">
                 <div class="twist-tags-row">
                   <span v-for="tid in cfg.twists" :key="tid" class="twist-tag" :title="getTwistName(tid)">
-                    <span class="tag-icon">{{ getTwistIcon(tid) }}</span>
+                    <span class="tag-icon"><BBIcon :name="getTwistIcon(tid)" /></span>
                     <span class="tag-name">{{ getTwistName(tid) }}</span>
                     <button v-if="!isRoundLocked(cfg.round)" class="tag-remove" @click="removeTwist(idx, tid)">×</button>
                   </span>
@@ -135,8 +135,8 @@
                 <span class="rank-value" :class="{ auto: true, noevict: getEvictCount(cfg.round) === 0 }">{{ getEliminationRankRange(cfg.round) }}</span>
               </td>
               <td class="col-jury">
-                <span class="jury-badge" :class="{ yes: isJuryRound(cfg.round), no: !isJuryRound(cfg.round) }">
-                  {{ isJuryRound(cfg.round) ? '👨‍⚖️ 是' : '否' }}
+                <span class="jury-label">
+                  {{ isJuryRound(cfg.round) ? '是' : '否' }}
                 </span>
               </td>
             </tr>
@@ -147,15 +147,15 @@
       <!-- 终局固定轮次 -->
       <div class="endgame-rows">
         <div class="endgame-row">
-          <span class="endgame-badge f3">🏁 F3 终局（第 {{ final3Round }} 周）</span>
+          <span class="endgame-label"><BBIcon name="flag" /> F3 终局（第 {{ final3Round }} 周）</span>
           <span class="endgame-desc">存活 3 人：三轮小游戏决出 FHOH → 带走 1 人进 FTC</span>
         </div>
         <div class="endgame-row">
-          <span class="endgame-badge champ">🏆 冠军投票（第 {{ championRound }} 周）</span>
+          <span class="endgame-label"><BBIcon name="trophy" /> 冠军投票（第 {{ championRound }} 周）</span>
           <span class="endgame-desc">陪审团二选一投票产生冠军，赛季结束</span>
         </div>
       </div>
-      <p class="auto-lock-hint">🔒 赛季总周数（普通淘汰轮 + F3 终局 + 冠军投票）由房客人数与淘汰计划自动演算，无需手动增删轮次。</p>
+      <p class="auto-lock-hint"><BBIcon name="lock" /> 赛季总周数（普通淘汰轮 + F3 终局 + 冠军投票）由房客人数与淘汰计划自动演算，无需手动增删轮次。</p>
       <footer class="season-planner-save">
         <span>轮次与终局规则</span>
         <button class="bb-btn bb-btn-primary" @click="handleSaveConfig" :disabled="saving">
@@ -180,7 +180,7 @@
                   :checked="pickerSelected.has(twist.id)"
                   @change="togglePickerTwist(twist.id)"
                 />
-                <span class="twist-option-icon">{{ twist.icon }}</span>
+                <span class="twist-option-icon"><BBIcon :name="twist.icon" /></span>
                 <span class="twist-option-name">{{ twist.name }}</span>
                 <span class="twist-option-desc">{{ twist.description }}</span>
               </label>
@@ -214,13 +214,12 @@
                 class="stage-cell"
                 :class="getCellClass(r, s.value)"
                 @click="navigateToStage(r, s.value)">
-                <span class="cell-dot" :class="getCellClass(r, s.value)"></span>
                 <span class="cell-status">{{ getCellText(r, s.value) }}</span>
               </td>
               <td class="twist-info-cell">
                 <span v-if="getRoundTwists(r).length > 0" class="twist-tags-preview">
                   <span v-for="tid in getRoundTwists(r)" :key="tid" class="twist-tag-mini" :title="getTwistName(tid)">
-                    {{ getTwistIcon(tid) }}
+                    <BBIcon :name="getTwistIcon(tid)" />
                   </span>
                 </span>
                 <span v-else class="no-twist">-</span>
@@ -274,8 +273,8 @@ const stageOptions = computed(() => {
 // 手动设置进度下拉：普通阶段 + 终局两阶段
 const manualStageOptions = computed(() => {
   const normal = BB_STAGE_ORDER.map(value => ({ value, label: BB_STAGE_NAME[value] }))
-  normal.push({ value: 'final3', label: `🏁 F3终局（第 ${final3Round.value} 周）` })
-  normal.push({ value: 'champion_vote', label: `🏆 冠军投票（第 ${championRound.value} 周）` })
+  normal.push({ value: 'final3', label: `F3 终局（第 ${final3Round.value} 周）` })
+  normal.push({ value: 'champion_vote', label: `冠军投票（第 ${championRound.value} 周）` })
   return normal
 })
 
@@ -633,72 +632,72 @@ onMounted(fetchData)
 <style scoped>
 .bb-stage { max-width: 1400px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #ece7fb; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
 .bb-btn {
-  background: transparent; border: 1px solid #b39bff44; color: #b39bff;
+  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
   padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #b39bff22; }
+.bb-btn:hover { background: #9bcac322; }
 .bb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.bb-btn-primary { background: #b39bff22; border-color: #b39bff; }
+.bb-btn-primary { background: #9bcac322; border-color: #9bcac3; }
 .bb-btn-sm { padding: 6px 16px; font-size: 13px; }
 .bb-btn-danger { border-color: #ff4444; color: #ff4444; }
 .bb-btn-danger:hover { background: #ff444422; }
 .bb-input {
-  background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none;
 }
 .bb-input-sm {
-  background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0;
   padding: 6px 10px; border-radius: 6px; font-size: 13px; outline: none; width: 80px; text-align: center;
 }
-.bb-input-sm:disabled { opacity: 0.4; border-color: #3a2f5c; }
+.bb-input-sm:disabled { opacity: 0.4; border-color: #2e3031; }
 .bb-select {
-  background: #1b1130; border: 1px solid #b39bff22; color: #ece7fb;
+  background: #1c2022; border: 1px solid #9bcac322; color: #edf1f0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; cursor: pointer; width: 100%;
 }
 
 .current-status {
   display: flex; align-items: center; gap: 24px;
-  background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px;
+  background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px;
   padding: 16px 20px; margin-bottom: 20px;
 }
 .status-item { display: flex; flex-direction: column; gap: 4px; }
-.status-item .label { font-size: 11px; color: #8f83b8; text-transform: uppercase; }
+.status-item .label { font-size: 11px; color: #a0aeac; text-transform: uppercase; }
 .status-item .value { font-size: 20px; font-weight: 700; color: #fff; }
-.status-item .value.stage { font-size: 16px; color: #b39bff; }
+.status-item .value.stage { font-size: 16px; color: #9bcac3; }
 .status-actions { margin-left: auto; }
 
 /* 配置表格 */
 .config-card {
-  background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px;
+  background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px;
   padding: 20px; margin-bottom: 20px;
 }
 .config-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.config-header h3 { margin: 0; font-size: 16px; color: #ece7fb; }
-.config-hint { font-size: 12px; color: #8f83b8; margin: 0 0 16px; }
+.config-header h3 { margin: 0; font-size: 16px; color: #edf1f0; }
+.config-hint { font-size: 12px; color: #a0aeac; margin: 0 0 16px; }
 .jury-size-row {
   display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
-  padding: 10px 14px; background: #0a0a1e; border-radius: 8px;
-  border: 1px solid #b39bff22;
+  padding: 10px 14px; background: #131516; border-radius: 8px;
+  border: 1px solid #9bcac322;
 }
 .jury-size-row.locked { opacity: 0.55; background: #0a0a0f; }
-.jury-size-label { font-size: 14px; color: #ece7fb; font-weight: 500; }
+.jury-size-label { font-size: 14px; color: #edf1f0; font-weight: 500; }
 .jury-size-input { width: 60px; }
-.jury-size-divider { color: #4a3d6e; font-size: 14px; }
-.jury-size-hint { font-size: 12px; color: #6b5f92; }
-.auto-gen-hint { font-size: 12px; color: #8f83b8; margin: 0 0 16px; padding: 8px 12px; background: #b39bff08; border-radius: 6px; border: 1px solid #b39bff11; }
+.jury-size-divider { color: #4a5556; font-size: 14px; }
+.jury-size-hint { font-size: 12px; color: #6d7879; }
+.auto-gen-hint { font-size: 12px; color: #a0aeac; margin: 0 0 16px; padding: 8px 12px; background: #9bcac308; border-radius: 6px; border: 1px solid #9bcac311; }
 .final3-hint { font-size: 13px; color: #4488ff; margin: 0 0 14px; padding: 10px 14px; background: #4488ff10; border-radius: 8px; border: 1px solid #4488ff44; line-height: 1.6; }
-.final3-hint strong { color: #b39bff; }
-.final3-hint.warning { color: #e6c988; border-color: #e6c988; background: #e6c98810; }
-.final3-hint.faint { color: #7d6fa6; border-color: #ffffff11; background: #ffffff05; }
+.final3-hint strong { color: #9bcac3; }
+.final3-hint.warning { color: #d8c59d; border-color: #d8c59d; background: #d8c59d10; }
+.final3-hint.faint { color: #7c8788; border-color: #ffffff11; background: #ffffff05; }
 .config-table-wrapper { overflow-x: auto; }
 .config-table { width: 100%; border-collapse: collapse; }
 .config-table th, .config-table td {
-  padding: 12px 14px; text-align: center; border-bottom: 1px solid #b39bff11; font-size: 13px;
+  padding: 12px 14px; text-align: center; border-bottom: 1px solid #9bcac311; font-size: 13px;
 }
-.config-table th { color: #8f83b8; font-weight: 500; font-size: 12px; background: #0a0a1e; }
-.col-round { width: 100px; color: #a99bd0; font-weight: 500; }
+.config-table th { color: #a0aeac; font-weight: 500; font-size: 12px; background: #131516; }
+.col-round { width: 100px; color: #a4afb0; font-weight: 500; }
 .col-twist { min-width: 350px; }
 .col-rank { width: 100px; }
 .col-jury { width: 100px; }
@@ -708,15 +707,15 @@ onMounted(fetchData)
 .config-table tr.locked td { background: #0a0a0f; }
 .config-table tr.locked .twist-tag { opacity: 0.7; }
 
-.round-label { font-size: 14px; color: #ece7fb; }
+.round-label { font-size: 14px; color: #edf1f0; }
 .lock-icon { margin-left: 6px; font-size: 12px; }
 
 /* Twist 标签 */
 .twist-tags-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .twist-tag {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px; background: #b39bff11; border: 1px solid #b39bff33;
-  border-radius: 6px; font-size: 12px; color: #cfc4ea;
+  padding: 4px 10px; background: #9bcac311; border: 1px solid #9bcac333;
+  border-radius: 6px; font-size: 12px; color: #cad5d6;
 }
 .tag-icon { font-size: 14px; }
 .tag-name { font-size: 12px; }
@@ -726,28 +725,24 @@ onMounted(fetchData)
 }
 .tag-remove:hover { color: #ff6666; }
 .add-twist-btn {
-  background: transparent; border: 1px dashed #b39bff44; color: #b39bff;
+  background: transparent; border: 1px dashed #9bcac344; color: #9bcac3;
   padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;
   transition: all 0.2s;
 }
-.add-twist-btn:hover { background: #b39bff11; border-style: solid; }
+.add-twist-btn:hover { background: #9bcac311; border-style: solid; }
 
 /* 名次展示 */
-.rank-value { font-size: 13px; color: #ece7fb; font-weight: 500; }
-.rank-value.auto { color: #b39bff; }
-.rank-value.noevict { color: #8f83b8; }
+.rank-value { font-size: 13px; color: #edf1f0; font-weight: 500; }
+.rank-value.auto { color: #9bcac3; }
+.rank-value.noevict { color: #a0aeac; }
 
 /* 陪审团展示 */
-.jury-badge {
-  display: inline-block; padding: 3px 12px; border-radius: 10px; font-size: 12px; font-weight: 500;
-}
-.jury-badge.yes { background: #b39bff15; color: #b39bff; border: 1px solid #b39bff44; }
-.jury-badge.no { color: #5c5182; }
+.jury-label { font-size: 13px; color: var(--bb-text-secondary); }
 
 /* 操作按钮 */
 .action-btn {
   padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 11px;
-  border: 1px solid #3a2f5c; background: transparent; color: #8f83b8; margin: 0 2px;
+  border: 1px solid #2e3031; background: transparent; color: #a0aeac; margin: 0 2px;
   transition: all 0.2s;
 }
 .action-btn.insert { border-color: #3498db44; color: #3498db; }
@@ -760,83 +755,72 @@ onMounted(fetchData)
 /* 终局固定轮次展示 */
 .endgame-rows {
   margin-top: 14px; display: flex; flex-direction: column; gap: 8px;
-  padding: 12px 14px; background: #0a0a1e; border-radius: 8px;
+  padding: 12px 14px; background: #131516; border-radius: 8px;
   border: 1px solid #4488ff44;
 }
 .endgame-row { display: flex; align-items: center; gap: 12px; font-size: 13px; }
-.endgame-badge {
-  display: inline-block; padding: 3px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-  min-width: 150px; text-align: center;
-}
-.endgame-badge.f3 { background: #4488ff22; color: #4488ff; border: 1px solid #4488ff66; }
-.endgame-badge.champ { background: #e6c98822; color: #e6c988; border: 1px solid #e6c98866; }
-.endgame-desc { color: #8f83b8; font-size: 12px; }
-.auto-lock-hint { font-size: 12px; color: #8f83b8; margin: 12px 0 0; }
+.endgame-label { font-size: 13px; color: var(--bb-text-secondary); }
+.endgame-desc { color: #a0aeac; font-size: 12px; }
+.auto-lock-hint { font-size: 12px; color: #a0aeac; margin: 12px 0 0; }
 
 /* Twist 选择弹窗 */
 .twist-picker-modal { width: 520px; max-width: 92vw; }
 .twist-options { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; }
 .twist-option {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-  background: #1b1130; border: 1px solid #b39bff11; border-radius: 8px;
+  background: #1c2022; border: 1px solid #9bcac311; border-radius: 8px;
   cursor: pointer; transition: all 0.2s;
 }
-.twist-option:hover { background: #b39bff08; border-color: #b39bff33; }
-.twist-option input[type="checkbox"] { accent-color: #b39bff; width: 16px; height: 16px; }
+.twist-option:hover { background: #9bcac308; border-color: #9bcac333; }
+.twist-option input[type="checkbox"] { accent-color: #9bcac3; width: 16px; height: 16px; }
 .twist-option-icon { font-size: 20px; }
-.twist-option-name { font-size: 14px; font-weight: 500; color: #ece7fb; min-width: 100px; }
-.twist-option-desc { font-size: 12px; color: #8f83b8; flex: 1; }
+.twist-option-name { font-size: 14px; font-weight: 500; color: #edf1f0; min-width: 100px; }
+.twist-option-desc { font-size: 12px; color: #a0aeac; flex: 1; }
 
 /* 手动设置进度 */
 .stage-control {
-  background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px;
+  background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px;
   padding: 20px; margin-bottom: 20px;
 }
-.stage-control h3 { margin: 0 0 12px; font-size: 16px; color: #ece7fb; }
+.stage-control h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
 .control-form { display: flex; gap: 12px; align-items: flex-end; }
 .control-form .form-group { flex: 1; }
-.control-form .form-group label { display: block; font-size: 12px; color: #8f83b8; margin-bottom: 4px; }
+.control-form .form-group label { display: block; font-size: 12px; color: #a0aeac; margin-bottom: 4px; }
 
 /* 赛程矩阵 */
-.matrix-section h3 { font-size: 16px; color: #ece7fb; margin: 0 0 12px; }
+.matrix-section h3 { font-size: 16px; color: #edf1f0; margin: 0 0 12px; }
 .matrix-table-wrapper { overflow-x: auto; }
 .matrix-table { width: 100%; border-collapse: collapse; }
 .matrix-table th, .matrix-table td {
-  padding: 10px 12px; text-align: center; border: 1px solid #b39bff11; font-size: 13px;
+  padding: 10px 12px; text-align: center; border: 1px solid #9bcac311; font-size: 13px;
 }
-.matrix-table th { color: #8f83b8; font-weight: 500; font-size: 12px; background: #1b1130; }
+.matrix-table th { color: #a0aeac; font-weight: 500; font-size: 12px; background: #1c2022; }
 .matrix-table .stage-header { min-width: 80px; }
-.round-cell { color: #a99bd0; font-weight: 500; background: #1b1130; }
+.round-cell { color: #a4afb0; font-weight: 500; background: #1c2022; }
 .stage-cell { cursor: pointer; transition: all 0.2s; }
-.stage-cell:hover { background: #b39bff08; }
-.stage-cell.completed { color: #b39bff; }
-.stage-cell.current { color: #e6c988; background: #e6c98808; }
-.stage-cell.future { color: #4a3d6e; cursor: not-allowed; }
-.cell-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-.cell-dot.completed { background: #b39bff; }
-.cell-dot.current { background: #e6c988; animation: pulse 2s infinite; }
-.cell-dot.future { background: #3a2f5c; }
+.stage-cell:hover { background: #9bcac308; }
+.stage-cell.completed { color: #9bcac3; }
+.stage-cell.current { color: #d8c59d; background: #d8c59d08; }
+.stage-cell.future { color: #4a5556; cursor: not-allowed; }
 .cell-status { vertical-align: middle; }
 .twist-info-col { min-width: 100px; }
 .twist-info-cell { text-align: left; padding: 10px 8px; }
 .twist-tags-preview { display: flex; gap: 3px; flex-wrap: wrap; }
 .twist-tag-mini {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 22px; height: 22px; background: #b39bff11; border: 1px solid #b39bff33;
+  width: 22px; height: 22px; background: #9bcac311; border: 1px solid #9bcac333;
   border-radius: 4px; font-size: 12px;
 }
-.no-twist { color: #4a3d6e; font-size: 12px; }
+.no-twist { color: #4a5556; font-size: 12px; }
 
 /* 弹窗 */
 .bb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.bb-modal { background: #2a1a4a; border: 1px solid #b39bff44; border-radius: 12px; max-width: 90vw; }
-.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #b39bff22; }
-.bb-modal-header h3 { margin: 0; color: #b39bff; font-size: 16px; }
-.close-btn { background: none; border: none; color: #8f83b8; cursor: pointer; font-size: 18px; }
+.bb-modal { background: #2c3234; border: 1px solid #9bcac344; border-radius: 12px; max-width: 90vw; }
+.bb-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #9bcac322; }
+.bb-modal-header h3 { margin: 0; color: #9bcac3; font-size: 16px; }
+.close-btn { background: none; border: none; color: #a0aeac; cursor: pointer; font-size: 18px; }
 .bb-modal-body { padding: 20px; }
 .form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; color: #a99bd0; margin-bottom: 6px; }
+.form-group label { display: block; font-size: 13px; color: #a4afb0; margin-bottom: 6px; }
 .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
-
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 </style>

@@ -2,7 +2,7 @@
   <div class="bbbb-admin wb-page">
     <header class="page-header wb-header">
       <div class="wb-heading">
-        <h1>🎯 BBBB 环节</h1>
+        <h1>BBBB 环节</h1>
         <div class="wb-meta">
           <span class="round-tag">第{{ roundNum }}周</span>
         </div>
@@ -17,13 +17,13 @@
       <section class="card wb-panel bbbb-room">
         <h2 class="card-title">BBBB 比赛房间</h2>
         <div v-if="!activeRoom" class="room-actions">
-          <button class="bb-btn bb-btn-primary" @click="showPicker = true">🎮 选择小游戏并创建房间</button>
+          <button class="bb-btn bb-btn-primary" @click="showPicker = true"><BBIcon name="game" /> 选择小游戏并创建房间</button>
         </div>
         <div v-else class="room-status">
           <span class="status-badge">{{ statusText }}</span>
           <span class="status-info">{{ activeRoom.minigameId }} · {{ activeRoom.participants?.length || 0 }}人</span>
-          <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="▶ 开始" @start="startRoom" />
-          <button v-if="activeRoom.status === 'playing' || activeRoom.status === 'paused'" class="bb-btn bb-btn-danger" @click="stopRoom">⏹ 停止</button>
+          <MinigameStartButton v-if="activeRoom.status === 'waiting'" label="开始" @start="startRoom" />
+          <button v-if="activeRoom.status === 'playing' || activeRoom.status === 'paused'" class="bb-btn bb-btn-danger" @click="stopRoom"><BBIcon name="stop" /> 停止</button>
         </div>
         <div v-if="activeRoom && progress" class="progress">
           <div v-for="row in progressRows" :key="row.playerId" class="progress-row">
@@ -46,7 +46,7 @@
           </div>
           <div v-if="!nominees.length" class="muted">暂无提名（需先完成提名）</div>
         </div>
-        <div v-if="bbbbWinnerId" class="safe-result">✅ 安全者（不再是终极提名，不可被投票，可参与投票）：{{ bbbbWinnerName }}</div>
+        <div v-if="bbbbWinnerId" class="safe-result">安全者（不再是终极提名，不可被投票，可参与投票）：{{ bbbbWinnerName }}</div>
       </section>
     </div>
 
@@ -165,26 +165,26 @@ onUnmounted(() => { if (pollTimer) clearInterval(pollTimer) })
 <style scoped>
 .bbbb-admin { max-width: 1000px; margin: 0 auto; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.page-header h1 { font-size: 22px; color: #ece7fb; margin: 0; }
-.round-tag { background: #b39bff22; color: #b39bff; padding: 2px 12px; border-radius: 10px; font-size: 12px; }
-.rule-bar { background: #e6c98814; border: 1px solid #e6c98844; color: #e6c988; border-radius: 10px; padding: 12px 18px; margin-bottom: 16px; font-size: 13px; }
-.card { background: #1b1130; border: 1px solid #b39bff22; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
-.card-title { font-size: 15px; color: #ece7fb; font-weight: 600; margin-bottom: 12px; }
+.page-header h1 { font-size: 22px; color: #edf1f0; margin: 0; }
+.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; }
+.rule-bar { background: #d8c59d14; border: 1px solid #d8c59d44; color: #d8c59d; border-radius: 10px; padding: 12px 18px; margin-bottom: 16px; font-size: 13px; }
+.card { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+.card-title { font-size: 15px; color: #edf1f0; font-weight: 600; margin-bottom: 12px; }
 .nominee-list { display: flex; flex-direction: column; gap: 8px; }
 .nominee { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #ffffff06; border-radius: 8px; }
-.nominee.safe { border: 1px solid #b39bff; }
+.nominee.safe { border: 1px solid #9bcac3; }
 .nominee-name { flex: 1; color: #ddd; }
-.safe-badge { color: #b39bff; font-size: 12px; }
-.muted { color: #6b5f92; font-size: 13px; }
+.safe-badge { color: #9bcac3; font-size: 12px; }
+.muted { color: #6d7879; font-size: 13px; }
 .room-status { display: flex; align-items: center; gap: 12px; }
-.status-badge { font-size: 12px; color: #b39bff; background: #b39bff15; padding: 2px 10px; border-radius: 4px; }
-.status-info { flex: 1; color: #a99bd0; font-size: 13px; }
+.status-badge { font-size: 12px; color: #9bcac3; background: #9bcac315; padding: 2px 10px; border-radius: 4px; }
+.status-info { flex: 1; color: #a4afb0; font-size: 13px; }
 .progress { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-.progress-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cfc4ea; }
-.p-label { flex: 1; color: #8f83b8; }
-.bb-btn { background: transparent; border: 1px solid #b39bff44; color: #b39bff; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-.bb-btn:hover { background: #b39bff22; }
-.bb-btn-primary { border-color: #b39bff; background: #b39bff22; }
+.progress-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cad5d6; }
+.p-label { flex: 1; color: #a0aeac; }
+.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.bb-btn:hover { background: #9bcac322; }
+.bb-btn-primary { border-color: #9bcac3; background: #9bcac322; }
 .bb-btn-danger { border-color: #ff444466; color: #ff6b6b; }
 .bb-btn-xs { padding: 3px 10px; font-size: 11px; }
 </style>

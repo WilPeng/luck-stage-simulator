@@ -75,9 +75,9 @@ function playerStatus(player: MinigameSpectatorPlayer) {
 .bb-spectator {
   margin: 16px 0;
   overflow: hidden;
-  color: #f0eafa;
-  background: #211833;
-  border: 1px solid #6b5883;
+  color: #ecf7f8;
+  background: #1c1e1f;
+  border: 1px solid #565f61;
   border-radius: 12px;
 }
 .spectator-header {
@@ -89,8 +89,8 @@ function playerStatus(player: MinigameSpectatorPlayer) {
 }
 h2, p { margin: 0; }
 h2 { font-size: 17px; }
-p { margin-top: 4px; color: #c4b6db; font-size: 13px; }
-.stage { padding: 4px 9px; border-radius: 8px; background: #382b50; font-size: 12px; white-space: nowrap; }
+p { margin-top: 4px; color: #bdc8c9; font-size: 13px; }
+.stage { padding: 4px 9px; border-radius: 8px; background: #2c2e2f; font-size: 12px; white-space: nowrap; }
 .stage.playing { color: #b6f2cc; background: #214139; }
 .stage.paused { color: #f5d58d; background: #463721; }
 .roster { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -100,9 +100,9 @@ p { margin-top: 4px; color: #c4b6db; font-size: 13px; }
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 12px 16px;
-  border-top: 1px solid #473758;
+  border-top: 1px solid #363f41;
 }
 .player-info { display: grid; min-width: 0; flex: 1; gap: 3px; overflow-wrap: anywhere; }
-.player-info span, .metrics { color: #c4b6db; font-size: 12px; }
+.player-info span, .metrics { color: #bdc8c9; font-size: 12px; }
 .metrics { display: grid; gap: 4px; text-align: right; font-variant-numeric: tabular-nums; }
 </style>
