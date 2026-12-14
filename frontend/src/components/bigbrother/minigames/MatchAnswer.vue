@@ -63,10 +63,10 @@ function onChange(leftIndex: number, event: Event) {
 <style scoped>
 .match-answer { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .match-row { display: flex; align-items: center; gap: 10px; }
-.match-left { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #9bcac322; border-radius: 8px; color: #edf1f0; font-size: 14px; word-break: break-word; }
-.match-arrow { color: #9bcac3; font-size: 16px; flex-shrink: 0; }
-.match-select { flex: 1; min-width: 0; padding: 10px 12px; background: #17112a; border: 1px solid #9bcac333; border-radius: 8px; color: #edf1f0; font-size: 14px; outline: none; cursor: pointer; }
-.match-select:focus { border-color: #9bcac3; }
+.match-left { flex: 1; min-width: 0; padding: 10px 12px; background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule-soft); border-radius: 0; color: var(--e-ink-text); font-size: 14px; word-break: break-word; }
+.match-arrow { color: var(--e-ink-text); font-size: 16px; flex-shrink: 0; }
+.match-select { flex: 1; min-width: 0; padding: 10px 12px; background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule); border-radius: 0; color: var(--e-ink-text); font-size: 14px; outline: none; cursor: pointer; }
+.match-select:focus { border-color: var(--e-ink-text); }
 .match-select:disabled { opacity: 0.4; cursor: not-allowed; }
 .match-answer.disabled { opacity: 0.6; }
 @media (max-width: 480px) {

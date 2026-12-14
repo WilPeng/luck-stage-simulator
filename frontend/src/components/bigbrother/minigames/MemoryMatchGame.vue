@@ -80,27 +80,26 @@ onMounted(() => connect())
 <style scoped>
 .memory-match { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
-.game-waiting p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; margin-bottom: 16px; color: #edf1f0; font-size: 14px; }
-.done { color: #9bcac3; font-weight: 600; }
+.game-waiting h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 8px; }
+.game-waiting p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--e-ink-text); font-size: 14px; }
+.done { color: var(--e-ink-text); font-weight: 600; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
 .card { aspect-ratio: 1; perspective: 600px; cursor: pointer; }
 .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.3s; transform-style: preserve-3d; }
 .card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
 .card-front, .card-back {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  border-radius: 8px; font-size: 28px; backface-visibility: hidden;
+  border-radius: 0; font-size: 28px; backface-visibility: hidden;
 }
-.card-front { background: #2c3234; border: 2px solid #9bcac333; color: #9bcac3; }
-.card-back { background: #1c1533; border: 2px solid #9bcac3; color: #edf1f0; transform: rotateY(180deg); }
-.card.matched .card-back { background: #1c1533; border-color: #9bcac3; opacity: 0.7; }
-.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.card-front { background: var(--e-ink-panel); border: 2px solid var(--e-ink-rule); color: var(--e-ink-text); }
+.card-back { background: var(--e-ink-panel); border: 2px solid var(--e-ink-rule); color: var(--e-ink-text); transform: rotateY(180deg); }
+.card.matched .card-back { background: var(--e-ink-panel); border-color: var(--e-ink-rule); opacity: 0.7; }
+.game-finished h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 16px; }
+.winner-name { font-size: 28px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 @media (max-width: 480px) {
   .countdown-big { font-size: 52px; }
   .game-icon { font-size: 48px; }

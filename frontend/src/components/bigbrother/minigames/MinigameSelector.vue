@@ -174,7 +174,7 @@ onMounted(async () => {
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #edf1f0;
+  color: var(--e-ink-text);
 }
 
 .selector-icon {
@@ -192,10 +192,10 @@ onMounted(async () => {
   align-items: center;
   gap: 5px;
   padding: 6px 14px;
-  border-radius: 20px;
-  border: 1px solid #ffffff12;
-  background: #ffffff06;
-  color: #a0aeac;
+  border-radius: 0;
+  border: 1px solid var(--e-ink-rule-soft);
+  background: var(--e-ink-paper-tint);
+  color: var(--e-ink-muted);
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -203,15 +203,15 @@ onMounted(async () => {
 }
 
 .cat-tab:hover {
-  border-color: #9bcac333;
-  color: #bdb3dd;
-  background: #9bcac308;
+  border-color: var(--e-ink-rule);
+  color: var(--e-ink-muted);
+  background: var(--e-ink-paper-tint);
 }
 
 .cat-tab.active {
-  border-color: #9bcac366;
-  background: #9bcac315;
-  color: #9bcac3;
+  border-color: var(--e-ink-text);
+  background: var(--e-ink-panel);
+  color: var(--e-ink-text);
   font-weight: 500;
 }
 
@@ -225,20 +225,20 @@ onMounted(async () => {
 
 .folder-tabs {
   padding-top: 12px;
-  border-top: 1px dashed #ffffff10;
+  border-top: 1px dashed var(--e-ink-rule-soft);
 }
 
 .folder-tab.active {
-  border-color: #d8c59d66;
-  background: #d8c59d18;
-  color: #d8c59d;
+  border-color: var(--e-ink-text);
+  background: var(--e-ink-panel);
+  color: var(--e-ink-text);
 }
 
 .folder-count {
   font-size: 10px;
-  color: #a0aeac;
-  background: #ffffff10;
-  border-radius: 999px;
+  color: var(--e-ink-muted);
+  background: var(--e-ink-paper-tint);
+  border-radius: 0;
   padding: 0 6px;
   line-height: 1.5;
 }
@@ -249,15 +249,15 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 40px 20px;
-  color: #6b5f92;
+  color: var(--e-ink-muted);
   font-size: 13px;
 }
 
 .loading-spinner {
   width: 28px;
   height: 28px;
-  border: 2px solid #9bcac322;
-  border-top-color: #9bcac3;
+  border: 2px solid var(--e-ink-rule-soft);
+  border-top-color: var(--e-ink-text);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -272,7 +272,7 @@ onMounted(async () => {
   align-items: center;
   gap: 8px;
   padding: 40px 20px;
-  color: #5c5182;
+  color: var(--e-ink-muted);
   font-size: 13px;
 }
 
@@ -289,8 +289,8 @@ onMounted(async () => {
 
 .game-card {
   position: relative;
-  border: 1px solid #ffffff10;
-  border-radius: 12px;
+  border: 1px solid var(--e-ink-rule-soft);
+  border-radius: 0;
   background: transparent;
   padding: 0;
   cursor: pointer;
@@ -300,7 +300,7 @@ onMounted(async () => {
 }
 
 .game-card:hover {
-  border-color: #9bcac355;
+  border-color: var(--e-ink-rule);
   transform: translateY(-2px);
 }
 
@@ -315,7 +315,7 @@ onMounted(async () => {
 .card-glow {
   position: absolute;
   inset: -1px;
-  border-radius: 12px;
+  border-radius: 0;
   background: transparent;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -328,8 +328,8 @@ onMounted(async () => {
   flex-direction: column;
   gap: 10px;
   padding: 22px 20px 18px;
-  background: #1e1436;
-  border-radius: 11px;
+  background: var(--e-ink-panel);
+  border-radius: 0;
   height: 100%;
   box-sizing: border-box;
 }
@@ -347,10 +347,10 @@ onMounted(async () => {
 
 .card-category-badge {
   font-size: 10px;
-  color: #9bcac399;
-  background: #9bcac312;
-  border: 1px solid #9bcac322;
-  border-radius: 10px;
+  color: var(--e-ink-text);
+  background: var(--e-ink-paper-tint);
+  border: 1px solid var(--e-ink-rule-soft);
+  border-radius: 0;
   padding: 2px 8px;
   font-weight: 500;
 }
@@ -358,13 +358,13 @@ onMounted(async () => {
 .card-name {
   font-size: 16px;
   font-weight: 600;
-  color: #e8e8e8;
+  color: var(--e-ink-text);
   margin-top: 2px;
 }
 
 .card-desc {
   font-size: 12.5px;
-  color: #7d6fa6;
+  color: var(--e-ink-muted);
   line-height: 1.55;
   flex: 1;
 }
@@ -375,7 +375,7 @@ onMounted(async () => {
   justify-content: space-between;
   margin-top: 6px;
   padding-top: 10px;
-  border-top: 1px solid #ffffff08;
+  border-top: 1px solid var(--e-ink-rule-soft);
 }
 
 .card-meta {
@@ -388,7 +388,7 @@ onMounted(async () => {
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #5c5182;
+  color: var(--e-ink-muted);
 }
 
 .meta-icon {
@@ -401,9 +401,9 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #9bcac318;
-  color: #9bcac3;
+  border-radius: 0;
+  background: var(--e-ink-paper-tint);
+  color: var(--e-ink-text);
   font-size: 10px;
   opacity: 0;
   transform: scale(0.8);

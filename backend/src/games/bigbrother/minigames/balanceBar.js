@@ -1,6 +1,6 @@
 /**
  * 保持平衡 (Balance Bar)
- * 规则：指针不断随机摆动，玩家按住空格键将指针保持在中心绿色区域
+ * 规则：指针不断随机摆动，玩家按住空格键将指针保持在中央目标区
  * 记录停留在目标区域的总时长，15秒内最长者获胜
  *
  * 服务端模拟指针位置，客户端发送"按住"/"松开"状态
@@ -15,7 +15,7 @@ registerGame({
   id: 'balance-bar',
   name: '保持平衡',
   icon: '⚖️',
-  description: '按住空格键保持指针在中心绿色区域，停留时间最长者获胜',
+  description: '按住空格键保持指针在中央目标区，停留时间最长者获胜',
   category: 'skill',
   playerCount: { min: 2, max: 20 },
   duration: 18, // 含倒计时
@@ -151,7 +151,7 @@ registerGame({
       zone: TARGET_ZONE,
       samples: Object.fromEntries(Object.entries(state.playerStates).map(([id, p]) => [id, p.history || []])),
       title: '保持平衡',
-      description: `按住空格键把指针保持在中心 ±${Math.round(TARGET_ZONE * 100)}% 的绿色区域，累计停留时间最长者获胜。`,
+      description: `按住空格键把指针保持在中心 ±${Math.round(TARGET_ZONE * 100)}% 的目标区，累计停留时间最长者获胜。`,
       summary: [{ label: '比赛时长', value: '15 秒' }, { label: '目标区域', value: `中心 ±${Math.round(TARGET_ZONE * 100)}%` }],
       players,
       tables: [{ title: '每秒累计停留（秒）', columns, rows }]

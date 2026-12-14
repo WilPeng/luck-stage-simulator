@@ -192,14 +192,14 @@ onUnmounted(() => { clearInterval(timer); request++ })
 </script>
 
 <style scoped>
-.challenge-page { display:grid; gap:14px; max-width:950px; margin:0 auto; color:#ecf7f8 }
+.challenge-page { display:grid; gap:14px; max-width:950px; margin:0 auto; color:var(--e-ink-text) }
 header,.actions,form { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
 form,.actions { justify-content:flex-start }
 h1,h2,p { margin:0 }
 h1 {font-size:24px} h2 {font-size:19px}
-p { color:#d1dcdd; line-height:1.6 }
-article { display:grid; gap:10px; padding:15px; background:#1c1e1f; border:1px solid #565f61; border-radius:12px }
-button,select { padding:8px 12px; color:#ecf7f8; background:#2c2e2f; border:1px solid #95a0a1; border-radius:7px }
+p { color:var(--e-ink-text); line-height:1.6 }
+article { display:grid; gap:10px; padding:15px; background:var(--e-ink-paper); border:1px solid var(--e-ink-rule); border-radius:0 }
+button,select { padding:8px 12px; color:var(--e-ink-text); background:var(--e-ink-panel); border:1px solid var(--e-ink-rule); border-radius:0 }
 button { width:fit-content; cursor:pointer } button:disabled { opacity:.5; cursor:default }
-select { margin-left:5px } .error { color:#ffb9bc } .result { color:#f2d594 }
+select { margin-left:5px } .error { color:var(--e-ink-text) } .result { color:var(--e-ink-text) }
 </style>

@@ -124,9 +124,9 @@ function options(group: Group) {
 </script>
 
 <style scoped>
-.track { margin:10px 0; padding:10px; border:1px solid #848f90; border-radius:8px }
+.track { margin:10px 0; padding:10px; border:1px solid var(--e-ink-rule); border-radius:0 }
 h4,p { margin:0 0 6px }
 form, label { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
-button,select,input { background:#2c2e2f; color:#fff; border:1px solid #848f90; border-radius:6px; padding:7px; max-width:100% }
+button,select,input { background:var(--e-ink-panel); color:var(--e-ink-text); border:1px solid var(--e-ink-rule); border-radius:0; padding:7px; max-width:100% }
 ul { max-height:180px; overflow:auto; overflow-wrap:anywhere }
 </style>

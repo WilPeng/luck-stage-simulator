@@ -122,15 +122,15 @@ function countOf(roomId: string) {
 
 <style scoped>
 .house-map {
-  background: #1c2022;
-  border: 1px solid #9bcac322;
-  border-radius: 12px;
+  background: var(--e-ink-paper);
+  border: 1px solid var(--e-ink-rule-soft);
+  border-radius: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.map-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #edf1f0; }
+.map-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--e-ink-text); }
 .map-icon { font-size: 18px; }
 
 .current-card {
@@ -138,20 +138,20 @@ function countOf(roomId: string) {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  background: #1a1c1d;
-  border: 1px solid #9bcac3;
-  border-radius: 10px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-text);
+  border-radius: 0;
 }
 .cur-icon { font-size: 30px; }
 .cur-info { flex: 1; }
-.cur-label { font-size: 11px; color: #9becc6; }
-.cur-name { font-size: 18px; font-weight: 700; color: #9bcac3; }
-.cur-count { font-size: 12px; color: #9bcac3; background: #9bcac315; padding: 2px 10px; border-radius: 10px; }
+.cur-label { font-size: 11px; color: var(--e-ink-text); }
+.cur-name { font-size: 18px; font-weight: 700; color: var(--e-ink-text); }
+.cur-count { font-size: 12px; color: var(--e-ink-text); background: var(--e-ink-paper-tint); padding: 2px 10px; border-radius: 0; }
 
 .section { display: flex; flex-direction: column; gap: 8px; }
-.section-title { font-size: 12px; color: #aeb9ba; font-weight: 600; }
+.section-title { font-size: 12px; color: var(--e-ink-muted); font-weight: 600; }
 .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
-.empty { color: #6d7879; font-size: 12px; padding: 8px 0; }
+.empty { color: var(--e-ink-muted); font-size: 12px; padding: 8px 0; }
 
 .room-node {
   display: flex;
@@ -159,46 +159,46 @@ function countOf(roomId: string) {
   align-items: center;
   gap: 4px;
   padding: 10px 6px;
-  background: #2c3234;
-  border: 1px solid #ffffff10;
-  border-radius: 10px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule-soft);
+  border-radius: 0;
   min-width: 0;
   position: relative;
   text-align: center;
 }
 .room-node.enterable {
   cursor: pointer;
-  border-color: #9bcac344;
-  background: #9bcac308;
+  border-color: var(--e-ink-rule);
+  background: var(--e-ink-paper-tint);
   transition: all 0.18s ease;
 }
 .room-node.enterable:hover {
-  border-color: #9bcac3;
-  background: #9bcac318;
+  border-color: var(--e-ink-rule);
+  background: var(--e-ink-paper-tint);
   transform: translateY(-2px);
 }
-.room-node.denied { border-color: #d8c59d44; background: #d8c59d08; }
+.room-node.denied { border-color: var(--e-ink-text); background: var(--e-ink-panel); }
 .room-node.far { opacity: 0.5; }
 .room-icon { font-size: 22px; }
-.room-name { font-size: 12px; color: #cad5d6; font-weight: 500; }
-.room-count { font-size: 10px; color: #9bcac3; background: #9bcac315; padding: 1px 6px; border-radius: 8px; position: absolute; top: -6px; right: -6px; }
-.room-move-time { font-size: 9px; color: #a0aeac; }
-.deny-reason { font-size: 10px; color: #d8c59d; }
+.room-name { font-size: 12px; color: var(--e-ink-text); font-weight: 500; }
+.room-count { font-size: 10px; color: var(--e-ink-text); background: var(--e-ink-paper-tint); padding: 1px 6px; border-radius: 0; position: absolute; top: -6px; right: -6px; }
+.room-move-time { font-size: 9px; color: var(--e-ink-muted); }
+.deny-reason { font-size: 10px; color: var(--e-ink-text); }
 
 .door-indicator {
   display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px; border-radius: 10px; font-size: 12px;
-  background: #ff444415; border: 1px solid #ff444433;
+  padding: 8px 12px; border-radius: 0; font-size: 12px;
+  background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule);
 }
-.door-indicator.open { background: #9bcac315; border-color: #9bcac333; }
+.door-indicator.open { background: var(--e-ink-paper-tint); border-color: var(--e-ink-rule); }
 .door-icon { font-size: 12px; }
-.door-label { color: #a4afb0; font-weight: 600; }
-.door-hint { color: #6d7879; font-size: 11px; margin-left: auto; }
+.door-label { color: var(--e-ink-muted); font-weight: 600; }
+.door-hint { color: var(--e-ink-muted); font-size: 11px; margin-left: auto; }
 
-.legend { font-size: 11px; color: #6d7879; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.lg { padding: 1px 8px; border-radius: 6px; }
-.lg.enterable { color: #9bcac3; background: #9bcac315; }
-.lg.denied { color: #d8c59d; background: #d8c59d15; }
-.lg.far { color: #a4afb0; background: #ffffff10; }
-.lg-tip { color: #50595b; flex-basis: 100%; }
+.legend { font-size: 11px; color: var(--e-ink-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lg { padding: 1px 8px; border-radius: 0; }
+.lg.enterable { color: var(--e-ink-text); background: var(--e-ink-paper-tint); }
+.lg.denied { color: var(--e-ink-text); background: var(--e-ink-panel); }
+.lg.far { color: var(--e-ink-muted); background: var(--e-ink-paper-tint); }
+.lg-tip { color: var(--e-ink-muted); flex-basis: 100%; }
 </style>

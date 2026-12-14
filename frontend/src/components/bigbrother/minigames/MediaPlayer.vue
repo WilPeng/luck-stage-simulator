@@ -192,11 +192,11 @@ function onSeeking() {
 
 <style scoped>
 .media-player { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
-.mp-label { font-size: 12px; color: #d8c59d; word-break: break-all; }
-.mp-el { width: 100%; max-height: 320px; border-radius: 8px; background: #000; }
+.mp-label { font-size: 12px; color: var(--e-ink-text); word-break: break-all; }
+.mp-el { width: 100%; max-height: 320px; border-radius: 0; background: var(--e-ink-paper); }
 audio.mp-el { background: transparent; }
 
-.mp-once { position: relative; border-radius: 8px; overflow: hidden; background: #000; }
+.mp-once { position: relative; border-radius: 0; overflow: hidden; background: var(--e-ink-paper); }
 .mp-once .mp-el { display: block; }
 .mp-shield { position: absolute; inset: 0; z-index: 2; background: transparent; }
 .mp-overlay {
@@ -206,19 +206,19 @@ audio.mp-el { background: transparent; }
 }
 .mp-play-btn {
   pointer-events: auto;
-  padding: 12px 22px; border-radius: 999px; cursor: pointer;
-  border: 1px solid #9bcac388; background: #17112acc; color: #e6e0ff;
+  padding: 12px 22px; border-radius: 0; cursor: pointer;
+  border: 1px solid var(--e-ink-rule); background: var(--e-ink-scrim); color: var(--e-ink-paper);
   font-size: 15px; font-weight: 700;
 }
-.mp-play-btn:hover { background: #9bcac333; border-color: #9bcac3; }
+.mp-play-btn:hover { background: var(--e-ink-text); border-color: var(--e-ink-paper); }
 .mp-tip {
-  padding: 6px 14px; border-radius: 999px; font-size: 12px;
-  color: #e6e0ff; background: #00000088; border: 1px solid #ffffff22;
+  padding: 6px 14px; border-radius: 0; font-size: 12px;
+  color: var(--e-ink-text); background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule-soft);
 }
-.mp-tip.done { color: #7ee0a0; border-color: #7ee0a055; }
+.mp-tip.done { color: var(--e-ink-text); border-color: var(--e-ink-rule); }
 .mp-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-  background: #ffffff22; z-index: 4;
+  background: var(--e-ink-panel); z-index: 4;
 }
-.mp-progress-fill { height: 100%; background: #9bcac3; transition: width 0.2s linear; }
+.mp-progress-fill { height: 100%; background: var(--e-ink-text); transition: width 0.2s linear; }
 </style>

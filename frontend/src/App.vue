@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container dark" data-theme="dark">
+  <div class="app-container" data-theme="light">
     <ConfigProvider>
       <div>
         <router-view />
@@ -25,7 +25,6 @@ html, body {
   height: 100%;
 }
 
-
 #app {
   width: 100%;
   height: 100%;
@@ -40,11 +39,11 @@ html, body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.3);
-  border-radius: 3px;
+  background: var(--e-ink-panel);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(128, 128, 128, 0.5);
+  background: var(--e-ink-panel);
 }
 
 a {

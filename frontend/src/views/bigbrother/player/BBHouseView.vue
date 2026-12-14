@@ -887,9 +887,9 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   flex-direction: column;
   overflow: hidden;
 }
-.house-loading-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1d1f20; }
-.loading-spinner { width: 36px; height: 36px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: hspin 0.8s linear infinite; }
-.loading-text { color: #b9c6e6; font-size: 14px; }
+.house-loading-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--e-ink-scrim); }
+.loading-spinner { width: 36px; height: 36px; border: 3px solid var(--e-ink-rule-soft); border-top-color: var(--e-ink-text); border-radius: 50%; animation: hspin 0.8s linear infinite; }
+.loading-text { color: var(--e-ink-text); font-size: 14px; }
 @keyframes hspin { to { transform: rotate(360deg); } }
 .page-header {
   display: flex;
@@ -900,7 +900,7 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .page-header h1 {
   font-size: 22px;
   font-weight: 600;
-  color: #edf1f0;
+  color: var(--e-ink-text);
   margin: 0;
 }
 .header-meta {
@@ -909,18 +909,18 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   gap: 12px;
 }
 .location-tag {
-  background: #9bcac322;
-  color: #9bcac3;
+  background: var(--e-ink-panel);
+  color: var(--e-ink-text);
   padding: 4px 14px;
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 13px;
-  border: 1px solid #9bcac344;
+  border: 1px solid var(--e-ink-rule);
 }
 .ws-status {
   font-size: 12px;
-  color: #a0aeac;
+  color: var(--e-ink-muted);
 }
-.ws-status.connected { color: #9bcac3; }
+.ws-status.connected { color: var(--e-ink-text); }
 
 .notify-banner {
   display: flex;
@@ -929,10 +929,10 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 14px;
-  background: #2a2a12;
-  border: 1px solid #d8c59d55;
-  border-radius: 9px;
-  color: #d8c59d;
+  background: var(--e-ink-paper);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
+  color: var(--e-ink-text);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -945,14 +945,14 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  background: #2e2a0f;
-  border: 1px solid #d8c59d66;
-  border-radius: 10px;
+  background: var(--e-ink-paper);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   margin-bottom: 16px;
 }
 .invite-icon { font-size: 32px; }
 .invite-info { flex: 1; }
-.invite-text { font-size: 14px; color: #d8c59d; font-weight: 500; margin-bottom: 8px; }
+.invite-text { font-size: 14px; color: var(--e-ink-text); font-weight: 500; margin-bottom: 8px; }
 .invite-actions { display: flex; gap: 8px; }
 
 .moving-banner {
@@ -960,42 +960,42 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: #9bcac315;
-  border: 1px solid #9bcac333;
-  border-radius: 8px;
+  background: var(--e-ink-paper-tint);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   margin-bottom: 16px;
   font-size: 13px;
-  color: #9bcac3;
+  color: var(--e-ink-text);
 }
-.moving-hint { color: #a0aeac; font-size: 11px; margin-left: 8px; }
+.moving-hint { color: var(--e-ink-muted); font-size: 11px; margin-left: 8px; }
 
 .doorbell-banner {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  background: #3a2e0f;
-  border: 1px solid #d8c59d66;
-  border-radius: 10px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   margin-bottom: 16px;
 }
 .doorbell-icon { font-size: 22px; }
-.doorbell-text { flex: 1; color: #d8c59d; font-size: 14px; }
+.doorbell-text { flex: 1; color: var(--e-ink-text); font-size: 14px; }
 
 .hoh-door-panel {
-  background: #1c2022;
-  border: 1px solid #d8c59d33;
-  border-radius: 10px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   padding: 14px;
 }
-.hoh-door-title { font-size: 14px; color: #edf1f0; margin-bottom: 10px; font-weight: 600; }
-.hoh-door-title .open { color: #9bcac3; }
-.hoh-door-title .closed { color: #ff6b6b; }
+.hoh-door-title { font-size: 14px; color: var(--e-ink-text); margin-bottom: 10px; font-weight: 600; }
+.hoh-door-title .open { color: var(--e-ink-text); }
+.hoh-door-title .closed { color: var(--e-ink-muted); }
 .hoh-door-actions { display: flex; gap: 8px; }
-.bb-btn.btn-active { background: #9bcac322; border-color: #9bcac3; }
+.bb-btn.btn-active { background: var(--e-ink-panel); border-color: var(--e-ink-text); }
 .doorbell-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.doorbell-hint { font-size: 11px; color: #a0aeac; }
-.doorbell-sent { margin-top: 10px; font-size: 12px; color: #d8c59d; }
+.doorbell-hint { font-size: 11px; color: var(--e-ink-muted); }
+.doorbell-sent { margin-top: 10px; font-size: 12px; color: var(--e-ink-text); }
 
 .pending-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bb-btn-xs { padding: 2px 8px; font-size: 11px; }
@@ -1003,72 +1003,72 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .broadcast-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--e-ink-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
 }
 .broadcast-modal {
-  background: #2c3234;
-  border: 1px solid #9bcac366;
-  border-radius: 14px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   padding: 28px 32px;
   width: min(420px, 90vw);
   text-align: center;
 }
 .broadcast-icon { font-size: 44px; }
-.broadcast-title { color: #9bcac3; font-weight: 700; margin: 10px 0 8px; font-size: 16px; }
-.broadcast-msg { color: #edf1f0; font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
-.broadcast-room { color: #9bcac3; font-size: 13px; margin-bottom: 8px; }
-.broadcast-from { color: #7c8788; font-size: 12px; margin-bottom: 16px; }
+.broadcast-title { color: var(--e-ink-text); font-weight: 700; margin: 10px 0 8px; font-size: 16px; }
+.broadcast-msg { color: var(--e-ink-text); font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.broadcast-room { color: var(--e-ink-text); font-size: 13px; margin-bottom: 8px; }
+.broadcast-from { color: var(--e-ink-muted); font-size: 12px; margin-bottom: 16px; }
 .broadcast-actions { display: flex; gap: 10px; justify-content: center; }
 
 .action-panel {
   display: flex; gap: 10px; align-items: center;
-  background: #1c2022; border: 1px solid #9bcac333; border-radius: 10px; padding: 12px 14px;
+  background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 12px 14px;
 }
-.action-hint { font-size: 11px; color: #a0aeac; }
+.action-hint { font-size: 11px; color: var(--e-ink-muted); }
 .co-move-pending { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-.comove-panel { background: #1c2022; border: 1px solid #9bcac333; border-radius: 10px; padding: 14px; }
-.comove-title { font-size: 14px; color: #9bcac3; font-weight: 600; margin-bottom: 10px; }
+.comove-panel { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 14px; }
+.comove-title { font-size: 14px; color: var(--e-ink-text); font-weight: 600; margin-bottom: 10px; }
 .comove-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .comove-row .invite-select { flex: 1; min-width: 120px; }
 .comove-row .bb-btn-sm { flex: none; }
 
-.washroom-panel { background: #1c2022; border: 1px solid #4488ff33; border-radius: 10px; padding: 14px; }
-.washroom-title { font-size: 14px; color: #7fb0ff; font-weight: 600; margin-bottom: 10px; }
+.washroom-panel { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 14px; }
+.washroom-title { font-size: 14px; color: var(--e-ink-muted); font-weight: 600; margin-bottom: 10px; }
 .washroom-list { display: flex; flex-direction: column; gap: 8px; }
-.washroom-player { display: flex; align-items: center; gap: 8px; color: #cad5d6; font-size: 13px; }
-.washroom-empty { color: #6d7879; font-size: 12px; }
-.washroom-cooldown { color: #d8c59d; font-size: 12px; margin-bottom: 10px; }
+.washroom-player { display: flex; align-items: center; gap: 8px; color: var(--e-ink-text); font-size: 13px; }
+.washroom-empty { color: var(--e-ink-muted); font-size: 12px; }
+.washroom-cooldown { color: var(--e-ink-text); font-size: 12px; margin-bottom: 10px; }
 
 .hoh-sleep-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .approve-select { max-width: 220px; }
-.approve-hint { color: #6d7879; font-size: 11px; }
+.approve-hint { color: var(--e-ink-muted); font-size: 11px; }
 
 .shower-banner {
   padding: 10px 16px; margin-bottom: 16px;
-  background: #4488ff18; border: 1px solid #4488ff55; border-radius: 8px;
-  color: #7fb0ff; font-size: 13px;
+  background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule); border-radius: 0;
+  color: var(--e-ink-muted); font-size: 13px;
 }
 
 .state-overlay {
   position: fixed; inset: 0; z-index: 1800;
-  background: rgba(16, 18, 19, 0.92);
+  background: var(--e-ink-scrim);
   display: flex; align-items: center; justify-content: center;
 }
-.state-card { text-align: center; color: #edf1f0; }
+.state-card { text-align: center; color: var(--e-ink-text); }
 .state-icon { font-size: 72px; }
-.state-title { font-size: 24px; font-weight: 700; margin: 12px 0 6px; color: #9bcac3; }
-.state-desc { color: #a0aeac; margin-bottom: 12px; }
-.state-timer { color: #d8c59d; margin-bottom: 16px; }
+.state-title { font-size: 24px; font-weight: 700; margin: 12px 0 6px; color: var(--e-ink-text); }
+.state-desc { color: var(--e-ink-muted); margin-bottom: 12px; }
+.state-timer { color: var(--e-ink-text); margin-bottom: 16px; }
 .moving-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid #9bcac333;
-  border-top-color: #9bcac3;
+  border: 2px solid var(--e-ink-rule);
+  border-top-color: var(--e-ink-text);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1078,18 +1078,18 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .mobile-tab {
   flex: 1;
   padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #9bcac333;
-  background: #17191a;
-  color: #a4afb0;
+  border-radius: 0;
+  border: 1px solid var(--e-ink-rule);
+  background: var(--e-ink-panel);
+  color: var(--e-ink-muted);
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s;
 }
 .mobile-tab.active {
-  border-color: #9bcac3;
-  background: #9bcac322;
-  color: #edf1f0;
+  border-color: var(--e-ink-text);
+  background: var(--e-ink-panel);
+  color: var(--e-ink-text);
   font-weight: 600;
 }
 
@@ -1120,12 +1120,12 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #9bcac355 transparent;
+  scrollbar-color: var(--e-ink-rule) transparent;
 }
 .house-left::-webkit-scrollbar { width: 6px; }
 .house-left::-webkit-scrollbar-track { background: transparent; }
-.house-left::-webkit-scrollbar-thumb { background: #9bcac344; border-radius: 3px; }
-.house-left::-webkit-scrollbar-thumb:hover { background: #9bcac366; }
+.house-left::-webkit-scrollbar-thumb { background: var(--e-ink-panel); border-radius: 0; }
+.house-left::-webkit-scrollbar-thumb:hover { background: var(--e-ink-paper); }
 .map-wrap.locked { pointer-events: none; opacity: 0.5; }
 .house-right {
   flex: 1;
@@ -1137,15 +1137,15 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 }
 
 .hoh-panel {
-  background: #1c2022;
-  border: 1px solid #d8c59d33;
-  border-radius: 10px;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule);
+  border-radius: 0;
   padding: 14px;
 }
 .hoh-panel-title {
   font-size: 14px;
   font-weight: 600;
-  color: #d8c59d;
+  color: var(--e-ink-text);
   margin-bottom: 10px;
 }
 .monitor-grid {
@@ -1158,26 +1158,26 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  background: #ffffff05;
-  border-radius: 6px;
+  background: var(--e-ink-paper-tint);
+  border-radius: 0;
   font-size: 12px;
 }
 .monitor-icon { font-size: 14px; }
-.monitor-name { flex: 1; color: #a4afb0; }
-.monitor-count { color: #9bcac3; font-weight: 600; }
+.monitor-name { flex: 1; color: var(--e-ink-muted); }
+.monitor-count { color: var(--e-ink-text); font-weight: 600; }
 
 .hoh-divider {
   height: 1px;
-  background: #d8c59d22;
+  background: var(--e-ink-panel);
   margin: 12px 0;
 }
 .invite-notice {
   font-size: 12px;
-  color: #ff6b6b;
-  background: #ff444415;
-  border: 1px solid #ff444433;
+  color: var(--e-ink-muted);
+  background: var(--e-ink-paper-tint);
+  border: 1px solid var(--e-ink-rule);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 0;
   margin-bottom: 8px;
 }
 .invite-row {
@@ -1187,15 +1187,15 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 .invite-select {
   flex: 1;
   padding: 6px 10px;
-  background: #2c3234;
-  border: 1px solid #ffffff20;
-  border-radius: 6px;
-  color: #edf1f0;
+  background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule-soft);
+  border-radius: 0;
+  color: var(--e-ink-text);
   font-size: 12px;
   outline: none;
 }
-.invite-select:focus { border-color: #d8c59d; }
-.invite-select option { background: #1c2022; color: #fff; }
+.invite-select:focus { border-color: var(--e-ink-text); }
+.invite-select option { background: var(--e-ink-paper); color: var(--e-ink-text); }
 .pending-list {
   display: flex;
   flex-direction: column;
@@ -1204,27 +1204,27 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
 }
 .pending-item {
   font-size: 12px;
-  color: #d8c59d;
-  background: #d8c59d10;
+  color: var(--e-ink-text);
+  background: var(--e-ink-paper-tint);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .bb-btn {
   background: transparent;
-  border: 1px solid #9bcac344;
-  color: #9bcac3;
+  border: 1px solid var(--e-ink-rule);
+  color: var(--e-ink-text);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   font-size: 12px;
   transition: all 0.2s;
 }
-.bb-btn:hover { background: #9bcac322; }
+.bb-btn:hover { background: var(--e-ink-panel); }
 .bb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .bb-btn-sm { padding: 4px 12px; font-size: 11px; }
-.bb-btn-outline { border-color: #ffffff22; color: #a0aeac; }
-.bb-btn-outline:hover { background: #ffffff08; color: #a4afb0; border-color: #ffffff33; }
+.bb-btn-outline { border-color: var(--e-ink-rule-soft); color: var(--e-ink-muted); }
+.bb-btn-outline:hover { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); border-color: var(--e-ink-rule); }
 
 @media (max-width: 970px) {
   .bb-house {
@@ -1242,6 +1242,6 @@ watch(() => seasonStore.season?.backyardDoorOpen, (v) => {
   .notify-banner { flex-direction: column; align-items: stretch; gap: 8px; }
   .notify-banner-actions { justify-content: flex-end; }
 }
-.locked-banner { background: #d8c59d15; border: 1px solid #d8c59d44; color: #d8c59d; border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; text-align: center; }
+.locked-banner { background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule); color: var(--e-ink-text); border-radius: 0; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; text-align: center; }
 .photo-wall-top { margin-bottom: 14px; }
 </style>

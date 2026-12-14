@@ -89,35 +89,34 @@ onUnmounted(() => { if (cooldownTimer) clearInterval(cooldownTimer) })
 </script>
 
 <style scoped>
-.retry-benefit { margin-left: 8px; color: #f4d79c; }
+.retry-benefit { margin-left: 8px; color: var(--e-ink-text); }
 .quick-math { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
-.game-waiting p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { margin-bottom: 24px; color: #a0aeac; font-size: 14px; }
-.question { font-size: 36px; font-weight: 700; color: #edf1f0; margin-bottom: 20px; }
+.game-waiting h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 8px; }
+.game-waiting p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { margin-bottom: 24px; color: var(--e-ink-muted); font-size: 14px; }
+.question { font-size: 36px; font-weight: 700; color: var(--e-ink-text); margin-bottom: 20px; }
 .answer-input { display: flex; gap: 12px; justify-content: center; align-items: center; }
 .math-input {
-  background: #1c2022; border: 2px solid #9bcac344; color: #edf1f0; padding: 10px 16px;
-  border-radius: 8px; font-size: 24px; width: 140px; text-align: center; outline: none;
+  background: var(--e-ink-paper); border: 2px solid var(--e-ink-rule); color: var(--e-ink-text); padding: 10px 16px;
+  border-radius: 0; font-size: 24px; width: 140px; text-align: center; outline: none;
 }
-.math-input:focus { border-color: #9bcac3; }
+.math-input:focus { border-color: var(--e-ink-text); }
 .submit-btn {
-  background: #9bcac322; border: 1px solid #9bcac3; color: #9bcac3; padding: 10px 24px;
-  border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.2s;
+  background: var(--e-ink-text); border: 1px solid var(--e-ink-text); color: var(--e-ink-paper); padding: 10px 24px;
+  border-radius: 0; font-size: 16px; cursor: pointer; transition: all 0.2s;
 }
-.submit-btn:hover { background: #9bcac333; }
+.submit-btn:hover { background: var(--e-ink-muted); color: var(--e-ink-paper); }
 .result-feedback { margin-top: 12px; font-size: 16px; font-weight: 600; }
-.result-feedback.correct { color: #9bcac3; }
-.result-feedback.wrong { color: #ff4444; }
+.result-feedback.correct { color: var(--e-ink-text); }
+.result-feedback.wrong { color: var(--e-ink-muted); }
 .completed { margin-top: 40px; }
-.done-msg { font-size: 18px; color: #9bcac3; }
-.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.done-msg { font-size: 18px; color: var(--e-ink-text); }
+.game-finished h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 16px; }
+.winner-name { font-size: 28px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 @media (max-width: 480px) {
   .quick-math { padding: 12px; }
   .countdown-big { font-size: 52px; }

@@ -9,21 +9,9 @@ html, body {
   font-size: 16px;
 }
 
-@media (max-width: 768px) {
-  html, body {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  html, body {
-    font-size: 12px;
-  }
-}
-
 body {
   font-family: var(--bb-font-body, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif);
-  color: var(--bb-text-primary, #ece7fb);
+  color: var(--bb-text-primary, #20211e);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

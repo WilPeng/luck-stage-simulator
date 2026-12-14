@@ -126,43 +126,43 @@ onMounted(init)
 <style scoped>
 .archive-chats { display: flex; flex-direction: column; gap: 14px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.page-head h1 { margin: 0 0 6px; font-size: 22px; color: #ecf7f8; }
-.page-head p { margin: 0; font-size: 13px; color: #a0aeac; }
-.total-count { font-size: 13px; color: #aeb9ba; }
+.page-head h1 { margin: 0 0 6px; font-size: 22px; color: var(--e-ink-text); }
+.page-head p { margin: 0; font-size: 13px; color: var(--e-ink-muted); }
+.total-count { font-size: 13px; color: var(--e-ink-muted); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .bb-input, .bb-select {
-  background: rgba(19, 21, 22, 0.7); border: 1px solid rgba(155, 202, 195, 0.28);
-  color: #edf1f0; border-radius: 8px; padding: 8px 12px; font-size: 13px; outline: none;
+  background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule);
+  color: var(--e-ink-text); border-radius: 0; padding: 8px 12px; font-size: 13px; outline: none;
   font-family: inherit; min-width: 150px;
 }
-.bb-input:focus, .bb-select:focus { border-color: #9bcac3; }
-.bb-select option { background: #1c2022; }
+.bb-input:focus, .bb-select:focus { border-color: var(--e-ink-text); }
+.bb-select option { background: var(--e-ink-paper); }
 .bb-btn {
-  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
-  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  background: transparent; border: 1px solid var(--e-ink-rule); color: var(--e-ink-text);
+  padding: 8px 14px; border-radius: 0; cursor: pointer; font-size: 13px;
 }
-.bb-btn:hover { background: #9bcac322; }
+.bb-btn:hover { background: var(--e-ink-panel); }
 .chat-panel {
-  padding: 16px; border-radius: 14px; background: rgba(27, 29, 30, 0.7);
-  border: 1px solid rgba(155, 202, 195, 0.16); max-height: 72vh; overflow-y: auto;
+  padding: 16px; border-radius: 0; background: var(--e-ink-panel);
+  border: 1px solid var(--e-ink-rule); max-height: 72vh; overflow-y: auto;
 }
 .load-more {
   display: block; width: 100%; margin-bottom: 12px; padding: 9px;
-  background: rgba(155, 202, 195, 0.08); border: 1px dashed rgba(155, 202, 195, 0.3);
-  color: #9bcac3; border-radius: 8px; cursor: pointer; font-size: 12px;
+  background: var(--e-ink-paper-tint); border: 1px dashed var(--e-ink-rule);
+  color: var(--e-ink-text); border-radius: 0; cursor: pointer; font-size: 12px;
 }
-.empty { color: #a0aeac; text-align: center; padding: 30px; font-size: 14px; }
+.empty { color: var(--e-ink-muted); text-align: center; padding: 30px; font-size: 14px; }
 .msg-row { display: flex; gap: 10px; padding: 8px 4px; }
 .msg-main { flex: 1; min-width: 0; }
 .msg-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12px; }
-.sender { color: #ced9da; font-weight: 600; }
-.admin-tag { font-size: 10px; color: #ff6b8a; border: 1px solid #ff6b8a55; padding: 0 5px; border-radius: 4px; }
-.type-tag { font-size: 10px; color: #9fd8ff; background: rgba(99, 199, 255, 0.1); padding: 1px 6px; border-radius: 999px; }
-.time { color: #6d7879; font-variant-numeric: tabular-nums; }
+.sender { color: var(--e-ink-text); font-weight: 600; }
+.admin-tag { font-size: 10px; color: var(--e-ink-muted); border: 1px solid var(--e-ink-rule); padding: 0 5px; border-radius: 0; }
+.type-tag { font-size: 10px; color: var(--e-ink-text); background: var(--e-ink-panel); padding: 1px 6px; border-radius: 0; }
+.time { color: var(--e-ink-muted); font-variant-numeric: tabular-nums; font-family: var(--e-ink-mono); }
 .bubble {
-  margin-top: 5px; padding: 8px 12px; border-radius: 9px; display: inline-block; max-width: 100%;
-  background: rgba(255, 255, 255, 0.05); color: #edf1f0; font-size: 13px; line-height: 1.55;
+  margin-top: 5px; padding: 8px 12px; border-radius: 0; display: inline-block; max-width: 100%;
+  background: var(--e-ink-paper-tint); color: var(--e-ink-text); font-size: 13px; line-height: 1.55;
   word-break: break-word; white-space: pre-wrap;
 }
-.private-to { margin-top: 4px; font-size: 11px; color: #ff9ab0; }
+.private-to { margin-top: 4px; font-size: 11px; color: var(--e-ink-muted); }
 </style>

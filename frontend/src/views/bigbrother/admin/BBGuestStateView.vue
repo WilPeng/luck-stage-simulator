@@ -146,30 +146,30 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 <style scoped>
 .bb-guest-state { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.page-header h1 { font-size: 22px; color: #edf1f0; margin: 0; }
-.today { color: #a0aeac; font-size: 13px; }
+.page-header h1 { font-size: 22px; color: var(--e-ink-text); margin: 0; }
+.today { color: var(--e-ink-muted); font-size: 13px; }
 .table-wrapper { overflow-x: auto; }
 .state-table { width: 100%; min-width: 960px; border-collapse: collapse; table-layout: auto; }
-.state-table th, .state-table td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid #ffffff12; font-size: 13px; color: #ddd; white-space: nowrap; }
-.state-table th { color: #a0aeac; font-size: 12px; }
+.state-table th, .state-table td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--e-ink-rule-soft); font-size: 13px; color: var(--e-ink-text); white-space: nowrap; }
+.state-table th { color: var(--e-ink-muted); font-size: 12px; }
 .name-cell { vertical-align: middle; }
 .name-cell-inner { display: flex; align-items: center; gap: 8px; }
-.status-tag { padding: 1px 8px; border-radius: 6px; font-size: 11px; }
-.status-tag.active { background: #9bcac322; color: #9bcac3; }
-.status-tag.evicted { background: #ff444422; color: #ff6666; }
-.status-tag.jury { background: #d8c59d22; color: #d8c59d; }
-.status-tag.walked { background: #ff880022; color: #ff9933; }
-.badge { padding: 2px 10px; border-radius: 10px; font-size: 11px; }
-.badge.ok { background: #9bcac322; color: #9bcac3; }
-.badge.sleeping { background: #4488ff22; color: #7fb0ff; }
-.badge.showering { background: #00c8ff22; color: #7fd8ff; }
-.badge.cooling { background: #d8c59d22; color: #d8c59d; }
-.badge.none { background: #ffffff10; color: #a0aeac; }
+.status-tag { padding: 1px 8px; border-radius: 0; font-size: 11px; }
+.status-tag.active { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.status-tag.evicted { background: var(--e-ink-panel); color: var(--e-ink-muted); }
+.status-tag.jury { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.status-tag.walked { background: var(--e-ink-panel); color: var(--e-ink-muted); }
+.badge { padding: 2px 10px; border-radius: 0; font-size: 11px; }
+.badge.ok { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.badge.sleeping { background: var(--e-ink-panel); color: var(--e-ink-muted); }
+.badge.showering { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.badge.cooling { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.badge.none { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
 .actions { vertical-align: middle; }
 .actions-inner { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.bb-btn-xs { padding: 3px 10px; font-size: 11px; background: transparent; border: 1px solid #9bcac344; color: #9bcac3; border-radius: 4px; cursor: pointer; }
-.bb-btn-xs:hover { background: #9bcac322; }
-.bb-btn-xs.danger { border-color: #ff444466; color: #ff6666; }
-.bb-btn-xs.danger:hover { background: #ff444422; }
-.empty { text-align: center; color: #6d7879; padding: 30px; }
+.bb-btn-xs { padding: 3px 10px; font-size: 11px; background: transparent; border: 1px solid var(--e-ink-rule); color: var(--e-ink-text); border-radius: 0; cursor: pointer; }
+.bb-btn-xs:hover { background: var(--e-ink-panel); }
+.bb-btn-xs.danger { border-color: var(--e-ink-text); color: var(--e-ink-text); }
+.bb-btn-xs.danger:hover { background: var(--e-ink-panel); }
+.empty { text-align: center; color: var(--e-ink-muted); padding: 30px; }
 </style>

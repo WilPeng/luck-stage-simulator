@@ -108,37 +108,36 @@ onMounted(() => connect())
 <style scoped>
 .dice-duel { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
-.game-waiting p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; color: #edf1f0; }
+.game-waiting h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 8px; }
+.game-waiting p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; color: var(--e-ink-text); }
 .dice-select { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
 .dice-count-btn {
-  padding: 10px 20px; background: #ffffff08; border: 2px solid #9bcac333; color: #a99bd0;
+  padding: 10px 20px; background: var(--e-ink-paper-tint); border: 2px solid var(--e-ink-rule); color: var(--e-ink-muted);
   border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.2s;
 }
-.dice-count-btn.selected { border-color: #9bcac3; color: #9bcac3; background: #9bcac310; }
+.dice-count-btn.selected { border-color: var(--e-ink-text); color: var(--e-ink-text); background: var(--e-ink-panel); }
 .roll-btn {
-  background: #9bcac333; border: 2px solid #9bcac3;
-  color: #9bcac3; padding: 14px 40px; border-radius: 12px; font-size: 20px;
+  background: var(--e-ink-panel); border: 2px solid var(--e-ink-rule);
+  color: var(--e-ink-text); padding: 14px 40px; border-radius: 0; font-size: 20px;
   cursor: pointer; transition: all 0.2s; margin-bottom: 20px;
 }
-.roll-btn:hover { background: #9bcac344; transform: scale(1.05); }
-.last-roll { margin-bottom: 16px; font-size: 18px; color: #edf1f0; }
-.roll-label { color: #a0aeac; margin-right: 8px; }
+.roll-btn:hover { background: var(--e-ink-panel); transform: scale(1.05); }
+.last-roll { margin-bottom: 16px; font-size: 18px; color: var(--e-ink-text); }
+.roll-label { color: var(--e-ink-muted); margin-right: 8px; }
 .dice-face { font-size: 32px; margin: 0 4px; }
 .dice-face.small { font-size: 20px; }
-.roll-total { font-weight: 700; color: #d8c59d; margin-left: 8px; }
+.roll-total { font-weight: 700; color: var(--e-ink-text); margin-left: 8px; }
 .round-history { margin-top: 20px; text-align: left; max-width: 300px; margin-left: auto; margin-right: auto; }
-.history-row { padding: 6px 0; color: #a99bd0; font-size: 14px; display: flex; align-items: center; gap: 4px; }
-.history-total { color: #d8c59d; font-weight: 600; margin-left: 4px; }
+.history-row { padding: 6px 0; color: var(--e-ink-muted); font-size: 14px; display: flex; align-items: center; gap: 4px; }
+.history-total { color: var(--e-ink-text); font-weight: 600; margin-left: 4px; }
 .completed { margin-top: 24px; }
-.done-msg { font-size: 18px; color: #9bcac3; }
-.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.done-msg { font-size: 18px; color: var(--e-ink-text); }
+.game-finished h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 16px; }
+.winner-name { font-size: 28px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 @media (max-width: 480px) {
   .countdown-big { font-size: 52px; }
   .game-icon { font-size: 48px; }

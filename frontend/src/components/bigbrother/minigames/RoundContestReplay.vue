@@ -72,13 +72,13 @@ function submitted(id:string){
 }
 </script>
 <style scoped>
-.stage {background:#24213d;border:1px solid #584d76;border-radius:14px;padding:clamp(14px,3vw,26px);color:#e5e1ef}
+.stage {background:var(--e-ink-paper);border:1px solid var(--e-ink-rule);border-radius:0;padding:clamp(14px,3vw,26px);color:var(--e-ink-text)}
 header,.tiles,.seats,.trail {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-header {justify-content:space-between}h3 {margin:0;font-size:16px;color:#e9d59e}h4,.question-text {font-size:clamp(20px,3vw,30px);line-height:1.45;margin:16px 0}
+header {justify-content:space-between}h3 {margin:0;font-size:16px;color:var(--e-ink-text)}h4,.question-text {font-size:clamp(20px,3vw,30px);line-height:1.45;margin:16px 0}
 .question-text {font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
-select,button {background:#302944;color:#ede8ff;border:1px solid #716388;border-radius:6px;padding:7px;cursor:pointer}
-.trail>span {padding:7px;background:#242237;border-radius:5px}.trail>.searched {color:#b0d6d1}.trail>.focus {outline:2px solid #d8c59d}
-.tiles,.seats,.trail,.emoji {margin:18px 0}.tiles>b,.tiles>span,.tiles>article {background:#f4eee1;color:#262239;border-radius:7px;padding:9px 13px;font-size:20px}
-article {display:grid;gap:6px}.seats article {padding:12px;background:#ffffff0b;border-radius:9px;min-width:100px}
-small {font-size:12px}.emoji {line-height:1.45;max-height:320px;overflow:auto}details {margin-top:15px;border-top:1px solid #ffffff21;padding-top:12px}summary {cursor:pointer;color:#c9b5ed}
+select,button {background:var(--e-ink-paper);color:var(--e-ink-text);border:1px solid var(--e-ink-rule);border-radius:0;padding:7px;cursor:pointer}
+.trail>span {padding:7px;background:var(--e-ink-paper);border-radius:0}.trail>.searched {color:var(--e-ink-text)}.trail>.focus {outline:2px solid var(--e-ink-text)}
+.tiles,.seats,.trail,.emoji {margin:18px 0}.tiles>b,.tiles>span,.tiles>article {background:var(--e-ink-panel);color:var(--e-ink-muted);border-radius:0;padding:9px 13px;font-size:20px}
+article {display:grid;gap:6px}.seats article {padding:12px;background:var(--e-ink-paper-tint);border-radius:0;min-width:100px}
+small {font-size:12px}.emoji {line-height:1.45;max-height:320px;overflow:auto}details {margin-top:15px;border-top:1px solid var(--e-ink-rule-soft);padding-top:12px}summary {cursor:pointer;color:var(--e-ink-text)}
 </style>

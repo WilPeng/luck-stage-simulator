@@ -61,17 +61,17 @@ function onDrop(e: DragEvent) {
   justify-content: center;
   gap: 6px;
   padding: 22px 16px;
-  border: 2px dashed #9bcac355;
-  border-radius: 12px;
-  background: #17191a;
-  color: #dbe6e7;
+  border: 2px dashed var(--e-ink-rule);
+  border-radius: 0;
+  background: var(--e-ink-paper);
+  color: var(--e-ink-text);
   cursor: pointer;
   transition: all 0.2s;
   text-align: center;
 }
-.bb-upload-box:hover, .bb-upload-box.dragging { border-color: #9bcac3; background: #9bcac310; }
+.bb-upload-box:hover, .bb-upload-box.dragging { border-color: var(--e-ink-rule); background: var(--e-ink-paper-tint); }
 .bb-upload-box.busy { opacity: 0.7; cursor: progress; }
 .ub-icon { font-size: 28px; }
-.ub-label { font-size: 14px; font-weight: 600; color: #9bcac3; }
-.ub-hint { font-size: 12px; color: #aeb9ba; }
+.ub-label { font-size: 14px; font-weight: 600; color: var(--e-ink-text); }
+.ub-hint { font-size: 12px; color: var(--e-ink-muted); }
 </style>

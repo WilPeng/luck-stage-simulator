@@ -15,8 +15,8 @@
             @click="toggleRevealChats"
           >{{ settlement?.allChatsRevealed ? '取消公开聊天记录' : '公开全部聊天记录' }}</button>
           <router-link class="bb-btn" to="/games/bigbrother/admin/history-seasons"><BBIcon name="archive" /> 归档 / 历史赛季</router-link>
-          <button class="bb-btn" :class="{ active: theme === 'black' }" @click="theme = 'black'"><BBIcon name="moon" /> 黑色</button>
-          <button class="bb-btn" :class="{ active: theme === 'white' }" @click="theme = 'white'">白色</button>
+          <button class="bb-btn" :class="{ active: theme === 'black' }" @click="theme = 'black'"><BBIcon name="moon" /> 墨黑表格</button>
+          <button class="bb-btn" :class="{ active: theme === 'white' }" @click="theme = 'white'">纸白表格</button>
           <button class="bb-btn" @click="exportImage" :disabled="exporting"><BBIcon name="camera" /> 导出图片</button>
           <button class="bb-btn bb-btn-primary" @click="exportCsv" :disabled="!settlement"><BBIcon name="upload" /> 导出表格</button>
         </div>
@@ -181,7 +181,7 @@ import type { BBSettlement, BBSettlementRound } from '../../../types/bigbrother'
 const settlement = ref<BBSettlement | null>(null)
 const avatarMap = ref<Record<string, string | null>>({})
 const loading = ref(true)
-const theme = ref<'black' | 'white'>('black')
+const theme = ref<'black' | 'white'>('white')
 const themeClass = computed(() => `theme-${theme.value}`)
 const exporting = ref(false)
 
@@ -425,7 +425,7 @@ async function exportImage() {
     const canvas = await html2canvas(wrapEl, {
       scale: 2,
       useCORS: true,
-      backgroundColor: theme.value === 'white' ? '#ffffff' : '#1b1130',
+      backgroundColor: theme.value === 'white' ? '#f5f3ea' : '#20211e',
       width,
       height,
       windowWidth: width,
@@ -547,99 +547,103 @@ onMounted(fetchData)
 </script>
 
 <style scoped>
-/* 主题色变量 */
-.bb-season-result.theme-black {
-  --bg: #1c2022;
-  --bg2: #121516;
-  --text: #cad5d6;
-  --text-strong: #edf1f0;
-  --border: #9bcac315;
-  --head-bg: #121516;
-  --hover: rgba(255, 255, 255, 0.03);
+.bb-season-result {
+  --bg: var(--e-ink-paper);
+  --bg2: var(--e-ink-paper);
+  --text: var(--e-ink-text);
+  --text-strong: var(--e-ink-text);
+  --border: var(--e-ink-rule);
+  --head-bg: var(--e-ink-panel);
+  --hover: var(--e-ink-panel);
+  margin-inline: auto;
 }
-.bb-season-result.theme-white {
-  --bg: #ffffff;
-  --bg2: #f5f6fa;
-  --text: #50595b;
-  --text-strong: #222;
-  --border: #d5dbe6;
-  --head-bg: #eef1f7;
-  --hover: rgba(0, 0, 0, 0.03);
+.theme-black .table-wrap {
+  --bg: #20211e;
+  --text: #f5f3ea;
+  --text-strong: #f5f3ea;
+  --border: #777972;
+  --head-bg: #30312d;
+  --hover: #3b3d37;
+  color: var(--text);
+  --e-ink-text: #f5f3ea;
+  --e-ink-muted: #e6e4da;
+  --e-ink-panel: #30312d;
+  --e-ink-paper-tint: #292a25;
+  --e-ink-rule: #777972;
 }
-.bb-season-result { --bg:#1c2022; --bg2:#121516; --text:#cad5d6; --text-strong:#edf1f0; --border:#9bcac315; --head-bg:#121516; --hover:rgba(255,255,255,.03); max-width: 1400px; margin: 0 auto; padding: 16px; background: transparent; color: var(--text-strong); }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .page-header h1 { font-size: 22px; margin: 0; }
-.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
+.round-tag { background: var(--e-ink-panel); color: var(--e-ink-text); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
 .header-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-.bb-btn { background: transparent; border: 1px solid currentColor; color: var(--text); padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.bb-btn { background: transparent; border: 1px solid currentColor; color: var(--text); padding: 5px 12px; border-radius: 0; cursor: pointer; font-size: 13px; }
 .bb-btn:hover:not(:disabled) { opacity: .85; }
 .bb-btn:disabled { opacity: .4; cursor: not-allowed; }
-.bb-btn.active { background: #9bcac322; color: #9bcac3; }
-.bb-btn-primary { color: #9bcac3; border-color: #9bcac3; background: #9bcac311; }
+.bb-btn.active { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.bb-btn-primary { color: var(--e-ink-paper); border-color: var(--e-ink-text); background: var(--e-ink-text); }
 .loading-hint { text-align: center; color: var(--text); padding: 60px; font-size: 14px; }
 .summary-bar { display: flex; gap: 16px; align-items: center; color: var(--text); font-size: 13px; margin-bottom: 12px; flex-wrap: wrap; }
-.edit-tip { color: #4488ff; font-size: 12px; }
-.done-badge { color: #9bcac3; }
-.eg-chip { font-size: 12px; color: #a0aeac; padding: 2px 10px; background: #4488ff11; border: 1px solid #4488ff44; border-radius: 10px; }
-.eg-chip.gold { color: #d8c59d; border-color: #d8c59d55; background: #d8c59d11; }
+.edit-tip { color: var(--e-ink-muted); font-size: 12px; }
+.done-badge { color: var(--e-ink-text); }
+.eg-chip { font-size: 12px; color: var(--e-ink-muted); padding: 2px 10px; background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule); border-radius: 0; }
+.eg-chip.gold { color: var(--e-ink-text); border-color: var(--e-ink-rule); background: var(--e-ink-paper-tint); }
 
-.table-wrap { overflow-x: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+.table-wrap { overflow-x: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 0; }
 .settle-table { border-collapse: collapse; width: 100%; min-width: 720px; }
 .settle-table th, .settle-table td { border: 1px solid var(--border); padding: 6px 10px; font-size: 12px; text-align: center; white-space: nowrap; }
 .settle-table th { color: var(--text); }
 .label-col { background: var(--head-bg); text-align: left !important; min-width: 120px; position: sticky; left: 0; color: var(--text); font-weight: 500; }
 .round-col { font-weight: 600; }
-.cell-hoh { background: #9bcac318; color: #9bcac3; font-weight: 600; }
-.cell-init-nom { background: #d8c59d15; color: #d8c59d; }
-.cell-pov { background: #4488ff18; color: #4488ff; }
-.cell-final-nom { background: #ff660015; color: #ff6633; }
+.cell-hoh { background: var(--e-ink-paper-tint); color: var(--e-ink-text); font-weight: 600; }
+.cell-init-nom { background: var(--e-ink-paper-tint); color: var(--e-ink-text); }
+.cell-pov { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
+.cell-final-nom { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
 .cell-ticket { color: var(--text); }
-.cell-evicted { background: #88888818; color: var(--text); }
+.cell-evicted { background: var(--e-ink-paper-tint); color: var(--text); }
 
 .editable-cell { cursor: text; }
-.editable-cell:hover { outline: 1px dashed #4488ff88; outline-offset: -1px; }
+.editable-cell:hover { outline: 1px dashed var(--e-ink-rule); outline-offset: -1px; }
 
 .player-row:hover td { background: var(--hover); }
 .player-cell { text-align: left; }
 .player-label { display: flex; align-items: center; gap: 6px; }
-.player-avatar { width: 20px; height: 20px; border-radius: 50%; background: #9bcac322; color: #9bcac3; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+.player-avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--e-ink-panel); color: var(--e-ink-text); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
 .player-name { font-weight: 500; }
-.mini-tag { font-size: 9px; padding: 1px 5px; border-radius: 6px; }
-.mini-tag.f2 { background: #d8c59d22; color: #d8c59d; border: 1px solid #d8c59d55; }
-.mini-tag.jury { background: #57606222; color: #576062; border: 1px solid #57606244; }
-.mini-tag.evt { background: #88888822; border: 1px solid #88888844; }
-.mini-tag.walked { background: #ff880022; color: #ff9933; border: 1px solid #ff880055; }
+.mini-tag { font-size: 9px; padding: 1px 5px; border-radius: 0; }
+.mini-tag.f2 { background: var(--e-ink-panel); color: var(--e-ink-text); border: 1px solid var(--e-ink-rule); }
+.mini-tag.jury { background: var(--e-ink-panel); color: var(--e-ink-muted); border: 1px solid var(--e-ink-rule); }
+.mini-tag.evt { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); }
+.mini-tag.walked { background: var(--e-ink-panel); color: var(--e-ink-muted); border: 1px solid var(--e-ink-rule); }
 .vote-cell { color: var(--text); }
-.cell-walked { background: #ff880018; color: #ff9933; font-weight: 700; letter-spacing: .5px; }
-.cell-is-hoh { background: #9bcac333; font-weight: 700; }
-.cell-is-nom { background: #ff880033; font-weight: 700; }
+.cell-walked { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); font-weight: 700; letter-spacing: .5px; }
+.cell-is-hoh { background: var(--e-ink-panel); font-weight: 700; }
+.cell-is-nom { background: var(--e-ink-panel); font-weight: 700; }
 .cell-voted { opacity: .9; }
-.cell-evicted-round { background: #ff444418; color: #ff5555; font-weight: 600; }
-.cell-champion { background: #d8c59d33; font-weight: 800; color: #d8c59d; }
-.cell-runner { background: #4488ff22; font-weight: 700; color: #4488ff; }
+.cell-evicted-round { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); font-weight: 600; }
+.cell-champion { background: var(--e-ink-panel); font-weight: 700; color: var(--e-ink-text); }
+.cell-runner { background: var(--e-ink-panel); font-weight: 700; color: var(--e-ink-muted); }
 
 /* ===== 逐轮列块布局 ===== */
 .block-cell { vertical-align: top; padding: 0 !important; min-width: 110px; position: relative; }
-.block-cell.block-final3 { background: #4488ff08; }
-.block-cell.block-champion { background: #d8c59d0a; }
+.block-cell.block-final3 { background: var(--e-ink-paper-tint); }
+.block-cell.block-champion { background: var(--e-ink-paper-tint); }
 /* 冠军列：绝对定位铺满该 td，冠军/亚军两半各占 50%；
    不设固定高度 → 单元格高度由普通轮列自然撑起，前面部分不产生多余空行 */
 .champ-stack { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .champ-stack .mini-cell { flex: 1; display: flex; align-items: center; justify-content: center; border-bottom: none; overflow: hidden; }
 .mini-cell { padding: 6px 8px; font-size: 12px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; min-height: 22px; }
 .mini-cell:last-child { border-bottom: none; }
-.mini-cell.cell-hoh { background: #9bcac318; color: #9bcac3; font-weight: 700; }
-.mini-cell.cell-init-nom { background: #d8c59d15; color: #d8c59d; }
-.mini-cell.cell-pov { background: #4488ff18; color: #4488ff; }
-.mini-cell.cell-final-nom { background: #ff660015; color: #ff6633; }
+.mini-cell.cell-hoh { background: var(--e-ink-paper-tint); color: var(--e-ink-text); font-weight: 700; }
+.mini-cell.cell-init-nom { background: var(--e-ink-paper-tint); color: var(--e-ink-text); }
+.mini-cell.cell-pov { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
+.mini-cell.cell-final-nom { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
 .mini-cell .struck, .struck { text-decoration: line-through; opacity: 0.6; }
 .mini-cell.cell-ticket { color: var(--text); font-weight: 600; }
-.mini-cell.cell-evicted { background: #88888818; color: var(--text); }
-.mini-cell.mini-f3w { background: #4488ff22; color: #4488ff; font-weight: 700; font-size: 11px; }
-.mini-cell.mini-f3-slot { background: #ffffff05; color: #d8c59d; font-weight: 600; }
-.mini-cell.mini-f3-elim { background: #ff444418; color: #ff5555; font-weight: 600; }
-.mini-cell.mini-champ { background: #d8c59d22; color: #d8c59d; font-weight: 800; font-size: 14px; }
-.mini-cell.mini-runner { background: #4488ff18; color: #4488ff; font-weight: 700; }
+.mini-cell.cell-evicted { background: var(--e-ink-paper-tint); color: var(--text); }
+.mini-cell.mini-f3w { background: var(--e-ink-panel); color: var(--e-ink-muted); font-weight: 700; font-size: 11px; }
+.mini-cell.mini-f3-slot { background: var(--e-ink-paper-tint); color: var(--e-ink-text); font-weight: 600; }
+.mini-cell.mini-f3-elim { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); font-weight: 600; }
+.mini-cell.mini-champ { background: var(--e-ink-panel); color: var(--e-ink-text); font-weight: 700; font-size: 14px; }
+.mini-cell.mini-runner { background: var(--e-ink-paper-tint); color: var(--e-ink-muted); font-weight: 700; }
 .champ-icon { margin-right: 4px; }
 .champ-icon.runner { font-size: 11px; }
 .f3-tag { display: block; font-size: 10px; color: var(--text); opacity: .7; }
@@ -647,8 +651,8 @@ onMounted(fetchData)
 .faint-cell { color: var(--text); opacity: .4; }
 
 /* 浮动编辑器 */
-.cell-editor { position: fixed; z-index: 999; display: flex; flex-direction: column; gap: 4px; background: var(--bg); border: 1px solid #9bcac3; border-radius: 6px; padding: 4px; }
-.cell-editor-input { background: var(--bg2); border: 1px solid var(--border); color: var(--text-strong); padding: 6px 8px; border-radius: 4px; font-size: 13px; min-width: 160px; outline: none; }
+.cell-editor { position: fixed; z-index: 999; display: flex; flex-direction: column; gap: 4px; background: var(--bg); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 4px; }
+.cell-editor-input { background: var(--bg2); border: 1px solid var(--border); color: var(--text-strong); padding: 6px 8px; border-radius: 0; font-size: 13px; min-width: 160px; outline: none; }
 .cell-editor-actions { display: flex; gap: 4px; }
 .bb-btn-sm { padding: 2px 8px; font-size: 12px; }
 </style>

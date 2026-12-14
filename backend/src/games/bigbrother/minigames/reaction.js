@@ -18,7 +18,7 @@ registerGame({
   id: 'reaction',
   name: '反应力',
   icon: '⚡',
-  description: '9个板块随机变绿，变绿后点击，总反应时间最短者获胜',
+  description: '9 个板块会随机出现「点击」提示。尽快点击，总反应时间最短者获胜。',
   category: 'reaction',
   playerCount: { min: 2, max: 20 },
   duration: 20,

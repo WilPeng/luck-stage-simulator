@@ -88,14 +88,14 @@ watch(() => props.modelValue, (v) => {
 </script>
 
 <style scoped>
-.rt-editor { border: 1px solid #9bcac333; border-radius: 8px; overflow: hidden; background: #17191a; }
-.rt-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid #9bcac322; flex-wrap: wrap; }
-.rt-toolbar button { background: transparent; border: 1px solid #9bcac333; border-radius: 4px; color: #cad5d6; padding: 3px 10px; cursor: pointer; font-size: 13px; }
-.rt-toolbar button:hover { border-color: #9bcac366; color: #9bcac3; }
+.rt-editor { border: 1px solid var(--e-ink-rule); border-radius: 0; overflow: hidden; background: var(--e-ink-paper); }
+.rt-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--e-ink-rule-soft); flex-wrap: wrap; }
+.rt-toolbar button { background: transparent; border: 1px solid var(--e-ink-rule); border-radius: 0; color: var(--e-ink-text); padding: 3px 10px; cursor: pointer; font-size: 13px; }
+.rt-toolbar button:hover { border-color: var(--e-ink-rule); color: var(--e-ink-text); }
 .rt-file { display: none; }
-.rt-uploading { color: #9bcac3; font-size: 12px; }
-.rt-content { min-height: 70px; max-height: 220px; overflow-y: auto; padding: 10px 12px; color: #edf1f0; font-size: 14px; line-height: 1.5; outline: none; }
-.rt-content:empty::before { content: attr(data-placeholder); color: #557; }
-.rt-content :deep(img) { max-width: 100%; border-radius: 6px; margin: 6px 0; }
-.rt-content :deep(a) { color: #4ea1ff; }
+.rt-uploading { color: var(--e-ink-text); font-size: 12px; }
+.rt-content { min-height: 70px; max-height: 220px; overflow-y: auto; padding: 10px 12px; color: var(--e-ink-text); font-size: 14px; line-height: 1.5; outline: none; }
+.rt-content:empty::before { content: attr(data-placeholder); color: var(--e-ink-muted); }
+.rt-content :deep(img) { max-width: 100%; border-radius: 0; margin: 6px 0; }
+.rt-content :deep(a) { color: var(--e-ink-muted); }
 </style>

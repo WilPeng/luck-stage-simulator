@@ -37,7 +37,7 @@ function onError() {
 .bb-avatar {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%; overflow: hidden; flex-shrink: 0;
-  background: #9bcac3;
+  background: var(--e-ink-paper);
 }
 .bb-avatar.clickable { cursor: pointer; }
 .bb-avatar.size-sm { width: 28px; height: 28px; min-width: 28px; }
@@ -47,5 +47,5 @@ function onError() {
 .bb-avatar.size-lg { width: 48px; height: 48px; min-width: 48px; }
 .bb-avatar.size-lg .avatar-fallback { font-size: 18px; }
 .avatar-img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-fallback { color: #2c3234; font-weight: 600; user-select: none; }
+.avatar-fallback { color: var(--e-ink-muted); font-weight: 600; user-select: none; }
 </style>

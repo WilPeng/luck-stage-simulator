@@ -56,18 +56,18 @@ onMounted(async () => {
 <style scoped>
 .bb-veto-player { max-width: 500px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
-.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
-.history-tag { background: #88888822; color: #a4afb0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
-.future-tag { background: #44444422; color: #6d7879; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
-.veto-card { background: #1c2022; border: 1px solid #d8c59d; border-radius: 12px; padding: 24px; display: flex; align-items: center; gap: 20px; margin-top: 16px; }
-.veto-card.empty { border-color: #4a5556; }
-.veto-card.empty p { text-align: center; color: #6d7879; width: 100%; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0; }
+.round-tag { background: var(--e-ink-panel); color: var(--e-ink-text); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.history-tag { background: var(--e-ink-panel); color: var(--e-ink-muted); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.future-tag { background: var(--e-ink-panel); color: var(--e-ink-muted); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.veto-card { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 24px; display: flex; align-items: center; gap: 20px; margin-top: 16px; }
+.veto-card.empty { border-color: var(--e-ink-rule); }
+.veto-card.empty p { text-align: center; color: var(--e-ink-muted); width: 100%; margin: 0; }
 .veto-icon { font-size: 48px; }
-.veto-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; }
-.veto-winner { font-size: 20px; font-weight: 700; color: #d8c59d; }
-.veto-status { font-size: 13px; color: #a4afb0; margin-top: 4px; }
-.veto-saved { margin-top: 8px; font-size: 14px; color: #a4afb0; }
-.highlight { color: #9bcac3; font-weight: 600; }
-.veto-removed { display: block; font-size: 12px; color: #9bcac3; margin-top: 4px; }
+.veto-label { font-size: 12px; color: var(--e-ink-muted); text-transform: uppercase; }
+.veto-winner { font-size: 20px; font-weight: 700; color: var(--e-ink-text); }
+.veto-status { font-size: 13px; color: var(--e-ink-muted); margin-top: 4px; }
+.veto-saved { margin-top: 8px; font-size: 14px; color: var(--e-ink-muted); }
+.highlight { color: var(--e-ink-text); font-weight: 600; }
+.veto-removed { display: block; font-size: 12px; color: var(--e-ink-text); margin-top: 4px; }
 </style>

@@ -43,14 +43,13 @@
       </div>
 
       <!-- 当前阶段可操作 -->
-      <div class="action-section wb-panel">
+      <div class="action-section">
         <h2>当前可操作</h2>
         <div class="action-grid">
           <button type="button" v-for="action in currentActions" :key="action.path"
             class="action-card" @click="goTo(action.path)">
             <span class="action-icon"><BBIcon :name="action.icon" /></span>
             <span class="action-title">{{ action.title }}</span>
-            <span class="action-desc">{{ action.desc }}</span>
           </button>
           <div v-if="currentActions.length === 0" class="no-action">
             当前阶段暂无可用操作
@@ -59,7 +58,7 @@
       </div>
 
       <!-- 历史赛程导航 -->
-      <div class="history-section wb-panel">
+      <div class="history-section">
         <h2>历史赛程</h2>
         <div class="round-list">
           <div v-for="r in historyRounds" :key="r.round" class="round-card">
@@ -100,15 +99,15 @@ function isMe(name: string): boolean {
 const currentActions = computed(() => {
   const stage = seasonStore.currentStage
   const round = seasonStore.currentRoundNumber
-  const actions: Record<string, { icon: string; title: string; desc: string; path: string }> = {
-    hoh_competition: { icon: '👑', title: 'HOH 竞争', desc: '参与 HOH 竞争，争夺一家之主', path: `/games/bigbrother/player/round/${round}/hoh` },
-    nomination: { icon: '📋', title: '查看提名', desc: '查看本周被提名人', path: `/games/bigbrother/player/round/${round}/nomination` },
-    veto_competition: { icon: '🛡️', title: '否决权竞争', desc: '参与否决权竞争', path: `/games/bigbrother/player/round/${round}/veto-competition` },
-    veto_ceremony: { icon: '⚖️', title: '否决权会议', desc: '查看否决权使用情况', path: `/games/bigbrother/player/round/${round}/veto-ceremony` },
-    eviction_vote: { icon: '🗳️', title: '淘汰投票', desc: '参与本周淘汰投票', path: `/games/bigbrother/player/round/${round}/eviction` },
-    eviction: { icon: '🚪', title: '淘汰结果', desc: '查看本周淘汰结果', path: `/games/bigbrother/player/round/${round}/eviction` },
-    final3: { icon: '🏁', title: 'F3 终局挑战', desc: '参与 F3 终局小游戏', path: `/games/bigbrother/player/finale` },
-    champion_vote: { icon: '🏆', title: '冠军投票', desc: '投票选出本赛季冠军', path: `/games/bigbrother/player/finale` },
+  const actions: Record<string, { icon: string; title: string; path: string }> = {
+    hoh_competition: { icon: '👑', title: 'HOH 竞争', path: `/games/bigbrother/player/round/${round}/hoh` },
+    nomination: { icon: '📋', title: '查看提名', path: `/games/bigbrother/player/round/${round}/nomination` },
+    veto_competition: { icon: '🛡️', title: '否决权竞争', path: `/games/bigbrother/player/round/${round}/veto-competition` },
+    veto_ceremony: { icon: '⚖️', title: '否决权会议', path: `/games/bigbrother/player/round/${round}/veto-ceremony` },
+    eviction_vote: { icon: '🗳️', title: '淘汰投票', path: `/games/bigbrother/player/round/${round}/eviction` },
+    eviction: { icon: '🚪', title: '淘汰结果', path: `/games/bigbrother/player/round/${round}/eviction` },
+    final3: { icon: '🏁', title: 'F3 终局挑战', path: `/games/bigbrother/player/finale` },
+    champion_vote: { icon: '🏆', title: '冠军投票', path: `/games/bigbrother/player/finale` },
   }
   return actions[stage] ? [actions[stage]] : []
 })
@@ -167,52 +166,57 @@ onMounted(async () => {
 .bb-home { max-width: 1000px; margin: 0 auto; }
 .welcome-section { margin-bottom: 24px; }
 .welcome-row { display: flex; align-items: center; gap: 16px; }
-.welcome-section h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0 0 8px; }
-.subtitle { font-size: 14px; color: #a0aeac; margin: 0; }
+.welcome-section h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0 0 8px; }
+.subtitle { font-size: 14px; color: var(--e-ink-muted); margin: 0; }
 
 .hoh-banner {
-  display: flex; align-items: center; gap: 12px;
-  background: #1c2022;
-  border: 1px solid #d8c59d; border-radius: 12px;
-  padding: 16px 20px; margin-bottom: 20px;
-  animation: slideIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--e-ink-rule);
 }
-.hoh-banner.is-me {
-  border-color: #9bcac3;
-  background: #0a1a0a;
-}
-@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-.hoh-crown { font-size: 28px; }
-.hoh-text { font-size: 15px; color: #d8c59d; }
-.hoh-banner.is-me .hoh-text { color: #9bcac3; }
+.hoh-crown { font-size: 20px; }
+.hoh-text { font-size: 15px; }
 .hoh-text strong { font-weight: 700; }
 
 .status-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .status-card { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bb-border); }
 .card-icon { font-size: 28px; }
-.card-label { font-size: 12px; color: #a0aeac; }
-.card-value { font-size: 18px; font-weight: 700; color: #fff; }
-.card-value.stage { color: #9bcac3; font-size: 14px; }
-.action-section h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 12px; }
+.card-label { font-size: 12px; color: var(--e-ink-muted); }
+.card-value { font-size: 18px; font-weight: 700; color: var(--e-ink-text); }
+.card-value.stage { color: var(--e-ink-text); font-size: 14px; }
+.action-section h2 { font-size: 18px; font-weight: 600; color: var(--e-ink-text); margin: 0 0 12px; }
 .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.action-card { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; cursor: pointer; transition: all 0.3s; }
-.action-card:hover { border-color: #9bcac3; background: #2c3234; }
-.action-icon { display: block; font-size: 32px; margin-bottom: 8px; }
-.action-title { display: block; font-size: 16px; font-weight: 600; color: #edf1f0; margin-bottom: 4px; }
-.action-desc { font-size: 13px; color: #a0aeac; }
-.no-action { grid-column: 1 / -1; text-align: center; color: #6d7879; padding: 40px; }
+.action-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: var(--e-ink-text);
+  border: 0;
+  color: var(--e-ink-paper);
+  cursor: pointer;
+}
+.action-card:hover { background: var(--e-ink-muted); }
+.action-icon { font-size: 17px; }
+.action-title { font-size: 14px; font-weight: 600; }
+.no-action { grid-column: 1 / -1; text-align: center; color: var(--e-ink-muted); padding: 40px; }
 
-.history-section { margin-top: 32px; }
-.history-section h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 16px; }
+.history-section { margin-top: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--e-ink-rule); }
+.history-section h2 { font-size: 18px; font-weight: 600; color: var(--e-ink-text); margin: 0 0 16px; }
 .round-list { display: flex; flex-direction: column; gap: 16px; }
-.round-card { background: #1c2022; border: 1px solid #4a5556; border-radius: 12px; padding: 16px; }
-.round-header { font-size: 14px; font-weight: 600; color: #a0aeac; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.round-card { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 16px; }
+.round-header { font-size: 14px; font-weight: 600; color: var(--e-ink-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
 .stage-links { display: flex; gap: 8px; flex-wrap: wrap; }
-.stage-link { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
-.stage-link.completed { background: #9bcac308; border: 1px solid #9bcac322; color: #a4afb0; }
-.stage-link.completed:hover { border-color: #9bcac3; color: #9bcac3; }
-.stage-link.current { background: #d8c59d15; border: 1px solid #d8c59d; color: #d8c59d; }
-.stage-link.current:hover { background: #d8c59d22; }
+.stage-link { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 0; font-size: 13px; cursor: pointer; min-height: 44px; }
+.stage-link.completed { background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule-soft); color: var(--e-ink-muted); }
+.stage-link.completed:hover { border-color: var(--e-ink-rule); color: var(--e-ink-text); }
+.stage-link.current { background: var(--e-ink-panel); border: 1px solid var(--e-ink-text); color: var(--e-ink-text); }
+.stage-link.current:hover { background: var(--e-ink-panel); }
 .stage-icon { font-size: 16px; }
 .stage-name { font-weight: 500; }
 </style>

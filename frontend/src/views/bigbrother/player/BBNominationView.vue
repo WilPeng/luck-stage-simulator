@@ -319,14 +319,14 @@ onMounted(loadData)
 .bb-nomination-player { max-width: 1000px; margin: 0 auto; }
 
 
-.bb-btn { width: 100%; padding: 12px; background: #d8c59d; border: none; border-radius: 8px; color: #000; font-size: 16px; font-weight: 600; cursor: pointer; }
+.bb-btn { width: 100%; padding: 12px; background: var(--e-ink-paper); border: none; border-radius: 0; color: var(--e-ink-text); font-size: 16px; font-weight: 600; cursor: pointer; }
 .bb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 
-.success-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #9bcac3; color: #000; padding: 12px 24px; border-radius: 8px; font-weight: 600; }
+.success-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--e-ink-paper); color: var(--e-ink-text); padding: 12px 24px; border-radius: 0; font-weight: 600; }
 
 /* 直接民主样式 */
-.bb-select-sm { padding: 6px 10px; background: #1c2022; border: 1px solid #4a5556; border-radius: 6px; color: #fff; font-size: 12px; width: 180px; }
-.bb-select-sm:focus { border-color: #3498db; outline: none; }
-.bb-select-sm option { background: #1c2022; color: #fff; }
+.bb-select-sm { padding: 6px 10px; background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule); border-radius: 0; color: var(--e-ink-text); font-size: 12px; width: 180px; }
+.bb-select-sm:focus { border-color: var(--e-ink-text); outline: none; }
+.bb-select-sm option { background: var(--e-ink-paper); color: var(--e-ink-text); }
 </style>

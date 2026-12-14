@@ -92,31 +92,30 @@ onMounted(() => connect())
 <style scoped>
 .click-speed { text-align: center; padding: 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-.game-waiting h2 { font-size: 22px; color: #edf1f0; margin-bottom: 8px; }
-.game-waiting p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 18px; color: #edf1f0; }
-.score { color: #9bcac3; font-weight: 600; }
+.game-waiting h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 8px; }
+.game-waiting p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 18px; color: var(--e-ink-text); }
+.score { color: var(--e-ink-text); font-weight: 600; }
 .click-btn {
-  width: min(200px, 62vw); height: min(200px, 62vw); border-radius: 50%; border: 3px solid #9bcac3;
-  background: #9bcac333; color: #9bcac3;
+  width: min(200px, 62vw); height: min(200px, 62vw); border-radius: 0; border: 3px solid var(--e-ink-rule);
+  background: var(--e-ink-panel); color: var(--e-ink-text);
   font-size: 24px; font-weight: 700; cursor: pointer; user-select: none;
   transition: all 0.1s; margin: 20px auto; display: flex; align-items: center; justify-content: center;
 }
-.click-btn:active { transform: scale(0.9); background: #9bcac355; }
-.hint { color: #6b5f92; font-size: 13px; }
-.game-finished h2 { font-size: 22px; color: #edf1f0; margin-bottom: 16px; }
+.click-btn:active { transform: scale(0.9); background: var(--e-ink-panel); }
+.hint { color: var(--e-ink-muted); font-size: 13px; }
+.game-finished h2 { font-size: 22px; color: var(--e-ink-text); margin-bottom: 16px; }
 .winner-info { margin-bottom: 24px; }
-.winner-name { font-size: 28px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.winner-name { font-size: 28px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 .scoreboard { max-width: 400px; margin: 0 auto; }
-.score-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #ffffff05; border-radius: 8px; margin-bottom: 6px; }
-.score-row.me { background: #9bcac310; border: 1px solid #9bcac333; }
-.rank { font-weight: 700; color: #d8c59d; width: 40px; }
-.name { flex: 1; text-align: left; color: #edf1f0; }
-.pts { color: #9bcac3; font-weight: 500; }
+.score-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--e-ink-paper-tint); border-radius: 0; margin-bottom: 6px; }
+.score-row.me { background: var(--e-ink-paper-tint); border: 1px solid var(--e-ink-rule); }
+.rank { font-weight: 700; color: var(--e-ink-text); width: 40px; }
+.name { flex: 1; text-align: left; color: var(--e-ink-text); }
+.pts { color: var(--e-ink-text); font-weight: 500; }
 @media (max-width: 480px) {
   .click-speed { padding: 12px; }
   .countdown-big { font-size: 52px; }

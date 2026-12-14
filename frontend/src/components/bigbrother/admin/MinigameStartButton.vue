@@ -37,10 +37,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 <style scoped>
 .msb-wrap { position: relative; display: inline-block; }
-.msb-main { background: #9bcac322; border: 1px solid #9bcac3; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.msb-main:hover:not(:disabled) { background: #9bcac333; }
+.msb-main { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); color: var(--e-ink-text); padding: 8px 20px; border-radius: 0; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.msb-main:hover:not(:disabled) { background: var(--e-ink-panel); }
 .msb-main:disabled { opacity: 0.5; cursor: not-allowed; }
-.msb-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 100; min-width: 180px; padding: 6px; background: #1e2021; border: 1px solid #9bcac355; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
-.msb-item { text-align: left; background: transparent; border: none; color: #cad5d6; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; white-space: nowrap; }
-.msb-item:hover { background: #9bcac322; color: #edf1f0; }
+.msb-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 100; min-width: 180px; padding: 6px; background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule); border-radius: 0; display: flex; flex-direction: column; gap: 4px; }
+.msb-item { text-align: left; background: transparent; border: none; color: var(--e-ink-text); padding: 9px 12px; border-radius: 0; cursor: pointer; font-size: 13px; white-space: nowrap; }
+.msb-item:hover { background: var(--e-ink-panel); color: var(--e-ink-text); }
 </style>

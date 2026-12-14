@@ -118,27 +118,26 @@ onUnmounted(() => {
 .klotski { max-width: 460px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #edf1f0; margin: 0 0 8px; }
-p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 14px; margin-bottom: 16px; }
-.game-header strong { color: #9bcac3; }
+h2 { color: var(--e-ink-text); margin: 0 0 8px; }
+p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { display: flex; justify-content: space-between; color: var(--e-ink-muted); font-size: 14px; margin-bottom: 16px; }
+.game-header strong { color: var(--e-ink-text); }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 auto; max-width: 360px; }
 .cell {
-  aspect-ratio: 1 / 1; border-radius: 10px; font-size: 24px; font-weight: 700;
-  background: #2e1e52; color: #e0e0ff;
-  border: 1px solid #9bcac333; cursor: default; transition: all 0.15s;
+  aspect-ratio: 1 / 1; border-radius: 0; font-size: 24px; font-weight: 700;
+  background: var(--e-ink-paper); color: var(--e-ink-text);
+  border: 1px solid var(--e-ink-rule); cursor: default; transition: all 0.15s;
 }
-.cell.movable { cursor: pointer; border-color: #9bcac366; }
-.cell.movable:hover { background: #9bcac322; color: #9bcac3; }
-.cell.blank { background: transparent; border: 1px dashed #ffffff18; }
-.hint { color: #6b5f92; font-size: 12px; margin-top: 14px; }
+.cell.movable { cursor: pointer; border-color: var(--e-ink-rule); }
+.cell.movable:hover { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.cell.blank { background: transparent; border: 1px dashed var(--e-ink-rule-soft); }
+.hint { color: var(--e-ink-muted); font-size: 12px; margin-top: 14px; }
 .completed { padding: 30px 0; }
-.done-msg { font-size: 18px; color: #9bcac3; }
-.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.done-msg { font-size: 18px; color: var(--e-ink-text); }
+.winner-name { font-size: 26px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 @media (max-width: 480px) {
   .klotski { padding: 12px; }
   .countdown-big { font-size: 52px; }

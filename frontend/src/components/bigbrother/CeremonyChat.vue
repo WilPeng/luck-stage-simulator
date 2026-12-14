@@ -81,17 +81,17 @@ function loadMore() {
 </script>
 
 <style scoped>
-.ceremony-chat { background: #1c2022; border: 1px solid #d8c59d33; border-radius: 12px; padding: 14px; }
-.cc-title { font-size: 14px; font-weight: 700; color: #d8c59d; margin-bottom: 10px; }
+.ceremony-chat { background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 14px; }
+.cc-title { font-size: 14px; font-weight: 700; color: var(--e-ink-text); margin-bottom: 10px; }
 .cc-body { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
-.cc-loading, .cc-loadmore { text-align: center; font-size: 12px; color: #9bcac3; cursor: pointer; }
+.cc-loading, .cc-loadmore { text-align: center; font-size: 12px; color: var(--e-ink-text); cursor: pointer; }
 .cc-loadmore:hover { text-decoration: underline; }
-.cc-empty { text-align: center; color: #6d7879; font-size: 13px; padding: 16px 0; }
+.cc-empty { text-align: center; color: var(--e-ink-muted); font-size: 13px; padding: 16px 0; }
 .cc-msg { display: flex; gap: 8px; align-items: flex-start; }
 .cc-msg.system { justify-content: center; }
-.cc-system { font-size: 11px; color: #a0aeac; background: #ffffff06; padding: 2px 10px; border-radius: 10px; }
+.cc-system { font-size: 11px; color: var(--e-ink-muted); background: var(--e-ink-paper-tint); padding: 2px 10px; border-radius: 0; }
 .cc-bubble-wrap { flex: 1; min-width: 0; }
-.cc-sender { font-size: 12px; color: #d8c59d; font-weight: 600; margin-bottom: 2px; }
-.cc-time { color: #6d7879; font-weight: 400; margin-left: 6px; }
-.cc-bubble { font-size: 14px; color: #ddd; background: #ffffff08; border-radius: 8px; padding: 8px 12px; line-height: 1.5; word-break: break-word; }
+.cc-sender { font-size: 12px; color: var(--e-ink-text); font-weight: 600; margin-bottom: 2px; }
+.cc-time { color: var(--e-ink-muted); font-weight: 400; margin-left: 6px; }
+.cc-bubble { font-size: 14px; color: var(--e-ink-text); background: var(--e-ink-paper-tint); border-radius: 0; padding: 8px 12px; line-height: 1.5; word-break: break-word; }
 </style>

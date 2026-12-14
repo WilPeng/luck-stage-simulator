@@ -94,22 +94,22 @@ async function save() {
 </script>
 
 <style scoped>
-.pc-editor { background: #1c1e1f; border: 1px solid #ffffff15; border-radius: 12px; padding: 20px; }
+.pc-editor { background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule-soft); border-radius: 0; padding: 20px; }
 .editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.editor-header h3 { color: #edf1f0; margin: 0; font-size: 16px; }
+.editor-header h3 { color: var(--e-ink-text); margin: 0; font-size: 16px; }
 .form-group { margin-bottom: 14px; }
-.form-group label { display: block; color: #a0aeac; font-size: 12px; margin-bottom: 6px; }
-.form-input { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #ffffff15; background: #1c2022; color: #edf1f0; font-size: 13px; box-sizing: border-box; }
-.form-select { padding: 6px 10px; border-radius: 8px; border: 1px solid #ffffff15; background: #1c2022; color: #edf1f0; font-size: 13px; }
+.form-group label { display: block; color: var(--e-ink-muted); font-size: 12px; margin-bottom: 6px; }
+.form-input { width: 100%; padding: 8px 12px; border-radius: 0; border: 1px solid var(--e-ink-rule-soft); background: var(--e-ink-paper); color: var(--e-ink-text); font-size: 13px; box-sizing: border-box; }
+.form-select { padding: 6px 10px; border-radius: 0; border: 1px solid var(--e-ink-rule-soft); background: var(--e-ink-paper); color: var(--e-ink-text); font-size: 13px; }
 .questions-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.questions-header label { color: #a0aeac; font-size: 12px; }
-.question-editor { background: #1c2022; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+.questions-header label { color: var(--e-ink-muted); font-size: 12px; }
+.question-editor { background: var(--e-ink-paper); border-radius: 0; padding: 12px; margin-bottom: 10px; }
 .q-field { display: flex; gap: 8px; margin-bottom: 8px; }
 .q-field .form-input { flex: 1; }
 .options-editor { margin-bottom: 6px; }
 .option-row { display: flex; gap: 6px; margin-bottom: 4px; }
 .option-row .form-input { flex: 1; }
 .answer-field { display: flex; align-items: center; gap: 8px; }
-.answer-label { color: #a0aeac; font-size: 11px; }
+.answer-label { color: var(--e-ink-muted); font-size: 11px; }
 .editor-footer { margin-top: 16px; text-align: right; }
 </style>

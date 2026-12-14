@@ -126,20 +126,20 @@ onMounted(loadPools)
 <style scoped>
 .bb-power-challenge { max-width: 800px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; color: #edf1f0; margin: 0; }
+.page-header h1 { font-size: 24px; color: var(--e-ink-text); margin: 0; }
 .pool-list { display: flex; flex-direction: column; gap: 12px; }
-.pool-card { background: #1c1e1f; border: 1px solid #ffffff12; border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.pool-card { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule-soft); border-radius: 0; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .pool-info { flex: 1; }
-.pool-name { font-size: 16px; font-weight: 600; color: #edf1f0; margin-bottom: 4px; }
-.pool-theme { color: #9bcac3; font-size: 14px; margin-bottom: 8px; }
+.pool-name { font-size: 16px; font-weight: 600; color: var(--e-ink-text); margin-bottom: 4px; }
+.pool-theme { color: var(--e-ink-text); font-size: 14px; margin-bottom: 8px; }
 .pool-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; background: #ffffff12; color: #a4afb0; }
-.tag-ok { background: #9bcac322; color: #9bcac3; }
-.tag-off { background: #ff444422; color: #ff4444; }
-.meta-text { color: #6d7879; font-size: 11px; }
+.tag { padding: 2px 8px; border-radius: 0; font-size: 11px; background: var(--e-ink-paper-tint); color: var(--e-ink-muted); }
+.tag-ok { background: var(--e-ink-panel); color: var(--e-ink-text); }
+.tag-off { background: var(--e-ink-panel); color: var(--e-ink-muted); }
+.meta-text { color: var(--e-ink-muted); font-size: 11px; }
 .pool-actions { display: flex; gap: 6px; flex-shrink: 0; }
-.loading-state, .empty-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #6d7879; font-size: 14px; }
+.loading-state, .empty-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: var(--e-ink-muted); font-size: 14px; }
 .empty-icon { font-size: 48px; opacity: 0.5; }
-.loading-spinner { width: 32px; height: 32px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.loading-spinner { width: 32px; height: 32px; border: 3px solid var(--e-ink-rule-soft); border-top-color: var(--e-ink-text); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 </style>

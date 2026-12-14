@@ -285,29 +285,29 @@ onUnmounted(() => {
 <style scoped>
 .bb-hoh-player { max-width: 600px; margin: 0 auto; padding: 16px; }
 .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
-.round-tag { background: #9bcac322; color: #9bcac3; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #9bcac344; }
-.history-tag { background: #88888822; color: #a4afb0; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #88888844; }
-.future-tag { background: #44444422; color: #6d7879; padding: 2px 12px; border-radius: 10px; font-size: 12px; border: 1px solid #44444444; }
-.minigame-section { margin-bottom: 20px; background: #1c2022; border: 1px solid #9bcac322; border-radius: 12px; overflow: hidden; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0; }
+.round-tag { background: var(--e-ink-panel); color: var(--e-ink-text); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.history-tag { background: var(--e-ink-panel); color: var(--e-ink-muted); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.future-tag { background: var(--e-ink-panel); color: var(--e-ink-muted); padding: 2px 12px; border-radius: 0; font-size: 12px; border: 1px solid var(--e-ink-rule); }
+.minigame-section { margin-bottom: 20px; background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule-soft); border-radius: 0; overflow: hidden; }
 .hoh-announcement { animation: fadeIn 0.4s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.hoh-card { background: #1c2022; border: 1px solid #4a5556; border-radius: 16px; padding: 32px 24px; display: flex; align-items: center; gap: 20px; }
-.hoh-card.is-me { border-color: #9bcac3; background: #0a1a0a; box-shadow: 0 0 20px rgba(155, 202, 195, 0.1); }
-.hoh-card.pending { border-color: #4a5556; }
-.hoh-card.prev-hoh { border-color: #d8c59d44; opacity: 0.8; }
+.hoh-card { background: var(--e-ink-panel); border: 1px solid var(--e-ink-rule); border-radius: 0; padding: 32px 24px; display: flex; align-items: center; gap: 20px; }
+.hoh-card.is-me { border-color: var(--e-ink-text); background: var(--e-ink-panel); }
+.hoh-card.pending { border-color: var(--e-ink-rule); }
+.hoh-card.prev-hoh { border-color: var(--e-ink-rule); opacity: 0.8; }
 .hoh-crown { font-size: 56px; flex-shrink: 0; }
 .hoh-body { flex: 1; }
-.hoh-label { font-size: 12px; color: #a0aeac; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.hoh-label { font-size: 12px; color: var(--e-ink-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
 .hoh-name { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-.hoh-card:not(.is-me) .hoh-name { color: #d8c59d; }
-.hoh-card.is-me .hoh-name { color: #9bcac3; }
-.me-badge { background: #9bcac3; color: #000; padding: 2px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+.hoh-card:not(.is-me) .hoh-name { color: var(--e-ink-text); }
+.hoh-card.is-me .hoh-name { color: var(--e-ink-text); }
+.me-badge { background: var(--e-ink-paper); color: var(--e-ink-text); padding: 2px 12px; border-radius: 0; font-size: 13px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
 .hoh-desc { font-size: 14px; line-height: 1.6; }
-.hoh-card:not(.is-me) .hoh-desc { color: #a4afb0; }
-.hoh-card.is-me .hoh-desc { color: #9bcac3cc; }
-.hoh-hint { color: #6d7879; font-size: 14px; margin-top: 8px; }
-.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: #a0aeac; font-size: 14px; }
-.loading-spinner { width: 32px; height: 32px; border: 3px solid #9bcac322; border-top-color: #9bcac3; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.hoh-card:not(.is-me) .hoh-desc { color: var(--e-ink-muted); }
+.hoh-card.is-me .hoh-desc { color: var(--e-ink-text); }
+.hoh-hint { color: var(--e-ink-muted); font-size: 14px; margin-top: 8px; }
+.loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; color: var(--e-ink-muted); font-size: 14px; }
+.loading-spinner { width: 32px; height: 32px; border: 3px solid var(--e-ink-rule-soft); border-top-color: var(--e-ink-text); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 </style>

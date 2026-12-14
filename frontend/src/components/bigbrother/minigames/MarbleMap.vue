@@ -2,12 +2,9 @@
   <div class="marble-map" :class="{ compact }">
     <svg class="mm-svg" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="xMidYMid meet" role="img" aria-label="弹珠得分地图">
       <defs>
-        <filter :id="shadowId" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0.6" stdDeviation="0.9" flood-color="#000" flood-opacity="0.55" />
-        </filter>
-        <pattern :id="oobPatternId" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="5" height="5" fill="#1a0f1d" />
-          <line x1="0" y1="0" x2="0" y2="5" stroke="#ff6b6b26" stroke-width="0.9" />
+        <pattern :id="oobPatternId" width="5" height="5" patternUnits="userSpaceOnUse" >
+          <rect width="5" height="5" fill="var(--e-ink-panel)" />
+          <circle cx="2.5" cy="2.5" r=".3" fill="var(--e-ink-muted)" />
         </pattern>
       </defs>
 
@@ -50,9 +47,8 @@
           <circle
             :cx="t.x" :cy="t.y" r="2"
             :fill="t.color || '#ffd166'"
-            stroke="#120a22" stroke-width="0.5"
+            stroke="var(--e-ink-text)" stroke-width="0.5"
             :class="{ 'mm-miss': t.score === 0 }"
-            :filter="`url(#${shadowId})`"
           >
             <title>{{ t.playerName }} · 第{{ t.round }}回合 · {{ t.score }} 分（方向 {{ t.angle }}° / 力度 {{ t.power }}%）</title>
           </circle>
@@ -95,7 +91,6 @@ const props = withDefaults(defineProps<{
 })
 
 const uid = Math.random().toString(36).slice(2, 9)
-const shadowId = computed(() => `mm-shadow-${uid}`)
 const oobPatternId = computed(() => `mm-oob-${uid}`)
 
 const width = computed(() => Number(props.map?.width) || 100)
@@ -154,16 +149,15 @@ const arrowHead = computed(() => {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
   overflow: hidden;
-  background: #0a0716;
-  border: 1px solid #9bcac333;
+  background: var(--e-ink-paper);
+  border: 1px solid var(--e-ink-rule);
 }
 .mm-svg { display: block; width: 100%; height: 100%; }
-.mm-bg { fill: #0e0a1e; }
-.mm-inner-bg { fill: #0d0a1c; }
+.mm-bg { fill: var(--e-ink-panel); }
+.mm-inner-bg { fill: var(--e-ink-paper); }
 .mm-oob-label {
-  fill: #ff9a9a;
+  fill: var(--e-ink-muted);
   font-size: 2.6px;
   font-weight: 700;
   text-anchor: middle;
@@ -174,19 +168,19 @@ const arrowHead = computed(() => {
 }
 .mm-play-border {
   fill: none;
-  stroke: #ff8a8a;
+  stroke: var(--e-ink-muted);
   stroke-width: 0.35;
   stroke-dasharray: 1.4 1.2;
   stroke-opacity: 0.55;
   pointer-events: none;
 }
 .mm-score {
-  fill: #ffffff;
-  font-weight: 800;
+  fill: var(--e-ink-text);
+  font-weight: 700;
   text-anchor: middle;
   dominant-baseline: middle;
   paint-order: stroke;
-  stroke: #0b0718;
+  stroke: var(--e-ink-paper);
   stroke-width: 0.8;
   stroke-opacity: 0.65;
   pointer-events: none;
@@ -201,8 +195,7 @@ const arrowHead = computed(() => {
   pointer-events: none;
   user-select: none;
 }
-.mm-miss { stroke: #ff4444; stroke-width: 0.8; }
-.mm-origin-halo { fill: #ffd16622; }
-.mm-origin { fill: #ffd166; stroke: #121516; stroke-width: 0.4; }
-.marble-map.compact { border-radius: 10px; }
+.mm-miss { stroke: var(--e-ink-muted); stroke-width: 0.8; }
+.mm-origin-halo { fill: var(--e-ink-paper); stroke: var(--e-ink-muted); stroke-width: .4; }
+.mm-origin { fill: var(--e-ink-text); stroke: var(--e-ink-text); stroke-width: 0.4; }
 </style>

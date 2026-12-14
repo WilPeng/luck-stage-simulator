@@ -14,16 +14,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--bb-border);
   color: var(--bb-text-secondary);
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 600;
 }
 .auth-brand .bb-icon { font-size: 22px; }
 .login-panel-head { margin-bottom: 24px; }
-.login-panel-head h1 { margin: 0; font-size: 30px; line-height: 1.25; }
+.login-panel-head h1 { margin: 0; font-size: clamp(28px, 5vw, 36px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .login-panel-head p { margin: 8px 0 0; color: var(--bb-text-secondary); }
 .wb-auth .form { display: grid; gap: 16px; }
 .wb-auth .login-input { display: grid; gap: 7px; color: var(--bb-text-secondary); font-size: 14px; }
@@ -33,13 +33,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 47px;
+  min-height: 48px;
   padding-inline: 12px 4px;
   border: 1px solid var(--bb-border);
-  border-radius: 6px;
-  background: var(--bb-panel);
+  background: var(--e-ink-paper);
 }
-.wb-auth .field:focus-within { border-color: var(--bb-accent); }
+.wb-auth .field:has(:is(input, select):focus-visible) {
+  border-color: var(--e-ink-text);
+  outline: 2px solid var(--e-ink-text);
+  outline-offset: 2px;
+}
 .wb-auth .field-icon, .wb-auth .eye { font-size: 18px; }
 .wb-auth .field :is(input, select) {
   width: 100%;
@@ -54,11 +57,10 @@
 .wb-auth .field option { background: var(--bb-panel-raised); }
 .wb-auth button { font: inherit; cursor: pointer; }
 .wb-auth .eye {
-  width: 40px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: none;
   border: 0;
-  border-radius: 4px;
   background: transparent;
   color: var(--bb-text-secondary);
 }
@@ -69,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--bb-text-secondary);
   font-size: 14px;
 }
@@ -77,20 +79,20 @@
 .wb-auth .submit, .wb-auth .admin-btn {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: 12px;
 }
 .wb-auth .submit {
   border: 1px solid transparent;
-  border-radius: 6px;
   background: var(--bb-accent);
   color: var(--bb-bg-deep);
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
 }
 .wb-auth .submit:hover:not(:disabled) { background: var(--bb-accent-hover); }
-.wb-auth .submit:disabled { opacity: .55; cursor: default; }
+.wb-auth .submit:disabled { opacity: .6; cursor: default; }
 .wb-auth .admin-btn {
   border: 0;
   border-top: 1px solid var(--bb-border);
@@ -99,9 +101,14 @@
   text-align: start;
 }
 .wb-auth .form + .admin-btn { margin-top: 24px; }
-.wb-auth .admin-btn:hover { background: var(--bb-panel); color: var(--bb-text-primary); }
+.wb-auth .admin-btn:hover { background: var(--e-ink-paper); color: var(--bb-text-primary); }
 .wb-auth .auth-end-icon { margin-inline-start: auto; }
 .wb-auth .auth-back-icon { transform: rotate(180deg); }
 .wb-auth .alert { margin-bottom: 12px; font-size: 14px; }
-.wb-auth .alert.err { color: var(--td-error-color); }
+.wb-auth .alert.err {
+  border-inline-start: 2px solid var(--e-ink-text);
+  background: var(--e-ink-panel);
+  color: var(--e-ink-text);
+  padding: 8px 12px;
+}
 .wb-auth .archive-empty { margin: 0; }

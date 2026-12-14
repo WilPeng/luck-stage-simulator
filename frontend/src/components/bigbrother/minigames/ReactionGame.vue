@@ -12,7 +12,7 @@
     <div v-else-if="!gameStarted" class="game-waiting">
       <div class="game-icon"><BBIcon name="bolt" /></div>
       <h2>反应力</h2>
-      <p>9个板块随机变绿，变绿后尽快点击，总反应时间最短者获胜！</p>
+      <p>9 个板块会随机出现「点击」提示。尽快点击，总反应时间最短者获胜。</p>
       <div v-if="countdown > 0" class="countdown-big"><CountdownDisplay :value="countdown" /></div>
       <p v-else class="waiting-text">等待管理员开始比赛...</p>
     </div>
@@ -28,12 +28,14 @@
           :key="i"
           class="panel"
           :class="panelClass(i - 1)"
+          :aria-label="panelClass(i - 1) === 'green' ? `点击第 ${i} 块` : `第 ${i} 块`"
           @click="clickPanel(i - 1)"
         >
-          <span v-if="results[i - 1] != null">{{ results[i - 1] }}ms</span>
+          <span v-if="panelClass(i - 1) === 'green'">点击</span>
+          <span v-else-if="results[i - 1] != null">{{ results[i - 1] }}ms</span>
         </button>
       </div>
-      <p class="hint">绿色出现时点击；提前点击记 {{ earlyPenalty }}ms</p>
+      <p class="hint">出现「点击」提示后操作。提前点击记 {{ earlyPenalty }}ms</p>
     </div>
   </div>
 </template>
@@ -97,22 +99,21 @@ onUnmounted(() => {
 .reaction { max-width: 520px; margin: 0 auto; text-align: center; padding: 20px; }
 .game-waiting, .game-finished { padding: 40px 20px; }
 .game-icon { font-size: 64px; margin-bottom: 16px; }
-h2 { color: #edf1f0; margin: 0 0 8px; }
-p { color: #a0aeac; font-size: 14px; }
-.countdown-big { font-size: 72px; font-weight: 700; color: #9bcac3; margin: 20px 0; animation: pulse 0.5s infinite; }
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.waiting-text { color: #6b5f92; margin-top: 12px; }
-.game-header { display: flex; justify-content: space-between; color: #a99bd0; font-size: 14px; margin-bottom: 16px; }
-.game-header strong { color: #9bcac3; }
+h2 { color: var(--e-ink-text); margin: 0 0 8px; }
+p { color: var(--e-ink-muted); font-size: 14px; }
+.countdown-big { font-size: 72px; font-weight: 700; color: var(--e-ink-text); margin: 20px 0; }
+.waiting-text { color: var(--e-ink-muted); margin-top: 12px; }
+.game-header { display: flex; justify-content: space-between; color: var(--e-ink-muted); font-size: 14px; margin-bottom: 16px; }
+.game-header strong { color: var(--e-ink-text); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.panel { aspect-ratio: 1/1; border-radius: 12px; border: 2px solid #ffffff14; background: #2c3234; color: #e0e0ff; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.08s, border-color 0.08s; }
-.panel.waiting { background: #23234d; }
-.panel.green { background: #9bcac3; border-color: #9bcac3; color: #1a0f2e; }
-.panel.early { background: #ff444433; border-color: #ff4444; color: #ff8888; cursor: default; }
-.panel.done { background: #2e1e52; border-color: #9bcac344; color: #9bcac3; cursor: default; }
-.hint { color: #6b5f92; font-size: 12px; margin-top: 14px; }
-.winner-name { font-size: 26px; font-weight: 700; color: #d8c59d; }
-.winner-label { display: block; font-size: 14px; color: #d8c59d; margin-top: 4px; }
+.panel { aspect-ratio: 1/1; border-radius: 0; border: 2px solid var(--e-ink-rule-soft); background: var(--e-ink-panel); color: var(--e-ink-text); font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.08s, border-color 0.08s; }
+.panel.waiting { background: var(--e-ink-panel); }
+.panel.green { background: var(--e-ink-text); border-color: var(--e-ink-rule); color: var(--e-ink-paper); }
+.panel.early { background: var(--e-ink-panel); border-color: var(--e-ink-rule); color: var(--e-ink-muted); cursor: default; }
+.panel.done { background: var(--e-ink-panel); border-color: var(--e-ink-rule); color: var(--e-ink-text); cursor: default; }
+.hint { color: var(--e-ink-muted); font-size: 12px; margin-top: 14px; }
+.winner-name { font-size: 26px; font-weight: 700; color: var(--e-ink-text); }
+.winner-label { display: block; font-size: 14px; color: var(--e-ink-text); margin-top: 4px; }
 @media (max-width: 480px) {
   .reaction { padding: 12px; }
   .countdown-big { font-size: 52px; }

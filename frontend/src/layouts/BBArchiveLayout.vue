@@ -33,6 +33,7 @@
             :class="{ active: route.path === item.path }">
             <span class="nav-icon"><BBIcon :name="item.icon" /></span>
             <span>{{ item.text }}</span>
+            <span v-if="route.path === item.path" class="nav-current-label">当前</span>
           </router-link>
         </nav>
         <div class="archive-back">
@@ -92,13 +93,13 @@ onMounted(loadArchive)
 <style scoped>
 .bb-archive-layout {
   min-height: 100vh;
-  color: #edf1f0;
+  color: var(--e-ink-text);
   font-family: var(--bb-font-body, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif);
   background: var(--bb-bg);
 }
 .bb-archive-header {
   position: fixed; top: 0; left: 0; right: 0; height: 60px;
-  background: rgba(44, 50, 52, 0.96);
+  background: var(--e-ink-panel);
   border-bottom: 1px solid var(--bb-border);
   z-index: 100; display: flex; align-items: center;
 }
@@ -119,20 +120,20 @@ onMounted(loadArchive)
   font-size: 13px;
 }
 .readonly-label { color: var(--bb-text-secondary); font-size: 12px; }
-.user-name { font-size: 14px; color: #aeb9ba; }
+.user-name { font-size: 14px; color: var(--e-ink-muted); }
 .bb-btn {
-  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
-  padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.2s;
+  background: transparent; border: 1px solid var(--e-ink-rule); color: var(--e-ink-text);
+  padding: 6px 16px; border-radius: 0; cursor: pointer; font-size: 13px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #9bcac322; }
+.bb-btn:hover { background: var(--e-ink-panel); }
 .bb-btn-sm { padding: 4px 10px; font-size: 12px; }
 .archive-body { display: flex; padding-top: 60px; }
 .archive-sidebar {
   width: 250px; height: calc(100vh - 60px); position: sticky; top: 60px; align-self: flex-start;
-  background: rgba(21, 23, 24, 0.8); border-right: 1px solid rgba(155, 202, 195, 0.16); padding: 16px 0; overflow-y: auto;
+  background: var(--e-ink-paper); border-right: 1px solid var(--e-ink-rule); padding: 16px 0; overflow-y: auto;
 }
 .archive-meta {
-  padding: 0 18px 16px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 18px 16px; margin-bottom: 10px; border-bottom: 1px solid var(--e-ink-rule-soft);
 }
 .archive-meta .archive-name { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .archive-sub { font-size: 12px; color: var(--bb-text-secondary); margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
@@ -143,20 +144,21 @@ onMounted(loadArchive)
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
+  min-height: 44px;
   color: var(--bb-text-secondary);
   font-size: 13px;
   border-left: 2px solid transparent;
 }
-.archive-nav-item:hover { background: rgba(155, 202, 195, 0.08); color: #edf1f0; }
+.archive-nav-item:hover { background: var(--e-ink-paper-tint); color: var(--e-ink-text); }
 .archive-nav-item.active { background: var(--bb-accent-soft); color: var(--bb-text-primary); border-left-color: var(--bb-accent); }
 .nav-icon { width: 20px; text-align: center; }
-.archive-back { margin-top: 18px; padding: 12px 18px; border-top: 1px solid rgba(255,255,255,0.08); }
-.archive-back a { color: #a0aeac; font-size: 12px; text-decoration: none; }
-.archive-back a:hover { color: #9bcac3; }
-.archive-main { flex: 1; padding: 24px; min-height: calc(100vh - 60px); overflow-y: auto; max-width: 1200px; margin: 0 auto; }
+.archive-back { margin-top: 18px; padding: 12px 18px; border-top: 1px solid var(--e-ink-rule-soft); }
+.archive-back a { color: var(--e-ink-muted); font-size: 12px; text-decoration: none; }
+.archive-back a:hover { color: var(--e-ink-text); }
+.archive-main { flex: 1; padding: 24px; min-height: calc(100vh - 60px); overflow-y: auto; max-width: var(--e-ink-page); margin: 0 auto; }
 .archive-error {
   margin: 40px auto; max-width: 520px; text-align: center; padding: 20px;
-  border: 1px solid #ff444455; background: #ff444411; color: #ffb3c0; border-radius: 10px;
+  border: 1px solid var(--e-ink-text); background: var(--e-ink-panel); color: var(--e-ink-text); border-radius: 0;
 }
 @media (max-width: 768px) {
   .header-info .archive-name { max-width: 28vw; }

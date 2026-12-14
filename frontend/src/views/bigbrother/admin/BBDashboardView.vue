@@ -31,7 +31,7 @@
           </div>
         </div>
         <div class="progress-bar-container">
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-label="赛程进度" :aria-valuenow="progressPercent">
             <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
           </div>
           <div class="progress-label">{{ currentHohName }}</div>
@@ -171,14 +171,14 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.bb-dashboard { max-width: 1200px; margin: 0 auto; }
+.bb-dashboard { max-width: var(--e-ink-page); margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0; }
 .bb-btn {
-  background: transparent; border: 1px solid #9bcac344; color: #9bcac3;
-  padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+  background: transparent; border: 1px solid var(--e-ink-rule); color: var(--e-ink-text);
+  padding: 8px 20px; border-radius: 0; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
-.bb-btn:hover { background: #9bcac322; }
+.bb-btn:hover { background: var(--e-ink-panel); }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .stat-card {
   display: flex;
@@ -188,23 +188,45 @@ onMounted(async () => {
   border-bottom: 1px solid var(--bb-border);
 }
 .stat-icon { color: var(--bb-text-secondary); font-size: 18px; }
-.stat-info .stat-value { font-size: 24px; font-weight: 700; color: #fff; }
+.stat-info .stat-value { font-size: 24px; font-weight: 600; color: var(--e-ink-text); }
 .stat-info .stat-value.stage-name { font-size: 16px; }
-.stat-info .stat-label { font-size: 12px; color: #a0aeac; margin-top: 2px; }
+.stat-info .stat-label { font-size: 12px; color: var(--e-ink-muted); margin-top: 2px; }
 .progress-section { margin-bottom: 24px; }
-.progress-section h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 12px; }
+.progress-section h2 { font-size: 20px; font-weight: 500; color: var(--e-ink-text); margin: 0 0 12px; }
 .progress-bar-container { display: flex; align-items: center; gap: 12px; }
-.progress-bar { flex: 1; height: 12px; background: #2c3234; border-radius: 6px; overflow: hidden; }
-.progress-fill { height: 100%; background: #9bcac3; border-radius: 6px; transition: width 0.5s; }
-.progress-label { font-size: 13px; color: #9bcac3; white-space: nowrap; }
-.quick-actions h2 { font-size: 18px; font-weight: 600; color: #edf1f0; margin: 0 0 12px; }
-.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-.action-card {
-  background: #1c2022; border: 1px solid #9bcac322;
-  border-radius: 10px; padding: 20px; text-align: center;
-  cursor: pointer; transition: all 0.3s;
+.progress-bar {
+  flex: 1;
+  min-width: 64px;
+  height: 12px;
+  border: 1px solid var(--e-ink-rule);
+  overflow: hidden;
+  background-color: var(--e-ink-panel);
+  background-image: radial-gradient(circle, var(--e-ink-muted) .55px, transparent .85px);
+  background-size: 6px 6px;
 }
-.action-card:hover { border-color: #9bcac3; background: #2c3234; }
-.action-icon { display: block; font-size: 32px; margin-bottom: 8px; }
-.action-text { font-size: 13px; color: #a4afb0; }
+.progress-fill { height: 100%; background: var(--e-ink-text); border-radius: 0; transition: width 0.5s; }
+.progress-label { font-size: 13px; color: var(--e-ink-text); white-space: nowrap; }
+.quick-actions h2 { font-size: 20px; font-weight: 500; color: var(--e-ink-text); margin: 0 0 12px; }
+.bb-dashboard .quick-actions .action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--e-ink-rule);
+  padding: 8px;
+  cursor: pointer;
+}
+.action-card:hover { background: var(--e-ink-panel); }
+.action-icon { font-size: 18px; }
+.action-text { font-size: 14px; color: var(--e-ink-text); }
+@container workspace (max-width: 480px) {
+  .bb-dashboard .quick-actions .action-grid { grid-template-columns: 1fr; }
+}
 </style>

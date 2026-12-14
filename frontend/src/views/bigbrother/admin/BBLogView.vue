@@ -58,21 +58,21 @@ onMounted(fetchData)
 <style scoped>
 .bb-logs { max-width: 1200px; margin: 0 auto; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
-.bb-btn { background: transparent; border: 1px solid #9bcac344; color: #9bcac3; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
-.bb-btn:hover { background: #9bcac322; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0; }
+.bb-btn { background: transparent; border: 1px solid var(--e-ink-rule); color: var(--e-ink-text); padding: 8px 20px; border-radius: 0; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+.bb-btn:hover { background: var(--e-ink-panel); }
 .bb-btn-xs { padding: 4px 12px; font-size: 12px; }
 .bb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .audit-log-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.audit-log-entry { display: grid; align-items: start; gap: 6px 14px; padding: 10px 12px; border-radius: 8px; background: var(--wb-inset); }
+.audit-log-entry { display: grid; align-items: start; gap: 6px 14px; padding: 10px 12px; border-radius: 0; background: var(--wb-inset); }
 .audit-log-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 13px; }
-.audit-log-meta time { color: var(--wb-label); font-variant-numeric: tabular-nums; }
-.audit-log-user { color: #f2e9fa; font-weight: 600; }
-.log-type { background: #9bcac315; color: #9bcac3; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.audit-log-meta time { color: var(--wb-label); font-variant-numeric: tabular-nums; font-family: var(--e-ink-mono); }
+.audit-log-user { color: var(--e-ink-text); font-weight: 600; }
+.log-type { background: var(--e-ink-paper-tint); color: var(--e-ink-text); padding: 2px 8px; border-radius: 0; font-size: 12px; }
 .audit-log-detail { margin: 0; color: var(--wb-label); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .empty-state { text-align: center; color: var(--wb-label); padding: 32px 15px; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
-.page-info { font-size: 13px; color: #a0aeac; }
+.page-info { font-size: 13px; color: var(--e-ink-muted); }
 @container workspace (min-width: 680px) {
   .audit-log-entry { grid-template-columns: minmax(185px, 1fr) minmax(0, 2.2fr); }
 }

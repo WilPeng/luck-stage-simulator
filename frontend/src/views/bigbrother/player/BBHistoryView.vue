@@ -59,14 +59,14 @@ onMounted(loadHistory)
 <style scoped>
 .bb-history { max-width: 800px; margin: 0 auto; }
 .page-header { margin-bottom: 24px; }
-.page-header h1 { font-size: 24px; font-weight: 600; color: #edf1f0; margin: 0; }
-.section { background: #1c2022; border: 1px solid #9bcac322; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-.section h3 { margin: 0 0 12px; font-size: 16px; color: #edf1f0; }
+.page-header h1 { font-size: 24px; font-weight: 600; color: var(--e-ink-text); margin: 0; }
+.section { background: var(--e-ink-paper); border: 1px solid var(--e-ink-rule-soft); border-radius: 0; padding: 20px; margin-bottom: 20px; }
+.section h3 { margin: 0 0 12px; font-size: 16px; color: var(--e-ink-text); }
 .list { display: flex; flex-direction: column; gap: 8px; }
-.list-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #9bcac305; border-radius: 8px; }
-.list-item.evicted { background: #ff444405; }
+.list-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--e-ink-paper-tint); border-radius: 0; }
+.list-item.evicted { background: var(--e-ink-paper-tint); }
 .item-icon { font-size: 18px; }
-.item-text { flex: 1; font-size: 14px; color: #cad5d6; }
-.item-time { font-size: 12px; color: #6d7879; white-space: nowrap; }
-.empty { text-align: center; color: #6d7879; padding: 24px; }
+.item-text { flex: 1; font-size: 14px; color: var(--e-ink-text); }
+.item-time { font-size: 12px; color: var(--e-ink-muted); white-space: nowrap; }
+.empty { text-align: center; color: var(--e-ink-muted); padding: 24px; }
 </style>
